@@ -37,7 +37,9 @@
 | D | processo.md: desafio a vigiar (actividade 6) | DOCUMENTAÇÃO | 22 a 23 Dez |
 | D | Testar com dados fictícios | CÓDIGO | 20 a 23 Dez |
 
-**Notas do planeamento:** [decisões tomadas, dúvidas, riscos identificados]
+**Notas do planeamento:** [
+                            DECISÕES TOMADAS: Faz-se o PR pelo menos até as 21hrs, Em caso de atraso de uma tarefa, se um dos elementos estiver livre poderá ajudar o outro a terminar a sua tarefa;
+                            RISCOS IDENTIFICADOS: Sobrecarga de tarefas;]
 
 ## 2. Reuniões diárias
 
@@ -110,6 +112,6 @@ Formato escrito: três linhas por membro (o que fiz ontem, o que faço hoje, imp
 
 ## 7. Evidências
 
-- Quadro no fim da sprint: `![Quadro](imagens/sprint-1-quadro.png)`
+- Quadro no fim da sprint: `![Quadro](imagens/Captura%20de%20ecrã%202026-12-20%20194245.png)`
 - `git log --oneline --graph`: `![Git log](imagens/sprint-1-git-log.png)`
 - Etiqueta criada: `sprint-1`

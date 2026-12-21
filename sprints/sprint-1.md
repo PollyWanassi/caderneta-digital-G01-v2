@@ -55,7 +55,7 @@ Formato escrito: três linhas por membro (o que fiz ontem, o que faço hoje, imp
 
 - **C:** Ontem: participou do planeamento. Hoje: elaborou o ficheiro processo.md, documentando os 3 compromissos scrum e analisou o guia do scrum 2020 para validar os critérios de aceitação. Impedimentos: pull request ainda não criado por conta de imprevistos técnicos.
 
-- **D:** Ontem:Participou do planeamento. · Hoje: Não Participou da Reunião · Impedimentos: Problemas familiares
+- **D:**  Ontem: Participou da reunião de planeamento na abertura da sprint · Hoje: Criou o documento de requisitos completo, incluindo actores e perfis, requisitos funcionais e não funcionais, histórias de utilizador e critérios de aceitação · Impedimentos: Nenhum.
 
 ### 22 de Dezembro
 - **A:** Ontem: [...] · Hoje: [...] · Impedimentos: [...]

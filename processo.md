@@ -1,52 +1,96 @@
-## Eventos do Scrum adaptados a sprints de 4 dias
+# Compromissos associados aos artefactos Scrum
 
-Baseado no Scrum Guide 2020, secção «Scrum Events». O Guia define limites máximos para uma Sprint de um mês. As nossas sprints têm 4 dias, por isso reduzimos as durações em proporção.
+## 1. Objectivo do Produto (Product Goal)
 
-| Evento | Propósito | Participantes | Duração máxima no Guia (sprint de 1 mês) | Duração escolhida | O que sai do evento |
-|---|---|---|---|---|---|
+Desenvolver a **Caderneta Digital do Coordenador**, uma aplicação que
+centralize e organize a informação necessária ao acompanhamento escolar
+dos alunos, facilitando a consulta e a gestão dos dados relacionados com
+a actividade da instituição de ensino.
 
-| **A Sprint** | Contentor dos outros eventos; período em que se transforma a ideia em valor | Toda a equipa Scrum | 1 mês | 4 dias | Incremento utilizável |
+A solução deverá apoiar a organização de informação como utilizadores,
+turnos, cursos, classes, turmas, alunos, ocorrências, intervenientes e
+medidas, respeitando os diferentes níveis de acesso definidos para cada
+perfil.
 
-| **Planeamento da Sprint** | Definir porque a sprint tem valor, o que se vai fazer e como | Toda a equipa Scrum | 8 horas | 1 hora, no primeiro dia | Objectivo da Sprint, issues escolhidas e plano para as entregar |
+Este objectivo representa a visão de longo prazo do produto e orienta a
+evolução do Product Backlog.
 
-| **Reunião diária** | Verificar o progresso para o Objectivo da Sprint e ajustar o plano | Developers (o SM e o PO participam se trabalham em issues) | 15 minutos | Escrita, 3 linhas por membro, máx. 15 minutos | Plano do dia actualizado e impedimentos visíveis |
-| **Revisão da Sprint** | Mostrar o que foi feito e decidir o que adaptar | Equipa Scrum e quem representa o coordenador | 4 horas | 30 minutos, no último dia | Lista do produto ajustada |
-| **Retrospectiva da Sprint** | Planear melhorias na qualidade e eficácia | Toda a equipa Scrum | 3 horas | 30 minutos, no último dia, depois da revisão | Acções de melhoria para a sprint seguinte |
+## 2. Objectivo da Sprint 1 (Sprint Goal)
 
-**Justificação**
+**Disponibilizar o login a funcionar sobre uma estrutura base da
+aplicação.**
 
-- **Durações:** reduzimos cada limite em proporção ao tamanho da sprint (4 dias contra cerca de 30). Mantivemos mínimos práticos de 30 a 60 minutos, porque abaixo disso não se consegue conversar a sério sobre o trabalho.
-- **Reunião diária escrita:** como cada membro tem horários diferentes e a sprint é curta, a reunião é escrita no ficheiro da sprint. Mantém o propósito do Guia: o plano para as próximas 24 horas. Fica o registo para a retrospectiva.
-- **Dia 1:** o planeamento ocupa o lugar da reunião diária.
-- **Dia 4:** a revisão e a retrospectiva acontecem no mesmo dia, nessa ordem, porque a retrospectiva usa o que se aprendeu na revisão.
-- **Registo:** cada evento é registado por PR no dia em que acontece, para haver evidência no repositório.
+Durante esta Sprint, a equipa deverá trabalhar para obter uma estrutura
+inicial executável e acessível, que sirva de base ao desenvolvimento das
+funcionalidades seguintes, com o mecanismo de autenticação/login
+previsto no objectivo da Sprint.
 
-## Regras do quadro
+O Sprint Goal orienta o trabalho da Sprint e ajuda a equipa a manter o
+foco num resultado comum, sem limitar a colaboração necessária para
+ajustar as tarefas durante a execução.
 
-Baseado no Kanban Guide for Scrum Teams. O quadro do grupo está no GitHub Projects: [https://github.com/users/PollyWanassi/projects/5].
+## 3. Definição de Pronto (Definition of Done)
 
-### As três práticas do Kanban no nosso quadro
+Considera-se que um incremento ou item de trabalho está **Pronto**
+quando cumpre os critérios de qualidade e conclusão acordados pela
+equipa. Como proposta inicial, devem ser verificados os seguintes
+pontos:
 
-1. **Definir e visualizar o fluxo de trabalho.** O fluxo do grupo é o conjunto de colunas abaixo. Todas as issues da sprint aparecem no quadro, e ninguém trabalha em algo que não esteja lá.
-2. **Gerir activamente os itens em curso.** Seguimos a idade dos itens, desbloqueamos os parados e respeitamos o limite de WIP. Na reunião diária olhamos primeiro para o item mais antigo.
-3. **Melhorar o fluxo.** Na retrospectiva usamos as medidas de fluxo (WIP, débito, idade e tempo de ciclo) para decidir uma melhoria concreta.
+-   Os critérios de aceitação associados ao item foram cumpridos.
+-   A implementação está integrada na versão de trabalho do projecto.
+-   Foram realizados testes adequados e os resultados não revelam erros
+    críticos conhecidos.
+-   O código respeita a organização e as convenções adoptadas no
+    projecto.
+-   A documentação necessária para compreender, executar ou utilizar a
+    funcionalidade foi actualizada.
+-   Não foram introduzidos dados reais ou informações sensíveis nos
+    ficheiros de teste, exemplos ou repositório.
+-   O Pull Request foi revisto e aprovado de acordo com o fluxo de
+    trabalho definido pela equipa.
 
-### Colunas
+A equipa deve confirmar, ajustar e adoptar formalmente estes critérios.
+A Definição de Pronto é comum à equipa e deve ser aplicada de forma
+consistente.
 
-| Coluna | O que significa estar nela |
-|---|---|
-| **Todo** | Escolhida no planeamento da sprint, ninguém começou |
-| **Em curso** (limite de WIP: 4) | Alguém está a trabalhar nela, com branch criado |
-| **Em revisão** | Pull request aberto, à espera de revisão por outro membro |
-| **Concluído** | PR aprovado e integrado em `main`, critérios de aceitação cumpridos e Definição de Pronto verificada |
+## 4. Relação entre os artefactos Scrum e os respectivos compromissos
 
-![Quadro](imagens/Captura%20de%20ecrã%202026-12-20%20194245.png)
+  -----------------------------------------------------------------------
+  Artefacto Scrum         Compromisso associado   Finalidade
+  ----------------------- ----------------------- -----------------------
+  Product Backlog         Objectivo do Produto    Define o objectivo de
+                          (Product Goal)          longo prazo para o
+                                                  produto e orienta a
+                                                  evolução do Product
+                                                  Backlog.
 
-### Limite de WIP
+  Sprint Backlog          Objectivo da Sprint     Define o resultado
+                          (Sprint Goal)           pretendido para a
+                                                  Sprint e orienta o
+                                                  trabalho seleccionado
+                                                  para a alcançar.
 
-O limite da coluna «Em curso» é de **4 itens, um por pessoa**. Justificação:
+  Incremento              Definição de Pronto     Estabelece os critérios
+                          (Definition of Done)    de qualidade que o
+                                                  incremento deve cumprir
+                                                  para ser considerado
+                                                  concluído.
+  -----------------------------------------------------------------------
 
-- Cada pessoa termina o que começou antes de pegar noutra issue, o que reduz o tempo de ciclo.
-- Com sprints de 4 dias, uma issue começada e não terminada não deixa tempo para a rever.
-- Quem fica bloqueado pede ajuda ou revê o PR de um colega, em vez de abrir uma issue nova.
-- Se o limite for atingido, ninguém puxa mais trabalho até uma issue passar para «Em revisão».
+Cada compromisso dá transparência ao artefacto correspondente: o Product
+Goal orienta o Product Backlog; o Sprint Goal dá foco ao Sprint Backlog;
+e a Definition of Done assegura um entendimento comum sobre a qualidade
+exigida ao Incremento.
+
+## 5. Tratamento dos itens que não cumprem a Definição de Pronto
+
+Um item que não cumpra a Definição de Pronto no final da Sprint **não é
+considerado parte do Incremento concluído**. O trabalho incompleto deve
+voltar a ser considerado no Product Backlog, onde será inspeccionado e,
+se necessário, actualizado e reordenado pelo Product Owner.
+
+Esse item poderá ser seleccionado para uma Sprint futura, de acordo com
+a prioridade e a capacidade da equipa. Não transita automaticamente para
+a Sprint seguinte como trabalho já concluído, nem deve ser apresentado
+como um incremento que cumpre os critérios de qualidade acordados.
+

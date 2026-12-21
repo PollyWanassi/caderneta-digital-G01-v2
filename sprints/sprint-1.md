@@ -47,10 +47,13 @@ Formato escrito: três linhas por membro (o que fiz ontem, o que faço hoje, imp
 *(o planeamento substitui a reunião diária)*
 
 ### 21 de Dezembro
-- **A:** Ontem: [...] · Hoje: [...] · Impedimentos: [...]
-- **B:** Ontem: [...] · Hoje: [...] · Impedimentos: [...]
-- **C:** Ontem: [...] · Hoje: [...] · Impedimentos: [...]
-- **D:** Ontem: [...] · Hoje: [...] · Impedimentos: [...]
+- **A:** Ontem: Dirigiu e efectuou o planeamento, fiz o documento primario da sprint-1 · Hoje: Fiz acompanhamento das tarefas dos outros colegas, fiz a abertura da aplicaçãpo no navegador, completei as regras do quadro o processo.md · Impedimentos: Nenhum
+
+- **B:** Ontem: participou do planeamento. Hoje: elaborou o ficheiro processo.md, documentando os valores do Scrum para o grupo e a equipa, e analisou o Guia do Scrum 2020 para validar os critérios de aceitação. Impedimentos: pull request que está por fazer.
+
+- **C:** Ontem: participou do planeamento. Hoje: elaborou o ficheiro processo.md, documentando os 3 compromissos scrum e analisou o guia do scrum 2020 para validar os critérios de aceitação. Impedimentos: pull request ainda não criado por conta de imprevistos técnicos.
+
+- **D:** Ontem:Participou do planeamento. · Hoje: Não Participou da Reunião · Impedimentos: Problemas familiares
 
 ### 22 de Dezembro
 - **A:** Ontem: [...] · Hoje: [...] · Impedimentos: [...]

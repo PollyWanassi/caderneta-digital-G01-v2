@@ -94,9 +94,44 @@ a prioridade e a capacidade da equipa. Não transita automaticamente para
 a Sprint seguinte como trabalho já concluído, nem deve ser apresentado
 como um incremento que cumpre os critérios de qualidade acordados.
 
-# Regras de uso da IA (Actividade 8)
+## 6. Desafio a vigiar (Actividade 6)
 
-## 6.1. Registo da consulta
+### 6.1. Benefícios relatados
+
+Segundo Ahmad, Markkula e Oivo (2013), entre os benefícios da utilização do Kanban encontram-se:
+
+- Melhor compreensão de todo o processo.
+- Melhor comunicação e coordenação entre as partes interessadas e dentro da equipa.
+
+### 6.2. Desafios relatados
+
+O estudo também identifica os seguintes desafios:
+
+- Dificuldade em gerir o trabalho em curso (WIP).
+- Falta de competências especializadas e de formação.
+
+### 6.3. Desafio escolhido
+
+O grupo escolheu a **falta de competências especializadas e de formação** como principal desafio a vigiar.
+
+O grupo escolheu este desafio por estar a aplicar o Scrum e o Kanban pela primeira vez, o que exige a aprendizagem de novas práticas, ferramentas e formas de organização do trabalho. Por isso, a falta de competências especializadas e de formação é um desafio que poderá afectar o desenvolvimento do projecto.
+
+### 6.4. Medidas para reduzir o desafio
+
+1. Quem ficar bloqueado por falta de conhecimento deverá pedir ajuda ao grupo depois de uma hora sem avanço, em vez de esperar pela reunião diária.
+2. Consultar primeiro os guias oficiais (Scrum Guide, Kanban Guide e GitHub Docs) e só depois recorrer à IA, verificando as respostas obtidas.
+
+### 6.5. Revisão nas retrospectivas
+
+O grupo irá rever este desafio em cada retrospectiva de sprint, avaliando se as medidas adoptadas estão a reduzir as dificuldades e os atrasos. Caso seja necessário, as medidas serão ajustadas.
+
+**Referência bibliográfica:**
+
+Ahmad, M. O., Markkula, J., & Oivo, M. (2013, September). *Kanban in software development: A systematic literature review*. In 2013 39th EUROMICRO Conference on Software Engineering and Advanced Applications (SEAA) (pp. 9–16). IEEE.
+=======
+# 8. Regras de uso da IA (Actividade 8)
+
+## 8.1. Registo da consulta
 
 - **Ferramenta utilizada:** Claude (assistente de Inteligência Artificial).
 - **Data da consulta:** 22-12-2026.
@@ -134,7 +169,7 @@ A ferramenta apresentou a seguinte resposta:
 >
 > Em suma, a Claude IA não disse nada contrário ao Guia, só uma frase que ele não sustenta: "a proteção contra interrupções". O que escapou foram os números (8h, 15 min, 4h, 3h), responsabilidades enumeradas e o Objectivo do Producto.
 
-## 6.2. Comparação com o Scrum Guide 2020
+## 8.2. Comparação com o Scrum Guide 2020
 
 A comparação foi realizada com o *The Scrum Guide 2020*, de Ken Schwaber e Jeff Sutherland, na versão em Português Europeu. Foram identificadas as seguintes diferenças, omissões e imprecisões:
 
@@ -192,7 +227,7 @@ A resposta da IA apresenta correctamente os nomes dos três conjuntos de respons
 
 Esta comparação demonstra que uma resposta gerada por IA pode ser útil como ponto de partida, mas deve ser verificada através de fontes oficiais antes de ser utilizada na documentação do projecto.
 
-## 6.3. Regras de utilização da IA pelo grupo
+## 8.3. Regras de utilização da IA pelo grupo
 
 A Inteligência Artificial pode ser utilizada como ferramenta de apoio à programação, análise, resolução de problemas e elaboração de documentação. No entanto, os conteúdos gerados não devem ser aceites automaticamente. O grupo adopta as seguintes regras:
 
@@ -225,9 +260,10 @@ A Inteligência Artificial pode ser utilizada como ferramenta de apoio à progra
 
 **Responsabilidade final:** a aceitação de qualquer código ou texto produzido com apoio de IA depende da revisão e validação dos membros responsáveis e do cumprimento dos critérios de qualidade definidos pela equipa.
 
-## 6.4. Fonte de consulta
+## 8.4. Fonte de consulta
 
 Schwaber, K. e Sutherland, J. (2020). *The Scrum Guide: The Definitive Guide to Scrum: The Rules of the Game*. Novembro de 2020. Versão em Português Europeu.
 
 - Guia oficial: https://scrumguides.org/
 - PDF em Português Europeu: https://scrumguides.org/docs/scrumguide/v2020/2020-Scrum-Guide-Portuguese-European.pdf
+

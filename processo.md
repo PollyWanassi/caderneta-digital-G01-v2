@@ -94,3 +94,37 @@ a prioridade e a capacidade da equipa. Não transita automaticamente para
 a Sprint seguinte como trabalho já concluído, nem deve ser apresentado
 como um incremento que cumpre os critérios de qualidade acordados.
 
+## 6. Desafio a vigiar (Actividade 6)
+
+### 6.1. Benefícios relatados
+
+Segundo Ahmad, Markkula e Oivo (2013), entre os benefícios da utilização do Kanban encontram-se:
+
+- Melhor compreensão de todo o processo.
+- Melhor comunicação e coordenação entre as partes interessadas e dentro da equipa.
+
+### 6.2. Desafios relatados
+
+O estudo também identifica os seguintes desafios:
+
+- Dificuldade em gerir o trabalho em curso (WIP).
+- Falta de competências especializadas e de formação.
+
+### 6.3. Desafio escolhido
+
+O grupo escolheu a **falta de competências especializadas e de formação** como principal desafio a vigiar.
+
+O grupo escolheu este desafio por estar a aplicar o Scrum e o Kanban pela primeira vez, o que exige a aprendizagem de novas práticas, ferramentas e formas de organização do trabalho. Por isso, a falta de competências especializadas e de formação é um desafio que poderá afectar o desenvolvimento do projecto.
+
+### 6.4. Medidas para reduzir o desafio
+
+1. Quem ficar bloqueado por falta de conhecimento deverá pedir ajuda ao grupo depois de uma hora sem avanço, em vez de esperar pela reunião diária.
+2. Consultar primeiro os guias oficiais (Scrum Guide, Kanban Guide e GitHub Docs) e só depois recorrer à IA, verificando as respostas obtidas.
+
+### 6.5. Revisão nas retrospectivas
+
+O grupo irá rever este desafio em cada retrospectiva de sprint, avaliando se as medidas adoptadas estão a reduzir as dificuldades e os atrasos. Caso seja necessário, as medidas serão ajustadas.
+
+**Referência bibliográfica:**
+
+Ahmad, M. O., Markkula, J., & Oivo, M. (2013, September). *Kanban in software development: A systematic literature review*. In 2013 39th EUROMICRO Conference on Software Engineering and Advanced Applications (SEAA) (pp. 9–16). IEEE.

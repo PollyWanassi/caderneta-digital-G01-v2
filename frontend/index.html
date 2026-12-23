@@ -7,6 +7,26 @@
 </head>
 <body>
     <h1>Caderneta Digital do Coordenador</h1>
-    <p>A aplicação está a funcionar.</p>
+    <p id="saudacao">A verificar sessão...</p>
+    <button id="sair" type="button">Terminar sessão</button>
+
+    <script>
+        // Sem sessão válida, volta ao ecrã de login
+        (async () => {
+            const resposta = await fetch('/api/eu');
+            if (!resposta.ok) {
+                window.location.href = 'login.html';
+                return;
+            }
+            const utilizador = await resposta.json();
+            document.getElementById('saudacao').textContent =
+                'Sessão iniciada como ' + utilizador.username + ' (' + utilizador.perfil + ').';
+        })();
+
+        document.getElementById('sair').addEventListener('click', async () => {
+            await fetch('/api/logout', { method: 'POST' });
+            window.location.href = 'login.html';
+        });
+    </script>
 </body>
 </html>

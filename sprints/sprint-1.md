@@ -37,7 +37,9 @@
 | D | processo.md: desafio a vigiar (actividade 6) | DOCUMENTAÇÃO | 22 a 23 Dez |
 | D | Testar com dados fictícios | CÓDIGO | 20 a 23 Dez |
 
-**Notas do planeamento:** [decisões tomadas, dúvidas, riscos identificados]
+**Notas do planeamento:** [
+                            DECISÕES TOMADAS: Faz-se o PR pelo menos até as 21hrs, Em caso de atraso de uma tarefa, se um dos elementos estiver livre poderá ajudar o outro a terminar a sua tarefa;
+                            RISCOS IDENTIFICADOS: Sobrecarga de tarefas;]
 
 ## 2. Reuniões diárias
 
@@ -47,16 +49,23 @@ Formato escrito: três linhas por membro (o que fiz ontem, o que faço hoje, imp
 *(o planeamento substitui a reunião diária)*
 
 ### 21 de Dezembro
-- **A:** Ontem: [...] · Hoje: [...] · Impedimentos: [...]
-- **B:** Ontem: [...] · Hoje: [...] · Impedimentos: [...]
-- **C:** Ontem: [...] · Hoje: [...] · Impedimentos: [...]
-- **D:** Ontem: [...] · Hoje: [...] · Impedimentos: [...]
+- **A:** Ontem: Dirigiu e efectuou o planeamento, fiz o documento primario da sprint-1 · Hoje: Fiz acompanhamento das tarefas dos outros colegas, fiz a abertura da aplicaçãpo no navegador, completei as regras do quadro o processo.md · Impedimentos: Nenhum
+
+- **B:** Ontem: participou do planeamento. Hoje: elaborou o ficheiro processo.md, documentando os valores do Scrum para o grupo e a equipa, e analisou o Guia do Scrum 2020 para validar os critérios de aceitação. Impedimentos: pull request que está por fazer.
+
+- **C:** Ontem: participou do planeamento. Hoje: elaborou o ficheiro processo.md, documentando os 3 compromissos scrum e analisou o guia do scrum 2020 para validar os critérios de aceitação. Impedimentos: pull request ainda não criado por conta de imprevistos técnicos.
+
+- **D:**  Ontem: Participou da reunião de planeamento na abertura da sprint · Hoje: Criou o documento de requisitos completo, incluindo actores e perfis, requisitos funcionais e não funcionais, histórias de utilizador e critérios de aceitação · Impedimentos: Nenhum.
 
 ### 22 de Dezembro
-- **A:** Ontem: [...] · Hoje: [...] · Impedimentos: [...]
-- **B:** Ontem: [...] · Hoje: [...] · Impedimentos: [...]
-- **C:** Ontem: [...] · Hoje: [...] · Impedimentos: [...]
-- **D:** Ontem: [...] · Hoje: [...] · Impedimentos: [...]
+
+- **A:** Não apresentou actualização das actividades realizadas.
+
+- **B:** Ontem: criou o documento de requisitos e trabalhou na documentação do projecto, incluindo a definição dos valores da equipa e a forma de combinar Scrum e Kanban. Hoje: continuou a documentação no `processo.md`, iniciou a elaboração do modelo de dados (ER) e realizou a revisão dos Pull Requests dos colegas Milonga e João, verificando os critérios de aceitação e aprovando as alterações. Impedimentos: nenhum.
+
+- **C:** Ontem: elaborou o `processo.md`. Hoje: analisou o feedback recebido sobre a Actividade 8, corrigiu e aprofundou a comparação entre a resposta da IA e o Scrum Guide 2020. Incluiu os limites de duração dos eventos Scrum e actualizou as regras de utilização da IA, incluindo validação de código, revisão documental, transparência e protecção de dados. Impedimentos: nenhum.
+
+- **D:** Ontem: criou o documento de requisitos. Hoje: adicionou a secção 6 (Desafio a vigiar) ao `processo.md`, identificando os benefícios e desafios do Kanban e as medidas para reduzir o desafio escolhido pelo grupo. Impedimentos: nenhum.
 
 ### 23 de Dezembro
 - **A:** Ontem: [...] · Hoje: [...] · Impedimentos: [...]
@@ -110,6 +119,6 @@ Formato escrito: três linhas por membro (o que fiz ontem, o que faço hoje, imp
 
 ## 7. Evidências
 
-- Quadro no fim da sprint: `![Quadro](imagens/sprint-1-quadro.png)`
+- Quadro no fim da sprint: `![Quadro](imagens/Captura%20de%20ecrã%202026-12-20%20194245.png)`
 - `git log --oneline --graph`: `![Git log](imagens/sprint-1-git-log.png)`
 - Etiqueta criada: `sprint-1`

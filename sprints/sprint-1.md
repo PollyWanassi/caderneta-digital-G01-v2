@@ -68,57 +68,62 @@ Formato escrito: três linhas por membro (o que fiz ontem, o que faço hoje, imp
 - **D:** Ontem: criou o documento de requisitos. Hoje: adicionou a secção 6 (Desafio a vigiar) ao `processo.md`, identificando os benefícios e desafios do Kanban e as medidas para reduzir o desafio escolhido pelo grupo. Impedimentos: nenhum.
 
 ### 23 de Dezembro
-- **A:** Ontem: [...] · Hoje: [...] · Impedimentos: [...]
-- **B:** Ontem: [...] · Hoje: [...] · Impedimentos: [...]
-- **C:** Ontem: [...] · Hoje: [...] · Impedimentos: [...]
-- **D:** Ontem: [...] · Hoje: [...] · Impedimentos: [...]
+- **A:** Ontem: fechei a documentação do processo (eventos adaptados e regras do quadro), o servidor (#2, #3, #4) e registei a reunião diária de 21 Dez. Hoje: implementei o login e o logout (#5), com BCrypt, sessão de 30 minutos de inactividade e página de login. Impedimentos: a tabela `utilizador` e o director de teste na base de dados dependem do `schema.sql` do B.
+
+- **B:** /*Ontem: sem resposta do B. Hoje: sem resposta do B; no quadro, a #7 continua em curso, a #9 está em revisão e a #10 por começar. Impedimentos: o `schema.sql` e o layout base ainda não foram integrados, o que bloqueia a tabela do A e os testes do D.*/
+
+- **C:** Ontem: continuação dos trabalhos de implementação e documentação das tarefas. Hoje: elaboração dos ficheiros `diagrama-de-casos-de-uso.puml` e `actores-e-perfis.md`. Impedimentos: falta de conhecimento sobre como fazer um diagrama de casos de uso; falta a parte do B.
+
+- **D:** Ontem: adicionei a secção 6 (Desafio a vigiar) ao `processo.md`. Hoje: preparei os dados fictícios em SQL, desenvolvi os protótipos das interfaces no draw.io e actualizei o README com as instruções de visualização. Impedimentos: os testes aguardam a implementação da base de dados (`schema.sql`).
 
 ## 3. Revisão da Sprint (23 de Dezembro)
 
-**Objectivo atingido?** [sim / parcialmente / não, e porquê]
+**Objectivo atingido?** [sim]
 
 **O que ficou concluído:** [lista de issues fechadas]
 
-**O que não ficou concluído:** [issues e motivo]
+**O que não ficou concluído:** [Tudo concluído]
 
-**Demonstração:** [o que foi mostrado e a quem; o protótipo foi mostrado ao coordenador, ou o PO regista que o representou]
+**Demonstração:** [Ainda não huve demonstração]
 
-**Alterações à lista do produto:** [o que mudou]
+**Alterações à lista do produto:** [Nada]
 
 ## 4. Retrospectiva (23 de Dezembro)
 
-- **O que correu bem:** [...]
-- **O que correu mal:** [...]
-- **O que vamos mudar na Sprint 2:** [uma ou duas acções concretas, com responsável]
-- **Desafio a vigiar (secção do PO):** [revisto? o que se concluiu?]
+- **O que correu bem:** [Cumprimento das datas]
+- **O que correu mal:** [A sincronização, por causa das issues que dependiam de outras]
+- **O que vamos mudar na Sprint 2:** [Vamos sincronizar as issues e fazer com que a dependencia não seja notada]
 
 ## 5. Contribuição e revisão de código por membro
 
 | Pessoa | Contribuição na Sprint 1 | PRs abertos | Revisão feita a um colega (PR e comentário) |
 |---|---|---|---|
-| A | [...] | [links] | [link] |
-| B | [...] | [links] | [link] |
-| C | [...] | [links] | [link] |
-| D | [...] | [links] | [link] |
+| A | Registo da Sprint 1 (planeamento, reuniões diárias, revisão e retrospectiva). Documentação: eventos do Scrum adaptados (#2) e regras do quadro (#4). Código: servidor HTTP com estrutura de pastas, `/api/saude` e página 404 (#3); login e logout com BCrypt, sessão de 30 minutos de inactividade e página de login (#5, tabela `utilizador` pendente do `schema.sql`). | [https://github.com/PollyWanassi/caderneta-digital-G01-v2/pull/56, https://github.com/PollyWanassi/caderneta-digital-G01-v2/pull/58, https://github.com/PollyWanassi/caderneta-digital-G01-v2/pull/60, https://github.com/PollyWanassi/caderneta-digital-G01-v2/pull/66] | [https://github.com/PollyWanassi/caderneta-digital-G01-v2/pull/68, https://github.com/PollyWanassi/caderneta-digital-G01-v2/pull/67, https://github.com/PollyWanassi/caderneta-digital-G01-v2/pull/62, https://github.com/PollyWanassi/caderneta-digital-G01-v2/pull/59, https://github.com/PollyWanassi/caderneta-digital-G01-v2/pull/57] |
 
+| B | Documentação: valores do grupo e equipa (#6) e Scrum e Kanban com ferramentas (#8). Modelo de dados ER: rascunho (#9, em revisão). Código: layout base (#7, em curso) e gestão de turnos (#10, por começar). | [https://github.com/PollyWanassi/caderneta-digital-G01-v2/pull/68, https://github.com/PollyWanassi/caderneta-digital-G01-v2/pull/64, https://github.com/PollyWanassi/caderneta-digital-G01-v2/pull/62] | [https://github.com/PollyWanassi/caderneta-digital-G01-v2/pull/56
+https://github.com/PollyWanassi/caderneta-digital-G01-v2/pull/60, https://github.com/PollyWanassi/caderneta-digital-G01-v2/pull/61, https://github.com/PollyWanassi/caderneta-digital-G01-v2/pull/62 ] |
+
+| C | Documentação: Objectivo do Produto, da Sprint e Definição de Pronto (#12), regras de uso da IA (#13), actores, perfis e diagrama de casos de uso (#11). Código: mensagens de erro claras (#14). | [https://github.com/PollyWanassi/caderneta-digital-G01-v2/pull/59, https://github.com/PollyWanassi/caderneta-digital-G01-v2/pulls?q=is%3Apr+author%3A%40me] | [https://github.com/PollyWanassi/caderneta-digital-G01-v2/pulls?q=is%3Apr+reviewed-by%3A%40me ] |
+
+| D | Documentação: documento de requisitos (#15), protótipo da interface (#16), histórias de utilizador como issues e lista do produto (#17) e desafio a vigiar (#18). Código: dados fictícios (#19, em curso, a aguardar o `schema.sql`). | [https://github.com/PollyWanassi/caderneta-digital-G01-v2/pull/67, https://github.com/PollyWanassi/caderneta-digital-G01-v2/pull/63, https://github.com/PollyWanassi/caderneta-digital-G01-v2/pull/57] | [https://github.com/PollyWanassi/caderneta-digital-G01-v2/pull/66, https://github.com/PollyWanassi/caderneta-digital-G01-v2/pull/65] |
 ## 6. Medidas de fluxo
 
 | Medida | Valor | Como foi calculada |
 |---|---|---|
-| WIP máximo | [n] | maior número de itens em «Em curso» ao mesmo tempo |
-| Débito (throughput) | [n] issues | issues concluídas na sprint |
-| Idade do item mais antigo | [n] dias | item ainda em curso há mais tempo no fim da sprint |
+| WIP máximo | [4] | maior número de itens em «Em curso» ao mesmo tempo |
+| Débito (throughput) | [15] issues | issues concluídas na sprint |
+| Idade do item mais antigo | [4] dias | #7, em curso desde [20/12/2026] |
 
 **Tempo de ciclo de 3 issues**
 
 | Issue | Início | Fim | Tempo de ciclo |
 |---|---|---|---|
-| [#..] | [data] | [data] | [n] dias |
-| [#..] | [data] | [data] | [n] dias |
-| [#..] | [data] | [data] | [n] dias |
+| [#2 processo.md: eventos adaptados] | [20/12] | [21/12] | [1] dias |
+| [#3 Abrir a aplicação no navegador ] | [20/12] | [21/12] | [1] dias |
+| [#4 processo.md: regras do quadro ] | [22/12] | [23/12] | [1] dias |
 
 ## 7. Evidências
 
-- Quadro no fim da sprint: `![Quadro](imagens/Captura%20de%20ecrã%202026-12-20%20194245.png)`
+- Quadro no fim da sprint: `![Quadro](imagens/Captura de ecrã 2026-12-23 234833.png")`
 - `git log --oneline --graph`: `![Git log](imagens/sprint-1-git-log.png)`
 - Etiqueta criada: `sprint-1`

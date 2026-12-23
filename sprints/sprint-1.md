@@ -58,10 +58,14 @@ Formato escrito: três linhas por membro (o que fiz ontem, o que faço hoje, imp
 - **D:**  Ontem: Participou da reunião de planeamento na abertura da sprint · Hoje: Criou o documento de requisitos completo, incluindo actores e perfis, requisitos funcionais e não funcionais, histórias de utilizador e critérios de aceitação · Impedimentos: Nenhum.
 
 ### 22 de Dezembro
-- **A:** Ontem: [...] · Hoje: [...] · Impedimentos: [...]
-- **B:** Ontem: [...] · Hoje: [...] · Impedimentos: [...]
-- **C:** Ontem: [...] · Hoje: [...] · Impedimentos: [...]
-- **D:** Ontem: [...] · Hoje: [...] · Impedimentos: [...]
+
+- **A:** Não apresentou actualização das actividades realizadas.
+
+- **B:** Ontem: criou o documento de requisitos e trabalhou na documentação do projecto, incluindo a definição dos valores da equipa e a forma de combinar Scrum e Kanban. Hoje: continuou a documentação no `processo.md`, iniciou a elaboração do modelo de dados (ER) e realizou a revisão dos Pull Requests dos colegas Milonga e João, verificando os critérios de aceitação e aprovando as alterações. Impedimentos: nenhum.
+
+- **C:** Ontem: elaborou o `processo.md`. Hoje: analisou o feedback recebido sobre a Actividade 8, corrigiu e aprofundou a comparação entre a resposta da IA e o Scrum Guide 2020. Incluiu os limites de duração dos eventos Scrum e actualizou as regras de utilização da IA, incluindo validação de código, revisão documental, transparência e protecção de dados. Impedimentos: nenhum.
+
+- **D:** Ontem: criou o documento de requisitos. Hoje: adicionou a secção 6 (Desafio a vigiar) ao `processo.md`, identificando os benefícios e desafios do Kanban e as medidas para reduzir o desafio escolhido pelo grupo. Impedimentos: nenhum.
 
 ### 23 de Dezembro
 - **A:** Ontem: [...] · Hoje: [...] · Impedimentos: [...]

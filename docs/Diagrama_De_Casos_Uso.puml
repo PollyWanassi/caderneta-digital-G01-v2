@@ -1,0 +1,311 @@
+@startuml
+title Diagrama Geral de Casos de Uso\nCaderneta Digital do Coordenador de Turno
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam actorStyle awesome
+
+skinparam usecase {
+    BackgroundColor White
+    BorderColor #334155
+    ArrowColor #334155
+}
+
+' ==========================================
+' ACTORES
+' ==========================================
+
+actor "Utilizador" as U
+actor "Director" as D
+actor "Coordenador\nde turno" as C
+
+D --|> U
+C --|> U
+
+rectangle "Caderneta Digital do Coordenador de Turno" {
+
+    ' ==========================================
+    ' ACESSO E ADMINISTRACAO
+    ' ==========================================
+
+    package "Acesso e administracao" {
+        usecase "Iniciar sessao" as UC01
+        usecase "Terminar sessao" as UC02
+        usecase "Controlar acesso por perfil\ne turno" as UC03
+
+        usecase "Gerir utilizadores" as UC04
+        usecase "Atribuir perfil" as UC05
+        usecase "Associar coordenador\na um turno" as UC06
+
+        usecase "Gerir turnos" as UC07
+        usecase "Gerir cursos" as UC08
+        usecase "Gerir classes" as UC09
+    }
+
+    ' ==========================================
+    ' TURMAS E ALUNOS
+    ' ==========================================
+
+    package "Turmas e alunos" {
+        usecase "Gerir turmas do seu turno" as UC10
+        usecase "Associar alunos\na uma turma" as UC11
+        usecase "Gerir alunos" as UC12
+        usecase "Pesquisar e filtrar listas" as UC13
+    }
+
+    ' ==========================================
+    ' ENCARREGADOS
+    ' ==========================================
+
+    package "Encarregados de educacao" {
+        usecase "Gerir encarregados\nde educacao" as UC14
+        usecase "Associar encarregados\na alunos" as UC15
+    }
+
+    ' ==========================================
+    ' OCORRENCIAS
+    ' ==========================================
+
+    package "Ocorrencias" {
+        usecase "Registar ocorrencia" as UC16
+        usecase "Consultar e listar ocorrencias" as UC17
+        usecase "Editar ocorrencia" as UC18
+        usecase "Remover ocorrencia" as UC19
+
+        usecase "Associar alunos\na ocorrencia" as UC20
+        usecase "Definir papel de cada aluno\nna ocorrencia" as UC21
+        usecase "Gerir intervenientes\nda ocorrencia" as UC22
+    }
+
+    ' ==========================================
+    ' MEDIDAS E HISTORICO
+    ' ==========================================
+
+    package "Medidas e historico" {
+        usecase "Gerir medidas aplicadas" as UC23
+        usecase "Acompanhar cumprimento\ndas medidas" as UC24
+        usecase "Consultar historico\nindividual do aluno" as UC25
+
+        usecase "Consultar indicadores de\ncumprimento das medidas" as UC26
+        usecase "Listar medidas em atraso" as UC27
+    }
+
+    ' ==========================================
+    ' CONTACTOS E REUNIOES
+    ' ==========================================
+
+    package "Contactos, reunioes e notificacoes" {
+        usecase "Gerir contactos\ncom encarregados" as UC28
+        usecase "Gerir reunioes" as UC29
+        usecase "Receber lembretes\nde reunioes" as UC30
+        usecase "Consultar notificacoes" as UC31
+    }
+
+    ' ==========================================
+    ' RELATORIOS
+    ' ==========================================
+
+    package "Relatorios" {
+        usecase "Gerar resumo de ocorrencias\npor turma" as UC32
+        usecase "Gerar resumo de ocorrencias\npor turma e turno" as UC33
+    }
+}
+
+' ==========================================
+' FUNCIONALIDADES COMUNS
+' ==========================================
+
+U --> UC01
+U --> UC02
+U --> UC03
+U --> UC13
+
+' ==========================================
+' FUNCIONALIDADES DO DIRECTOR
+' ==========================================
+
+D --> UC04
+D --> UC06
+D --> UC07
+D --> UC08
+D --> UC09
+D --> UC33
+
+UC04 ..> UC05 : <<include>>
+
+' ==========================================
+' FUNCIONALIDADES DO COORDENADOR
+' ==========================================
+
+C --> UC10
+C --> UC11
+C --> UC12
+C --> UC14
+C --> UC15
+
+C --> UC16
+C --> UC17
+C --> UC18
+C --> UC19
+C --> UC20
+C --> UC22
+
+C --> UC23
+C --> UC24
+C --> UC25
+C --> UC26
+C --> UC27
+
+C --> UC28
+C --> UC29
+C --> UC30
+C --> UC31
+C --> UC32
+
+UC20 ..> UC21 : <<include>>
+
+' ==========================================
+' OBSERVACOES SOBRE OS REQUISITOS
+' ==========================================
+
+note right of UC03
+  As funcionalidades e os dados sao
+  limitados pelo perfil.
+  O Coordenador so acede aos dados
+  do seu turno.
+  A autorizacao e validada no servidor.
+end note
+
+note right of UC04
+  Registar, listar, consultar,
+  editar e desactivar utilizadores.
+end note
+
+note right of UC10
+  Gerir apenas turmas do seu turno.
+  Inclui registar, listar, consultar,
+  editar e remover.
+end note
+
+note right of UC11
+  Associar alunos a turmas,
+  transferir alunos ou remove-los
+  de uma turma.
+end note
+
+note right of UC12
+  Registar, listar, consultar,
+  editar e desactivar alunos.
+end note
+
+note right of UC14
+  RF11 - Funcionalidade Extra.
+  Registar, listar, consultar,
+  editar e remover encarregados.
+end note
+
+note right of UC15
+  RF12 - Funcionalidade Extra.
+  Associacao entre alunos e encarregados,
+  indicando o parentesco.
+end note
+
+note right of UC20
+  Uma ocorrencia pode envolver
+  varios alunos.
+  Um aluno pode estar associado
+  a varias ocorrencias.
+end note
+
+note right of UC21
+  Papeis permitidos:
+  autor, vitima ou outro.
+end note
+
+note right of UC22
+  Tipos de intervenientes:
+  testemunha, professor ou funcionario.
+  Pode incluir uma observacao.
+end note
+
+note right of UC23
+  Medida ligada a um aluno e a
+  uma ocorrencia.
+  Inclui descricao, decisao,
+  data da decisao e prazo.
+end note
+
+note right of UC24
+  Estado: pendente ou cumprida.
+  O estado em atraso e calculado
+  quando o prazo e ultrapassado.
+end note
+
+note right of UC25
+  Mostra ocorrencias e medidas e,
+  quando existam, contactos e reunioes,
+  por ordem cronologica.
+end note
+
+note right of UC26
+  RF25 - Funcionalidade Extra.
+  Numero de medidas por estado e
+  percentagem de cumprimento.
+end note
+
+note right of UC27
+  RF26 - Funcionalidade Extra.
+  Apresenta aluno, medida e prazo.
+end note
+
+note right of UC28
+  RF19 - Funcionalidade Extra.
+  Gerir contactos com encarregados.
+end note
+
+note right of UC29
+  RF20 - Funcionalidade Extra.
+  Agendar, listar, consultar,
+  editar e cancelar reunioes.
+end note
+
+note right of UC30
+  RF21 - Funcionalidade Extra.
+  Lembrete apresentado 24 horas
+  antes da reuniao agendada.
+end note
+
+note right of UC31
+  RF22 - Funcionalidade Extra.
+  Consultar notificacoes e
+  marca-las como lidas.
+end note
+
+note right of UC32
+  RF23 - Funcionalidade Extra.
+  Resumo por turma, limitado ao
+  turno do Coordenador e ao periodo escolhido.
+end note
+
+note right of UC33
+  RF24 - Funcionalidade Extra.
+  Resumo por turma e por turno,
+  no periodo escolhido.
+end note
+
+note bottom of UC13
+  Pesquisa e filtros nas listas
+  de alunos, turmas e utilizadores.
+end note
+
+note bottom of UC03
+  Outros envolvidos sem conta nem perfil:
+  alunos, encarregados de educacao,
+  professores e funcionarios.
+  Nao utilizam directamente a aplicacao.
+  Surgem nos registos como envolvidos,
+  testemunhas ou contactos.
+end note
+
+@enduml

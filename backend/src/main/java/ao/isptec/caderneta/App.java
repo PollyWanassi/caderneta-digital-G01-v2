@@ -1,5 +1,9 @@
 package ao.isptec.caderneta;
 
+import ao.isptec.caderneta.controller.AuthController;
+import ao.isptec.caderneta.dao.UtilizadorDaoMemoria;
+import ao.isptec.caderneta.security.GestorSessoes;
+
 import ao.isptec.caderneta.util.Http;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
@@ -59,6 +63,10 @@ public class App {
             }
             Http.json(troca, 200, "{\"estado\":\"ok\"}");
         }));
+
+                // Login, logout e sessão (utilizadores em memória até haver a tabela)
+        GestorSessoes sessoes = new GestorSessoes();
+        new AuthController(UtilizadorDaoMemoria.comDadosDeTeste(), sessoes).registar(servidor);
 
         // Tudo o resto: ficheiros do frontend ou 404
         servidor.createContext("/", Http.seguro(troca -> servirFicheiro(troca, raiz)));

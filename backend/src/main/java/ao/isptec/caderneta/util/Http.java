@@ -1,5 +1,9 @@
 package ao.isptec.caderneta.util;
 
+import java.net.URLDecoder;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpHandler;
 
@@ -73,6 +77,46 @@ public final class Http {
         json(troca, codigo, "{\"erro\":" + aspas(mensagem) + "}");
     }
 
+        private static final int MAX_CORPO = 10_000;   // bytes
+
+    /** Lê um formulário "a=1&b=2" do corpo do pedido, já descodificado. */
+    public static Map<String, String> lerFormulario(HttpExchange troca) throws IOException {
+        byte[] bytes = troca.getRequestBody().readNBytes(MAX_CORPO + 1);
+        if (bytes.length > MAX_CORPO) {
+            throw new IllegalArgumentException("Pedido demasiado grande.");
+        }
+        String corpo = new String(bytes, StandardCharsets.UTF_8);
+        Map<String, String> campos = new HashMap<>();
+        if (corpo.isBlank()) {
+            return campos;
+        }
+        for (String par : corpo.split("&")) {
+            int i = par.indexOf('=');
+            String chave = i < 0 ? par : par.substring(0, i);
+            String valor = i < 0 ? "" : par.substring(i + 1);
+            campos.put(URLDecoder.decode(chave, StandardCharsets.UTF_8),
+                       URLDecoder.decode(valor, StandardCharsets.UTF_8));
+        }
+        return campos;
+    }
+
+    public static String lerCookie(HttpExchange troca, String nome) {
+        List<String> cabecalhos = troca.getRequestHeaders().get("Cookie");
+        if (cabecalhos == null) {
+            return null;
+        }
+        for (String cabecalho : cabecalhos) {
+            for (String parte : cabecalho.split(";")) {
+                String p = parte.trim();
+                int i = p.indexOf('=');
+                if (i > 0 && p.substring(0, i).equals(nome)) {
+                    return p.substring(i + 1);
+                }
+            }
+        }
+        return null;
+    }
+    
     /** Põe um texto entre aspas para JSON, escapando os caracteres especiais. */
     public static String aspas(String texto) {
         StringBuilder sb = new StringBuilder("\"");

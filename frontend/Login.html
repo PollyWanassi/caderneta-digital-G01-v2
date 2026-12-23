@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Iniciar sessão - Caderneta Digital</title>
+    <style>
+        body { font-family: system-ui, sans-serif; background: #f4f6f9; margin: 0;
+               display: flex; min-height: 100vh; align-items: center; justify-content: center; }
+        main { background: #fff; padding: 2rem; border-radius: 10px; width: 100%;
+               max-width: 360px; margin: 1rem; box-shadow: 0 1px 6px rgba(0,0,0,.15); }
+        h1 { font-size: 1.4rem; color: #123c69; margin-top: 0; }
+        label { display: block; margin-top: 1rem; font-weight: 600; }
+        input { width: 100%; padding: .6rem; margin-top: .3rem; font-size: 1rem;
+                border: 1px solid #6c757d; border-radius: 6px; box-sizing: border-box; }
+        button { margin-top: 1.5rem; width: 100%; padding: .7rem; font-size: 1rem;
+                 background: #123c69; color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
+        :focus-visible { outline: 3px solid #f0a500; outline-offset: 2px; }
+        #erro { color: #b02a37; margin-top: 1rem; min-height: 1.2rem; }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Caderneta Digital do Coordenador</h1>
+        <form id="formulario">
+            <label for="username">Nome de utilizador</label>
+            <input id="username" name="username" type="text" autocomplete="username" required>
+
+            <label for="senha">Palavra-passe</label>
+            <input id="senha" name="senha" type="password" autocomplete="current-password" required>
+
+            <button type="submit">Iniciar sessão</button>
+            <p id="erro" role="alert"></p>
+        </form>
+    </main>
+
+    <script>
+        document.getElementById('formulario').addEventListener('submit', async (evento) => {
+            evento.preventDefault();
+            const erro = document.getElementById('erro');
+            erro.textContent = '';
+
+            const corpo = new URLSearchParams({
+                username: document.getElementById('username').value,
+                senha: document.getElementById('senha').value
+            });
+
+            try {
+                const resposta = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: corpo
+                });
+                if (resposta.ok) {
+                    window.location.href = '/';
+                    return;
+                }
+                const dados = await resposta.json();
+                erro.textContent = dados.erro || 'Não foi possível iniciar sessão.';
+            } catch (e) {
+                erro.textContent = 'Sem ligação ao servidor. Tente novamente.';
+            }
+        });
+    </script>
+</body>
+</html>

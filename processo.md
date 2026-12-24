@@ -363,3 +363,23 @@ Schwaber, K. e Sutherland, J. (2020). *The Scrum Guide: The Definitive Guide to 
 - Guia oficial: https://scrumguides.org/
 - PDF em Português Europeu: https://scrumguides.org/docs/scrumguide/v2020/2020-Scrum-Guide-Portuguese-European.pdf
 
+
+
+
+### 9.Testes manuais — Gestão de Turnos
+
+Foram realizados testes manuais às funcionalidades de gestão de turnos, com os seguintes resultados:
+
+| Caso de teste | Resultado obtido |
+|---|---|
+| Registar turno | Sucesso |
+| Listar turnos | Sucesso |
+| Editar turno | Sucesso |
+| Remover turno | Sucesso |
+| Registar turno sem nome | Sistema impede o registo |
+| Registar turno com nome duplicado | Sistema impede a duplicação |
+| Remover turno em utilização | Sistema impede a remoção e apresenta o motivo |
+| Confirmar remoção | Sistema apresenta confirmação e explica a consequência |
+| Navegação utilizando apenas o teclado | Todas as operações foram realizadas sem utilizar o rato |
+
+**Resultado geral:** Todos os casos de teste executados apresentaram os resultados esperados.

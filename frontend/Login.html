@@ -33,34 +33,28 @@
             <p id="erro" role="alert"></p>
         </form>
     </main>
+<script src="js/api.js"></script>
 
-    <script>
-        document.getElementById('formulario').addEventListener('submit', async (evento) => {
-            evento.preventDefault();
-            const erro = document.getElementById('erro');
-            erro.textContent = '';
+<script>
+    document.getElementById('formulario').addEventListener('submit', async (evento) => {
+        evento.preventDefault();
 
-            const corpo = new URLSearchParams({
-                username: document.getElementById('username').value,
-                senha: document.getElementById('senha').value
-            });
+        const erro = document.getElementById('erro');
+        erro.textContent = '';
 
-            try {
-                const resposta = await fetch('/api/login', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                    body: corpo
-                });
-                if (resposta.ok) {
-                    window.location.href = '/';
-                    return;
-                }
-                const dados = await resposta.json();
-                erro.textContent = dados.erro || 'Não foi possível iniciar sessão.';
-            } catch (e) {
-                erro.textContent = 'Sem ligação ao servidor. Tente novamente.';
-            }
+        const corpo = new URLSearchParams({
+            username: document.getElementById('username').value,
+            senha: document.getElementById('senha').value
         });
-    </script>
+
+        try {
+            await fazerPedido('/login', 'POST', corpo);
+            window.location.href = '/';
+
+        } catch (e) {
+            erro.textContent = e.message;
+        }
+    });
+</script>
 </body>
 </html>

@@ -1,0 +1,119 @@
+/* Configurações gerais */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: Arial, sans-serif;
+    background-color: #f5f7fa;
+    color: #212529;
+}
+
+/* Barra de navegação */
+.navbar-principal {
+    background-color: #123c69;
+    color: white;
+    padding: 16px 20px;
+}
+
+.navbar-principal h1 {
+    margin: 0;
+    font-size: 1.3rem;
+}
+
+/* Conteúdo principal */
+.conteudo-principal {
+    width: 100%;
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+    flex: 1;
+}
+
+.painel {
+    background-color: white;
+    padding: 24px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Rodapé */
+.footer-principal {
+    background-color: #123c69;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: auto;
+}
+
+/* Foco visível para navegação por teclado */
+:focus-visible {
+    outline: 3px solid #f0ad4e;
+    outline-offset: 3px;
+}
+
+/* Adaptação para telemóveis */
+@media (max-width: 576px) {
+    .navbar-principal {
+        padding: 14px;
+    }
+
+    .navbar-principal h1 {
+        font-size: 1.1rem;
+    }
+
+    .conteudo-principal {
+        margin: 20px auto;
+        padding: 0 12px;
+    }
+
+    .painel {
+        padding: 16px;
+    }
+}
+
+.navbar-principal {
+    background-color: #123c69;
+    padding: 14px 0;
+}
+
+.navbar-principal .container {
+    max-width: 1140px;
+    padding-left: 24px;
+    padding-right: 24px;
+}
+
+.navbar-principal .navbar-brand {
+    color: white;
+    font-size: 1.15rem;
+    font-weight: bold;
+}
+
+.navbar-principal .navbar-collapse {
+    justify-content: flex-end;
+}
+
+.navbar-principal .navbar-nav {
+    margin-left: auto;
+}
+
+.navbar-principal .nav-link {
+    color: white;
+    padding: 8px 16px;
+}
+
+.navbar-principal .nav-link:hover {
+    color: #f0ad4e;
+}
+
+@media (max-width: 576px) {
+    .navbar-principal .navbar-brand {
+        font-size: 1rem;
+        max-width: 75%;
+        white-space: normal;
+    }
+}

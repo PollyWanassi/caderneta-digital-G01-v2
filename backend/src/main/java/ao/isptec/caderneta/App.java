@@ -15,6 +15,12 @@ import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
 import java.util.Map;
 
+import ao.isptec.caderneta.controller.TurnoController;
+import ao.isptec.caderneta.dao.TurnoDaoSQLite;
+import ao.isptec.caderneta.service.TurnoService;
+import ao.isptec.caderneta.database.ConexaoBD;
+import java.sql.SQLException;
+
 /** Ponto de entrada: arranca o servidor HTTP do JDK e serve a pasta frontend/. */
 public class App {
 
@@ -46,7 +52,12 @@ public class App {
             </html>
             """;
 
-    public static void main(String[] args) throws IOException {
+    public static void main(String[] args) throws IOException, SQLException {
+
+       // Inicializar a base de dados
+        ConexaoBD.inicializarBanco();
+
+        System.out.println("Base de dados inicializada com sucesso.");
 
         // Funciona quer se arranque na raiz do projecto, quer dentro de backend/
         Path pasta = Files.exists(Path.of("frontend"))
@@ -65,9 +76,20 @@ public class App {
         }));
 
                 // Login, logout e sessão (utilizadores em memória até haver a tabela)
-        GestorSessoes sessoes = new GestorSessoes();
-        new AuthController(UtilizadorDaoMemoria.comDadosDeTeste(), sessoes).registar(servidor);
+       GestorSessoes sessoes = new GestorSessoes();
 
+        // Autenticação
+        new AuthController(
+                UtilizadorDaoMemoria.comDadosDeTeste(),
+                sessoes
+        ).registar(servidor);
+
+        // Gestão de turnos
+        TurnoService turnoService = new TurnoService(
+                new TurnoDaoSQLite()
+        );
+
+        new TurnoController(turnoService, sessoes).registar(servidor);
         // Tudo o resto: ficheiros do frontend ou 404
         servidor.createContext("/", Http.seguro(troca -> servirFicheiro(troca, raiz)));
 

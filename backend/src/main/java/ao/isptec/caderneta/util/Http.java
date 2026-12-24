@@ -13,11 +13,19 @@ import java.nio.charset.StandardCharsets;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+/*adicionado por trevor */
+import java.io.InputStream;
+import java.net.URLDecoder;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
 /**
  * Funções de apoio para responder em HTTP
  * e centralizar o tratamento de erros.
  */
 public final class Http {
+
+    
 
     private static final Logger LOGGER =
             Logger.getLogger(Http.class.getName());
@@ -244,4 +252,96 @@ public final class Http {
 
         return sb.append('"').toString();
     }
+
+    /*adicionado por trevor */
+
+    /**
+     * Lê os dados enviados através de um formulário
+     * com o formato application/x-www-form-urlencoded.
+     */
+    public static Map<String, String> lerFormulario(
+            HttpExchange troca) throws IOException {
+
+        String tipo = troca.getRequestHeaders()
+                .getFirst("Content-Type");
+
+        if (tipo == null ||
+                !tipo.toLowerCase().startsWith(
+                        "application/x-www-form-urlencoded")) {
+            throw new IllegalArgumentException(
+                    "Tipo de conteúdo inválido."
+            );
+        }
+
+        InputStream entrada = troca.getRequestBody();
+
+        byte[] dados = entrada.readNBytes(1024 * 1024 + 1);
+
+        if (dados.length > 1024 * 1024) {
+            throw new IllegalArgumentException(
+                    "Formulário demasiado grande."
+            );
+        }
+
+        String corpo = new String(
+                dados,
+                StandardCharsets.UTF_8
+        );
+
+        Map<String, String> campos = new LinkedHashMap<>();
+
+        if (corpo.isBlank()) {
+            return campos;
+        }
+
+        for (String par : corpo.split("&")) {
+
+            String[] partes = par.split("=", 2);
+
+            String chave = URLDecoder.decode(
+                    partes[0],
+                    StandardCharsets.UTF_8
+            );
+
+            String valor = partes.length > 1
+                    ? URLDecoder.decode(
+                            partes[1],
+                            StandardCharsets.UTF_8
+                    )
+                    : "";
+
+            campos.putIfAbsent(chave, valor);
+        }
+
+        return campos;
+    }
+
+    /**
+     * Obtém o valor de um cookie pelo seu nome.
+     */
+    public static String lerCookie(
+            HttpExchange troca,
+            String nome) {
+
+        String cookies = troca.getRequestHeaders()
+                .getFirst("Cookie");
+
+        if (cookies == null || cookies.isBlank()) {
+            return null;
+        }
+
+        for (String cookie : cookies.split(";")) {
+
+            String[] partes = cookie.trim().split("=", 2);
+
+            if (partes.length == 2 &&
+                    partes[0].trim().equals(nome)) {
+
+                return partes[1].trim();
+            }
+        }
+
+        return null;
+    }
+
 }

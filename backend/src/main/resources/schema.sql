@@ -89,9 +89,12 @@ CREATE TABLE IF NOT EXISTS aluno (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     nome TEXT NOT NULL,
     numero_processo TEXT NOT NULL UNIQUE,
-    data_nascimento TEXT,
-    contacto TEXT,
+    data_nascimento TEXT NOT NULL,
+    sexo TEXT NOT NULL,
+    contacto TEXT NOT NULL,
     turma_id INTEGER NOT NULL,
+    activo INTEGER NOT NULL DEFAULT 1
+        CHECK (activo IN (0, 1)),
 
     FOREIGN KEY (turma_id)
         REFERENCES turma(id)

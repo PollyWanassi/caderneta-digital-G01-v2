@@ -23,6 +23,10 @@ import java.nio.file.Path;
 import java.sql.SQLException;
 import java.util.Map;
 
+import ao.isptec.caderneta.dao.AlunoDaoSQLite;
+import ao.isptec.caderneta.service.AlunoService;
+import ao.isptec.caderneta.controller.AlunoController;
+
 /** Ponto de entrada: arranca o servidor HTTP do JDK e serve a pasta frontend/. */
 public class App {
 
@@ -94,7 +98,14 @@ public class App {
         TurnoService turnoService = new TurnoService(new TurnoDaoSQLite());
         new TurnoController(turnoService, sessoes).registar(servidor);
 
-        // 5. Tudo o resto: ficheiros do frontend ou 404
+	// Gestão de alunos
+	AlunoService alunoService = new AlunoService(
+        	new AlunoDaoSQLite()
+	);
+
+	new AlunoController(alunoService, sessoes).registar(servidor);
+
+        // Tudo o resto: ficheiros do frontend ou 404
         servidor.createContext("/", Http.seguro(troca -> servirFicheiro(troca, raiz)));
 
         servidor.start();

@@ -1,51 +1,51 @@
 package ao.isptec.caderneta.model;
 
-import ao.isptec.caderneta.exception.ValidacaoException;
+import java.time.LocalDate;
 
-/**
- * Classe-base (herança): o que uma pessoa tem em comum.
- * O Utilizador herda daqui, e o Aluno e o Encarregado também vão herdar.
- * É abstract: nunca se cria uma Pessoa solta.
- */
-public abstract class Pessoa {
+public class Pessoa {
 
     private String nome;
+    private LocalDate dataNascimento;
+    private String sexo;
     private String contacto;
 
-    /** Valida o nome e devolve-o sem espaços nas pontas. */
-    public static String validarNome(String nome) {
-        if (nome == null || nome.isBlank()) {
-            throw new ValidacaoException("nome", "O nome é obrigatório.");
-        }
-        String limpo = nome.trim();
-        if (limpo.length() > 100) {
-            throw new ValidacaoException("nome", "O nome não pode ter mais de 100 caracteres.");
-        }
-        return limpo;
+    public Pessoa(String nome, LocalDate dataNascimento,
+                  String sexo, String contacto) {
+        this.nome = nome;
+        this.dataNascimento = dataNascimento;
+        this.sexo = sexo;
+        this.contacto = contacto;
     }
 
     public String getNome() {
         return nome;
     }
 
-    public final void setNome(String nome) {
-        this.nome = validarNome(nome);
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+
+    public LocalDate getDataNascimento() {
+        return dataNascimento;
+    }
+
+    public void setDataNascimento(LocalDate dataNascimento) {
+        this.dataNascimento = dataNascimento;
+    }
+
+    public String getSexo() {
+        return sexo;
+    }
+
+    public void setSexo(String sexo) {
+        this.sexo = sexo;
     }
 
     public String getContacto() {
         return contacto;
     }
 
-    /** Opcional: vazio fica guardado como null. */
-    public final void setContacto(String contacto) {
-        if (contacto == null || contacto.isBlank()) {
-            this.contacto = null;
-            return;
-        }
-        String limpo = contacto.trim();
-        if (limpo.length() > 30) {
-            throw new ValidacaoException("contacto", "O contacto não pode ter mais de 30 caracteres.");
-        }
-        this.contacto = limpo;
+    public void setContacto(String contacto) {
+        this.contacto = contacto;
     }
 }

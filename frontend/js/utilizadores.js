@@ -120,7 +120,7 @@ async function listarUtilizadores() {
 
 function tratarErroGeral(erro) {
     if (erro.status === 401) {
-        window.location.href = "/Login.html";
+        window.location.href = "/login.html";
         return;
     }
     if (erro.status === 403) {

@@ -3,10 +3,11 @@ const API_URL = "/api";
 
 // Erro específico da API
 class ErroApi extends Error {
-    constructor(status, mensagem) {
+    constructor(status, mensagem, campo = null) {
         super(mensagem);
         this.name = "ErroApi";
         this.status = status;
+        this.campo = campo;
     }
 }
 
@@ -35,7 +36,7 @@ async function fazerPedido(endpoint, metodo = "GET", dados = null) {
     try {
         resposta = await fetch(`${API_URL}${endpoint}`, opcoes);
     } catch (erro) {
-        throw new Error("Sem ligação ao servidor. Verifique a ligação e tente novamente.");
+               throw new ErroApi(resposta.status, mensagem, resultado?.campo);
     }
 
     if (resposta.status === 204) {

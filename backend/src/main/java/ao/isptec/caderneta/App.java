@@ -1,10 +1,17 @@
 package ao.isptec.caderneta;
 
 import ao.isptec.caderneta.controller.AuthController;
-import ao.isptec.caderneta.dao.UtilizadorDaoMemoria;
+import ao.isptec.caderneta.controller.TurnoController;
+import ao.isptec.caderneta.controller.UtilizadorController;
+import ao.isptec.caderneta.dao.TurnoDaoSQLite;
+import ao.isptec.caderneta.dao.UtilizadorDao;
+import ao.isptec.caderneta.dao.UtilizadorDaoSQLite;
+import ao.isptec.caderneta.database.ConexaoBD;
 import ao.isptec.caderneta.security.GestorSessoes;
-
+import ao.isptec.caderneta.service.TurnoService;
+import ao.isptec.caderneta.service.UtilizadorService;
 import ao.isptec.caderneta.util.Http;
+
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 
@@ -13,13 +20,8 @@ import java.net.InetSocketAddress;
 import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
-import java.util.Map;
-
-import ao.isptec.caderneta.controller.TurnoController;
-import ao.isptec.caderneta.dao.TurnoDaoSQLite;
-import ao.isptec.caderneta.service.TurnoService;
-import ao.isptec.caderneta.database.ConexaoBD;
 import java.sql.SQLException;
+import java.util.Map;
 
 import ao.isptec.caderneta.dao.AlunoDaoSQLite;
 import ao.isptec.caderneta.service.AlunoService;
@@ -58,9 +60,8 @@ public class App {
 
     public static void main(String[] args) throws IOException, SQLException {
 
-       // Inicializar a base de dados
+        // 1. Inicializar a base de dados (cria as tabelas se não existirem)
         ConexaoBD.inicializarBanco();
-
         System.out.println("Base de dados inicializada com sucesso.");
 
         // Funciona quer se arranque na raiz do projecto, quer dentro de backend/
@@ -79,20 +80,22 @@ public class App {
             Http.json(troca, 200, "{\"estado\":\"ok\"}");
         }));
 
-                // Login, logout e sessão (utilizadores em memória até haver a tabela)
-       GestorSessoes sessoes = new GestorSessoes();
+        // 2. Sessões
+        GestorSessoes sessoes = new GestorSessoes();
 
-        // Autenticação
-        new AuthController(
-                UtilizadorDaoMemoria.comDadosDeTeste(),
-                sessoes
-        ).registar(servidor);
+        // 3. Utilizadores guardados na base de dados
+        UtilizadorDao utilizadores = new UtilizadorDaoSQLite();
+        UtilizadorService utilizadorService = new UtilizadorService(utilizadores);
+        utilizadorService.criarContasDeTeste();
 
-        // Gestão de turnos
-        TurnoService turnoService = new TurnoService(
-                new TurnoDaoSQLite()
-        );
+        // Autenticação (login, logout, sessão)
+        new AuthController(utilizadores, sessoes).registar(servidor);
 
+        // Gestão de utilizadores (só o director)
+        new UtilizadorController(utilizadorService, sessoes).registar(servidor);
+
+        // 4. Gestão de turnos
+        TurnoService turnoService = new TurnoService(new TurnoDaoSQLite());
         new TurnoController(turnoService, sessoes).registar(servidor);
 
 	// Gestão de alunos

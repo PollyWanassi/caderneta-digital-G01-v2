@@ -50,10 +50,10 @@ Registar em cada dia, por membro, três pontos: **Ontem**, **Hoje** e **Impedime
 - - **D:** Ontem: Participou da reunião de planeamento na abertura da sprint · Hoje: Criei as tabelas reutilizáveis com filtros de pesquisa e as funções de acessibilidade que permitem usar as tabelas com teclado foram incluídas · Impedimentos: Nenhum.
 
 ### 26 de Dezembro
-- **A:** Ontem: [preencher] · Hoje: [preencher] · Impedimentos: [preencher]
-- **B:** Ontem: [preencher] · Hoje: [preencher] · Impedimentos: [preencher]
-- **C:** Ontem: [preencher] · Hoje: [preencher] · Impedimentos: [preencher]
-- **D:** Ontem: [preencher] · Hoje: [preencher] · Impedimentos: [preencher]
+- **A:**  Ontem: Revisei as tarefas da sprint 2, analisando prioridades para poder começar · Hoje: Fiz a issue 45: Registar e listar utilizadores. Impedimentos: 
+- **B:** Não apresentado.
+- **C:** Ontem: trabalhei na gestão de alunos. Hoje: Elaborei o plano de testes manuais. Impedimentos: Falta de alguns filtros e ficheiros a testar.
+- **D:** Ontem:Criei as tabelas reutilizáveis com filtros de pesquisa e as funções de acessibilidade que permitem usar as tabelas com teclado foram incluídas. Hoje:comecei o diagrama de classes. Impedimentos: Nenhum.
 
 ### 27 de Dezembro
 - **A:** Ontem: [preencher] · Hoje: [preencher] · Impedimentos: [preencher]

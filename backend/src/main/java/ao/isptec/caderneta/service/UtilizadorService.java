@@ -1,0 +1,85 @@
+package ao.isptec.caderneta.service;
+
+import ao.isptec.caderneta.dao.UtilizadorDao;
+import ao.isptec.caderneta.exception.ValidacaoException;
+import ao.isptec.caderneta.model.Perfil;
+import ao.isptec.caderneta.model.Pessoa;
+import ao.isptec.caderneta.model.Utilizador;
+import ao.isptec.caderneta.security.HashSenha;
+
+import java.util.List;
+import java.util.regex.Pattern;
+
+public class UtilizadorService {
+
+    private static final Pattern USERNAME = Pattern.compile("[a-z0-9._-]{3,30}");
+
+    private final UtilizadorDao dao;
+
+    public UtilizadorService(UtilizadorDao dao) {
+        this.dao = dao;
+    }
+
+    public List<Utilizador> listarTodos() {
+        return dao.listarTodos();
+    }
+
+    public Utilizador registar(String nome, String username, String senha, String perfilTexto) {
+        // A ordem segue a do formulário: o primeiro erro é o do primeiro campo
+        String nomeLimpo = Pessoa.validarNome(nome);
+        String usernameLimpo = validarUsername(username);
+        validarSenha(senha);
+        Perfil perfil = lerPerfil(perfilTexto);
+
+        return dao.guardar(nomeLimpo, usernameLimpo, HashSenha.gerar(senha), perfil);
+    }
+
+    /**
+     * Se a tabela estiver vazia, cria um director e um coordenador de teste.
+     * Dados fictícios (Lei n.º 22/11), só para desenvolvimento e demonstração.
+     * O hash BCrypt tem de ser gerado em Java, por isso não pode ir no schema.sql.
+     */
+    public void criarContasDeTeste() {
+        if (dao.contar() > 0) {
+            return;
+        }
+        dao.guardar("Director Teste", "director", HashSenha.gerar("Director#2026"), Perfil.DIRECTOR);
+        dao.guardar("Coordenador Teste", "coordenador", HashSenha.gerar("Coord#2026"), Perfil.COORDENADOR);
+        System.out.println("Contas de teste criadas (dados fictícios).");
+    }
+
+    private static String validarUsername(String username) {
+        if (username == null || username.isBlank()) {
+            throw new ValidacaoException("username", "O nome de utilizador é obrigatório.");
+        }
+        String limpo = username.trim().toLowerCase();
+        if (!USERNAME.matcher(limpo).matches()) {
+            throw new ValidacaoException("username",
+                    "Use de 3 a 30 caracteres: letras, números, ponto, hífen ou sublinhado.");
+        }
+        return limpo;
+    }
+
+    private static void validarSenha(String senha) {
+        if (senha == null || senha.isEmpty()) {
+            throw new ValidacaoException("senha", "A palavra-passe é obrigatória.");
+        }
+        if (senha.length() < 8) {
+            throw new ValidacaoException("senha", "A palavra-passe deve ter pelo menos 8 caracteres.");
+        }
+        if (senha.length() > 72) {
+            throw new ValidacaoException("senha", "A palavra-passe não pode ter mais de 72 caracteres.");
+        }
+    }
+
+    private static Perfil lerPerfil(String texto) {
+        if (texto == null || texto.isBlank()) {
+            throw new ValidacaoException("perfil", "O perfil é obrigatório.");
+        }
+        try {
+            return Perfil.valueOf(texto.trim().toUpperCase());
+        } catch (IllegalArgumentException e) {
+            throw new ValidacaoException("perfil", "Escolha um perfil válido: DIRECTOR ou COORDENADOR.");
+        }
+    }
+} 

@@ -49,6 +49,11 @@
                             Gestão de Turnos
                         </a>
                     </li>
+                                        <li class="nav-item" id="menuUtilizadores" hidden>
+                        <a class="nav-link" href="/pages/utilizadores.html">
+                            Gestão de Utilizadores
+                        </a>
+                    </li>
                 </ul>
             </div>
 
@@ -97,9 +102,13 @@
                     'Sessão iniciada como ' + utilizador.username +
                     ' (' + utilizador.perfil + ').';
 
+                if (utilizador.perfil === 'DIRECTOR') {
+                    document.getElementById('menuUtilizadores').hidden = false;
+                }
+
             } catch (erro) {
                 if (erro.status === 401) {
-                    window.location.href = '/Login.html';
+                    window.location.href = '/login.html';
                     return;
                 }
 
@@ -114,7 +123,7 @@
 
             try {
                 await fazerPedido('/logout', 'POST');
-                window.location.href = '/Login.html';
+                window.location.href = '/login.html';
 
             } catch (erro) {
                 mensagem.textContent = erro.message;

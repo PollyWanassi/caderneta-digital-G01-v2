@@ -126,7 +126,7 @@ function criarTabela({ contentor, titulo, colunas, linhas, filtros = [] }) {
         (chave) => selects[chave].value === '' || String(linha[chave]) === selects[chave].value
       );
       const passaPesquisa =
-        termo === '' || colunas.some((c) => normalizar(linha[c.chave]).includes(termo));
+        termo === '' || colunas.some((c) => !c.celula && normalizar(linha[c.chave]).includes(termo));
       return passaFiltros && passaPesquisa;
     });
 
@@ -144,7 +144,9 @@ function criarTabela({ contentor, titulo, colunas, linhas, filtros = [] }) {
         const tr = criar('tr');
         tr.setAttribute('role', 'row');
         colunas.forEach((c) => {
-          const td = criar('td', linha[c.chave]);
+          // uma coluna com `celula` devolve elementos (ex.: botões) em vez de texto
+          const td = criar('td', c.celula ? undefined : linha[c.chave]);
+          if (c.celula) td.append(...c.celula(linha));
           td.setAttribute('role', 'cell');
           td.dataset.label = c.rotulo; // usado pelo CSS dos cartões
           tr.append(td);

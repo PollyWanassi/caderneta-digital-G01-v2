@@ -62,7 +62,9 @@ async function fazerPedido(endpoint, metodo = "GET", dados = null) {
             mensagem = resultado?.erro || `Ocorreu um erro (${resposta.status}).`;
         }
 
-        throw new ErroApi(resposta.status, mensagem);
+        const erro = new ErroApi(resposta.status, mensagem);
+        erro.campo = resultado?.campo;
+        throw erro;
     }
 
     return resultado;

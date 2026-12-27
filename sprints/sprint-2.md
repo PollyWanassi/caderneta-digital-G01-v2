@@ -17,12 +17,12 @@
 
 | Pessoa | Issue | Tipo | Prazo |
 |---|---|---|---|
-| A — Scrum Master | Registo da Sprint 2 (`sprints/sprint-2.md`) | DOCUMENTAÇÃO | 24–27 Dez. |
 | A — Scrum Master | Registar e listar utilizadores | CÓDIGO | 24–25 Dez. |
 | A — Scrum Master | Associar cada coordenador a um turno | CÓDIGO | 26–27 Dez. |
 | B — Developer | Modelo de dados (ER): versão final | DOCUMENTAÇÃO | 24–25 Dez. |
 | B — Developer | Gerir cursos e classes | CÓDIGO | 24–25 Dez. |
 | B — Developer | Gerir as turmas do meu turno | CÓDIGO | 26–27 Dez. |
+| C — Developer | Registo da Sprint 2 (`sprints/sprint-2.md`) | DOCUMENTAÇÃO | 24–27 Dez. |
 | C — Developer | Plano de testes manuais | DOCUMENTAÇÃO | 24–27 Dez. |
 | C — Developer | Gerir alunos | CÓDIGO | 24–25 Dez. |
 | C — Developer | Página de lista e formulário de aluno | CÓDIGO | 26–27 Dez. |
@@ -44,10 +44,10 @@ Registar em cada dia, por membro, três pontos: **Ontem**, **Hoje** e **Impedime
 *(o planeamento substitui a reunião diária)*
 
 ### 25 de Dezembro
-- **A:** Ontem: Dirigiu a reunião de planeamento na abertura da sprint · Hoje: Revisei as tarefas da sprint 2, analisando prioridades para poder começar
-- **B:** Ontem: Participou da reunião de planeamento na abertura da sprint · Hoje: Deu uma revisão nas tarefas da sprint analisando o tem por se fazer.
+- **A:** Ontem: Dirigi a reunião de planeamento na abertura da sprint · Hoje: Revisei as tarefas da sprint 2, analisando prioridades para poder começar
+- **B:** Ontem: Participei da reunião de planeamento na abertura da sprint · Hoje: Dei uma revisão nas tarefas da sprint analisando o tem por se fazer.
 - **C:** Ontem: participei do planeamento. Hoje: implementação da funcionalidade de gestão de alunos, incluindo registo, listagem, edição e desactivação, integração com a API e preparação dos casos de teste manuais. Impedimentos: ausência de dados nas tabelas de referência da base de dados e inexistência do endpoint /api/turmas.
-- - **D:** Ontem: Participou da reunião de planeamento na abertura da sprint · Hoje: Criei as tabelas reutilizáveis com filtros de pesquisa e as funções de acessibilidade que permitem usar as tabelas com teclado foram incluídas · Impedimentos: Nenhum.
+- **D:** Ontem: Participei da reunião de planeamento na abertura da sprint · Hoje: Criei as tabelas reutilizáveis com filtros de pesquisa e as funções de acessibilidade que permitem usar as tabelas com teclado foram incluídas · Impedimentos: Nenhum.
 
 ### 26 de Dezembro
 - **A:**  Ontem: Revisei as tarefas da sprint 2, analisando prioridades para poder começar · Hoje: Fiz a issue 45: Registar e listar utilizadores. Impedimentos: 
@@ -56,94 +56,71 @@ Registar em cada dia, por membro, três pontos: **Ontem**, **Hoje** e **Impedime
 - **D:** Ontem:Criei as tabelas reutilizáveis com filtros de pesquisa e as funções de acessibilidade que permitem usar as tabelas com teclado foram incluídas. Hoje:comecei o diagrama de classes. Impedimentos: Nenhum.
 
 ### 27 de Dezembro
-- **A:** Ontem: [preencher] · Hoje: [preencher] · Impedimentos: [preencher]
-- **B:** Ontem: [preencher] · Hoje: [preencher] · Impedimentos: [preencher]
-- **C:** Ontem: [preencher] · Hoje: [preencher] · Impedimentos: [preencher]
-- **D:** Ontem: [preencher] · Hoje: [preencher] · Impedimentos: [preencher]
+- **A:** Ontem: Fiz a issue 45: Registar e listar utilizadores. Hoje: Fiz a issue 46: Associar cada coordenador a um turno. Impedimentos: Nenhum.
+- **B:** Ontem: [Dei Inicío ao modelo de dados ER] · Hoje: Elaborei o modelo final de dados ER e criei o código para gerir cursos, classes e turmas do meu turno. Impedimentos: Nenhum.
+- **C:** Ontem: Elaborei o plano de testes manuais. Hoje: implementei, na página de alunos, a validação com mensagens junto aos campos, a confirmação antes de desactivar e a ligação à tabela reutilizável. Impedimentos: Falta o `/api/turmas` para registar alunos pela aplicação.
+- **D:** Ontem: Dei inicio ao diagrama de classes. Hoje: Terminei o diagrama de classes e criei uma modal reutilizável com mensagens claras. Impedimentos: Nenhum.
 
-## 3. Revisão da Sprint — 27 de Dezembro
+## 3. Revisão da Sprint (27 de Dezembro)
 
-### Objectivo da Sprint
-[Indicar se o objectivo — utilizadores, estrutura escolar, turmas e alunos com acesso por perfil — foi atingido, parcialmente atingido ou não atingido.]
+**Objectivo atingido?** Parcialmente. Utilizadores e alunos foram entregues; a estrutura escolar e as turmas ainda não estão na `main`.
 
-### Issues concluídas
-- [Issue, responsável e ligação para o Pull Request]
-- [Issue, responsável e ligação para o Pull Request]
+**O que ficou concluído (integrado na `main`):**
+- #44 Registo da Sprint 2
+- #45 Registar e listar utilizadores ([#76](https://github.com/PollyWanassi/caderneta-digital-G01-v2/pull/76))
+- #47 Modelo de dados (ER): versão final ([#78](https://github.com/PollyWanassi/caderneta-digital-G01-v2/pull/78), [#82](https://github.com/PollyWanassi/caderneta-digital-G01-v2/pull/82))
+- #50 Plano de testes manuais ([#77](https://github.com/PollyWanassi/caderneta-digital-G01-v2/pull/77))
+- #51 Gerir alunos ([#75](https://github.com/PollyWanassi/caderneta-digital-G01-v2/pull/75))
+- #54 Diagrama de classes ([#80](https://github.com/PollyWanassi/caderneta-digital-G01-v2/pull/80))
 
-### Issues não concluídas ou parcialmente concluídas
-- [Issue, estado actual e motivo]
-- [Registar dependências ou bloqueios que tenham afectado a conclusão.]
+**O que não ficou concluído ou ficou parcial** (as issues estão fechadas no GitHub, mas falta):
+- #46 Associar coordenador a um turno ([#79](https://github.com/PollyWanassi/caderneta-digital-G01-v2/pull/79)): o filtro por turno ainda não se aplica às turmas, que não existem.
+- #48 Gerir cursos e classes: o código não está na `main`.
+- #49 Gerir as turmas do meu turno: o código não está na `main`.
+- #52 Página de lista e formulário de aluno ([#81](https://github.com/PollyWanassi/caderneta-digital-G01-v2/pull/81)): faltam os testes no telemóvel e só com o teclado.
+- #53 Pesquisar e filtrar as listas ([#74](https://github.com/PollyWanassi/caderneta-digital-G01-v2/pull/74)): a tabela só está aplicada na página de alunos.
+- #55 Confirmar antes de operações irreversíveis ([#83](https://github.com/PollyWanassi/caderneta-digital-G01-v2/pull/83)): o modal só está ligado à página de alunos.
 
-### Demonstração e feedback
-- **Funcionalidades demonstradas:** [preencher]
-- **Feedback recebido:** [preencher]
-- **Alterações à lista do produto:** [preencher ou indicar «Nenhuma».]
+**Demonstração:** Ainda não houve demonstração.
+
+**Alterações à lista do produto:** Nenhuma. O grupo deve decidir se o que falta passa para a Sprint 3.
 
 ## 4. Retrospectiva — 27 de Dezembro
 
-- **O que correu bem:** [preencher com factos observados durante a Sprint.]
-- **O que correu mal:** [preencher com dificuldades e respectivas causas.]
-- **Desafio a vigiar:** rever o desafio identificado na Sprint 1 e indicar se continua presente, que evidências foram observadas e que medida será adoptada.
-- **O que vamos melhorar na Sprint 3:** [acções concretas, responsável e, se possível, prazo.]
+- **O que correu bem:** Cumprimento das datas.
+- **O que correu mal:** A sincronização, por causa das issues que dependiam de outras.
+- **Desafio a vigiar:** A participação de todos os membros nas reuniões diárias.
+- **O que vamos mudar na Sprint 3:** Vamos penalizar os membros que atrasarem na submissão de ficheiros pertinentes.
 
-## 5. Contribuições e revisão de código
+## 5. Contribuições e revisão de código por membro
 
-| Pessoa | Contribuições previstas na Sprint 2 (actualizar com o que foi efectivamente entregue) | Pull Requests | Revisão feita a um colega |
+| Pessoa | Contribuição na Sprint 2 | Pull Requests | PRs de colegas integrados (merge) e comentário |
 |---|---|---|---|
-| A | Registo/listagem de utilizadores; associação de cada coordenador a um turno. | [links] | [PR revisto e comentário efectuado] |
-| B | Versão final do modelo de dados ER; gestão de cursos e classes; gestão de turmas do turno. | [links] | [PR revisto e comentário efectuado] |
-| C | Registo da Sprint 2; plano de testes manuais; gestão de alunos (tabela/classe, DAO, serviço e handler); página de lista e formulário de aluno. | [links] | [PR revisto e comentário efectuado] |
-| D | Pesquisa e filtragem das listas; diagrama de classes (opcional); confirmação antes de operações irreversíveis. | [links] | [PR revisto e comentário efectuado] |
+| A | Registo e listagem de utilizadores; associação do coordenador a um turno. | [#76](https://github.com/PollyWanassi/caderneta-digital-G01-v2/pull/76), [#79](https://github.com/PollyWanassi/caderneta-digital-G01-v2/pull/79) | [#74](https://github.com/PollyWanassi/caderneta-digital-G01-v2/pull/74), [#77](https://github.com/PollyWanassi/caderneta-digital-G01-v2/pull/77), [#81](https://github.com/PollyWanassi/caderneta-digital-G01-v2/pull/81); comentário: [por indicar] |
+| B | Versão final do modelo de dados ER e actualização do schema. | [#78](https://github.com/PollyWanassi/caderneta-digital-G01-v2/pull/78), [#82](https://github.com/PollyWanassi/caderneta-digital-G01-v2/pull/82) | [#80](https://github.com/PollyWanassi/caderneta-digital-G01-v2/pull/80); comentário: [por indicar] |
+| C | Registo da Sprint 2; plano de testes manuais; gestão de alunos; lista e formulário de aluno. | [#75](https://github.com/PollyWanassi/caderneta-digital-G01-v2/pull/75), [#77](https://github.com/PollyWanassi/caderneta-digital-G01-v2/pull/77), [#81](https://github.com/PollyWanassi/caderneta-digital-G01-v2/pull/81) | [#78](https://github.com/PollyWanassi/caderneta-digital-G01-v2/pull/78), [#83](https://github.com/PollyWanassi/caderneta-digital-G01-v2/pull/83); comentário: [por indicar] |
+| D | Pesquisa e filtro das listas; diagrama de classes; modal de confirmação. | [#74](https://github.com/PollyWanassi/caderneta-digital-G01-v2/pull/74), [#80](https://github.com/PollyWanassi/caderneta-digital-G01-v2/pull/80), [#83](https://github.com/PollyWanassi/caderneta-digital-G01-v2/pull/83) | [#76](https://github.com/PollyWanassi/caderneta-digital-G01-v2/pull/76), [#79](https://github.com/PollyWanassi/caderneta-digital-G01-v2/pull/79); comentário: [por indicar] |
 
-## 6. Plano de testes manuais — contribuição de C
+## 6. Medidas de fluxo
 
-Cada caso de teste deve conter: **identificador, passos, resultado esperado, resultado obtido e estado**.
-
-O plano deve abranger os módulos do produto mínimo e incluir testes no computador e no telemóvel. Para esta Sprint, devem ficar contemplados, pelo menos, os fluxos de login, perfis, turmas e alunos, articulando com os responsáveis de cada módulo.
-
-### Casos relativos à gestão de alunos a registar
-
-- Registar aluno com todos os campos válidos.
-- Tentar registar um aluno com número de processo repetido.
-- Validar campos obrigatórios e formatos.
-- Listar alunos activos.
-- Editar os dados de um aluno.
-- Desactivar um aluno e confirmar que deixa de aparecer na listagem por omissão.
-- Confirmar que os dados do aluno desactivado permanecem guardados.
-- Verificar o filtro por turno quando a associação do coordenador ao turno estiver concluída.
-- Testar a lista e o formulário no computador, no telemóvel e apenas com o teclado.
-
-| ID | Passos | Resultado esperado | Resultado obtido | Estado |
-|---|---|---|---|---|
-| ALU-01 | [preencher] | [preencher] | [preencher] | [Pendente/Passou/Falhou] |
-| ALU-02 | [preencher] | [preencher] | [preencher] | [Pendente/Passou/Falhou] |
-| ALU-03 | [preencher] | [preencher] | [preencher] | [Pendente/Passou/Falhou] |
-
-## 7. Medidas de fluxo
-
-Preencher com os dados reais do quadro Kanban no fim da Sprint.
-
-| Medida | Valor | Método |
+| Medida | Valor | Como foi calculada |
 |---|---|---|
-| WIP máximo | [valor] | Maior número de itens simultaneamente em «Em curso». |
-| Débito (throughput) | [número] issues | Número de issues concluídas durante a Sprint. |
-| Idade do item mais antigo | [número] dias | Idade do item que permaneceu mais tempo em curso, segundo as datas do quadro. |
+| WIP máximo | [confirmar no quadro] | maior número de itens em «Em curso» ao mesmo tempo |
+| Débito (throughput) | 12 issues fechadas (#44 a #55) | issues fechadas na sprint; ver na secção 3 as que ficaram parciais |
+| Idade do item mais antigo | 2 dias (aproximado) | #44, de 24/12 (planeamento) a 26/12 (fecho) |
 
 ### Tempo de ciclo de três issues
 
-| Issue | Data de entrada em «Em curso» | Data de conclusão | Tempo de ciclo |
+O início é aproximado pela data do primeiro commit.
+
+| Issue | Início | Fim | Tempo de ciclo |
 |---|---|---|---|
-| [issue 1] | [data] | [data] | [dias] |
-| [issue 2] | [data] | [data] | [dias] |
-| [issue 3] | [data] | [data] | [dias] |
+| #53 Pesquisar e filtrar as listas | 25/12 | 26/12 | 1 dia |
+| #51 Gerir alunos | 25/12 | 26/12 | 1 dia |
+| #45 Registar e listar utilizadores | 26/12 | 26/12 | menos de 1 dia |
 
-## 8. Evidências e encerramento
+## 7. Evidências e encerramento
 
-- [ ] Quadro Kanban no fim da Sprint.
-- [ ] Registo de `git log --oneline --graph`.
-- [ ] Pull Requests do planeamento, reuniões diárias, revisão e retrospectiva.
-- [ ] Pull Requests de implementação e respectivas revisões.
-- [ ] Casos de teste manuais preenchidos com resultados.
-- [ ] Secção «Desafio a vigiar» revista na retrospectiva.
-- [ ] Etiqueta `sprint-2` criada no último commit da Sprint.
-
+- Quadro no fim da sprint: ![Quadro](../imagens/)
+- `git log --oneline --graph`: ![Git log](../imagens/)
+- Etiqueta `sprint-2`.

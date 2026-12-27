@@ -82,11 +82,14 @@ async function listarTurnos() {
             const colunaAcoes = document.createElement("td");
 
             const botaoEditar = document.createElement("button");
+
             botaoEditar.type = "button";
             botaoEditar.textContent = "Editar";
             botaoEditar.className = "btn btn-warning btn-sm me-2";
+
             botaoEditar.setAttribute(
-                "aria-label", `Editar turno ${turno.nome}`
+                "aria-label",
+                `Editar turno ${turno.nome}`
             );
 
             botaoEditar.addEventListener("click", () => {
@@ -94,19 +97,30 @@ async function listarTurnos() {
             });
 
             const botaoRemover = document.createElement("button");
+
             botaoRemover.type = "button";
             botaoRemover.textContent = "Remover";
             botaoRemover.className = "btn btn-danger btn-sm";
+
             botaoRemover.setAttribute(
-                "aria-label", `Remover turno ${turno.nome}`
+                "aria-label",
+                `Remover turno ${turno.nome}`
             );
 
             botaoRemover.addEventListener("click", () => {
                 removerTurno(turno);
             });
 
-            colunaAcoes.append(botaoEditar, botaoRemover);
-            linha.append(colunaId, colunaNome, colunaAcoes);
+            colunaAcoes.append(
+                botaoEditar,
+                botaoRemover
+            );
+
+            linha.append(
+                colunaId,
+                colunaNome,
+                colunaAcoes
+            );
 
             listaTurnos.appendChild(linha);
         });
@@ -118,39 +132,59 @@ async function listarTurnos() {
 
 // REGISTAR E EDITAR TURNO
 formulario.addEventListener("submit", async (evento) => {
+
     evento.preventDefault();
     limparMensagem();
 
     const nome = campoNome.value.trim();
 
     if (!nome) {
-        mostrarMensagem("O nome do turno é obrigatório.", "warning");
+        mostrarMensagem(
+            "O nome do turno é obrigatório.",
+            "warning"
+        );
+
         campoNome.focus();
         return;
     }
 
     const dados = new URLSearchParams();
+
     dados.append("nome", nome);
 
     try {
-        if (turnoEmEdicao === null) {
-            await cadastrar(ENDPOINT_TURNOS, dados);
 
-            mostrarMensagem("Turno registado com sucesso.", "success");
+        if (turnoEmEdicao === null) {
+
+            await cadastrar(
+                ENDPOINT_TURNOS,
+                dados
+            );
+
+            mostrarMensagem(
+                "Turno registado com sucesso.",
+                "success"
+            );
 
         } else {
+
             await actualizar(
                 `${ENDPOINT_TURNOS}/${turnoEmEdicao}`,
                 dados
             );
 
-            mostrarMensagem("Turno actualizado com sucesso.", "success");
+            mostrarMensagem(
+                "Turno actualizado com sucesso.",
+                "success"
+            );
         }
 
         esconderFormulario();
+
         await listarTurnos();
 
     } catch (erro) {
+
         mostrarMensagem(erro.message);
     }
 });
@@ -158,37 +192,47 @@ formulario.addEventListener("submit", async (evento) => {
 // REMOVER TURNO
 async function removerTurno(turno) {
 
-    const confirmado = window.confirm(
-        `Tem a certeza de que pretende remover o turno "${turno.nome}"?\n\n` +
-        "Consequência: o turno será eliminado definitivamente. " +
-        "Esta operação não poderá ser desfeita.\n\n" +
-        "Se estiver associado a utilizadores, a remoção será recusada."
+    mostrarConfirmacao(
+        `Tem a certeza de que pretende remover o turno "${turno.nome}"? Consequência: o turno será eliminado definitivamente. Esta operação não poderá ser desfeita. Se estiver associado a utilizadores, a remoção será recusada.`,
+        async function () {
+
+            limparMensagem();
+
+            try {
+
+                await eliminar(
+                    `${ENDPOINT_TURNOS}/${turno.id}`
+                );
+
+                mostrarMensagem(
+                    "Turno removido com sucesso.",
+                    "success"
+                );
+
+                await listarTurnos();
+
+            } catch (erro) {
+
+                mostrarMensagem(
+                    erro.message
+                );
+            }
+        }
     );
-
-    if (!confirmado) {
-        return;
-    }
-
-    limparMensagem();
-
-    try {
-        await eliminar(`${ENDPOINT_TURNOS}/${turno.id}`);
-
-        mostrarMensagem("Turno removido com sucesso.", "success");
-
-        await listarTurnos();
-
-    } catch (erro) {
-        mostrarMensagem(erro.message);
-    }
 }
 
 // BOTÕES
 document.getElementById("novoTurno")
-    .addEventListener("click", () => mostrarFormulario());
+    .addEventListener(
+        "click",
+        () => mostrarFormulario()
+    );
 
 document.getElementById("cancelar")
-    .addEventListener("click", esconderFormulario);
+    .addEventListener(
+        "click",
+        esconderFormulario
+    );
 
 // Carregar página
 listarTurnos();

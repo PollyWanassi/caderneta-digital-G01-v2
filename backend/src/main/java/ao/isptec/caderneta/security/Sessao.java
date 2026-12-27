@@ -4,10 +4,12 @@ import ao.isptec.caderneta.model.Perfil;
 
 import java.time.Instant;
 
+/** turnoId é nulo para o director. */
 public record Sessao(String token,
                      long utilizadorId,
                      String username,
                      Perfil perfil,
+                     Long turnoId,
                      Instant expiraEm) {
 
     public boolean expirou() {
@@ -16,6 +18,6 @@ public record Sessao(String token,
 
     /** Cópia com nova data de expiração (usada para renovar a sessão a cada pedido). */
     public Sessao renovada(Instant novaExpiracao) {
-        return new Sessao(token, utilizadorId, username, perfil, novaExpiracao);
+        return new Sessao(token, utilizadorId, username, perfil, turnoId, novaExpiracao);
     }
 }

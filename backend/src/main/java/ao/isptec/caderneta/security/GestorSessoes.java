@@ -36,10 +36,11 @@ public class GestorSessoes {
         aleatorio.nextBytes(bytes);
         String token = Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
 
-        Sessao sessao = new Sessao(token, utilizador.getId(), utilizador.getUsername(),
-                utilizador.getPerfil(), Instant.now().plus(inactividadeMaxima));
-        sessoes.put(token, sessao);
-        return sessao;
+               Sessao sessao = new Sessao(token, utilizador.getId(), utilizador.getUsername(),
+                utilizador.getPerfil(), utilizador.getTurnoId(),
+                Instant.now().plus(inactividadeMaxima));
+                sessoes.put(token, sessao);
+                return sessao;
     }
 
     /** Devolve a sessão se for válida e renova-a: o relógio de inactividade recomeça. */

@@ -1,59 +1,30 @@
 package ao.isptec.caderneta.model;
 
-public class Utilizador
- {
+/** Quem acede à aplicação. Só o coordenador tem turno; o director fica com turno nulo. */
+public class Utilizador extends Pessoa {
 
     private final long id;
-    private final String nome;
     private final String username;
     private final String hashPalavraPasse;
     private final Perfil perfil;
-    private boolean activo;
+    private final boolean activo;
+    private final Long turnoId;
+    private final String turnoNome;
 
-    public Utilizador(long id, String nome, String username,
-                      String hashPalavraPasse, Perfil perfil) {
-        if (nome == null || nome.isBlank()) {
-            throw new IllegalArgumentException("O nome é obrigatório.");
-        }
-        if (username == null || username.isBlank()) {
-            throw new IllegalArgumentException("O nome de utilizador é obrigatório.");
-        }
-        if (hashPalavraPasse == null || hashPalavraPasse.isBlank()) {
-            throw new IllegalArgumentException("O hash da palavra-passe é obrigatório.");
-        }
-        if (perfil == null) {
-            throw new IllegalArgumentException("O perfil é obrigatório.");
-        }
-
+    public Utilizador(long id, String nome, String username, String hashPalavraPasse,
+                      Perfil perfil, boolean activo, Long turnoId, String turnoNome) {
+        setNome(nome);
         this.id = id;
-        this.nome = nome;
         this.username = username;
         this.hashPalavraPasse = hashPalavraPasse;
         this.perfil = perfil;
-        this.activo = true;
-    }
-
-    /** Cópia com outro id (usado pelo repositório ao atribuir o id a um utilizador novo). */
-    public Utilizador comId(long novoId) {
-        Utilizador copia = new Utilizador(novoId, nome, username, hashPalavraPasse, perfil);
-        copia.activo = activo;
-        return copia;
-    }
-
-    /** Cópia com dados novos, mantendo o id e o estado activo. */
-    public Utilizador comDados(String novoNome, String novoUsername,
-                               String novoHash, Perfil novoPerfil) {
-        Utilizador copia = new Utilizador(id, novoNome, novoUsername, novoHash, novoPerfil);
-        copia.activo = activo;
-        return copia;
+        this.activo = activo;
+        this.turnoId = turnoId;
+        this.turnoNome = turnoNome;
     }
 
     public long getId() {
         return id;
-    }
-
-    public String getNome() {
-        return nome;
     }
 
     public String getUsername() {
@@ -72,11 +43,11 @@ public class Utilizador
         return activo;
     }
 
-    public void desactivar() {
-        this.activo = false;
+    public Long getTurnoId() {
+        return turnoId;
     }
 
-    public void activar() {
-        this.activo = true;
+    public String getTurnoNome() {
+        return turnoNome;
     }
 }

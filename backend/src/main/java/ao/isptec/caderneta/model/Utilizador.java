@@ -1,6 +1,6 @@
 package ao.isptec.caderneta.model;
 
-/** Quem acede à aplicação. Herda o nome (e o contacto, que a tabela utilizador não guarda) de Pessoa. */
+/** Quem acede à aplicação. Só o coordenador tem turno; o director fica com turno nulo. */
 public class Utilizador extends Pessoa {
 
     private final long id;
@@ -8,15 +8,19 @@ public class Utilizador extends Pessoa {
     private final String hashPalavraPasse;
     private final Perfil perfil;
     private final boolean activo;
+    private final Long turnoId;
+    private final String turnoNome;
 
-    public Utilizador(long id, String nome, String username,
-                      String hashPalavraPasse, Perfil perfil, boolean activo) {
+    public Utilizador(long id, String nome, String username, String hashPalavraPasse,
+                      Perfil perfil, boolean activo, Long turnoId, String turnoNome) {
         setNome(nome);
         this.id = id;
         this.username = username;
         this.hashPalavraPasse = hashPalavraPasse;
         this.perfil = perfil;
         this.activo = activo;
+        this.turnoId = turnoId;
+        this.turnoNome = turnoNome;
     }
 
     public long getId() {
@@ -37,5 +41,13 @@ public class Utilizador extends Pessoa {
 
     public boolean isActivo() {
         return activo;
+    }
+
+    public Long getTurnoId() {
+        return turnoId;
+    }
+
+    public String getTurnoNome() {
+        return turnoNome;
     }
 }

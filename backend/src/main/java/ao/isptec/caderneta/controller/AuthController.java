@@ -104,9 +104,11 @@ public class AuthController {
         Http.json(troca, 200, json(sessao.get()));
     }
 
-    private static String json(Sessao s) {
+       private static String json(Sessao s) {
         return "{\"id\":" + s.utilizadorId()
                 + ",\"username\":" + Http.aspas(s.username())
-                + ",\"perfil\":" + Http.aspas(s.perfil().name()) + "}";
+                + ",\"perfil\":" + Http.aspas(s.perfil().name())
+                + ",\"turnoId\":" + (s.turnoId() == null ? "null" : s.turnoId())
+                + "}";
     }
 }

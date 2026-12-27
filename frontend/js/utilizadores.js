@@ -1,11 +1,14 @@
 const ENDPOINT_UTILIZADORES = "/utilizadores";
-const CAMPOS = ["nome", "username", "senha", "perfil"];
+const ENDPOINT_TURNOS = "/turnos";
+const CAMPOS = ["nome", "username", "senha", "perfil", "turno_id"];
 const ROTULO_PERFIL = { DIRECTOR: "Director", COORDENADOR: "Coordenador" };
 
 const formulario = document.getElementById("formUtilizador");
 const areaFormulario = document.getElementById("areaFormulario");
 const botaoNovo = document.getElementById("novoUtilizador");
 const mensagem = document.getElementById("mensagem");
+const grupoTurno = document.getElementById("grupoTurno");
+const campoTurno = document.getElementById("turno_id");
 
 // MENSAGENS GERAIS
 function mostrarMensagem(texto, tipo = "danger") {
@@ -33,6 +36,11 @@ function mostrarErroCampo(campo, texto) {
     entrada.classList.add("is-invalid");
     entrada.setAttribute("aria-invalid", "true");
     document.getElementById(`erro-${campo}`).textContent = texto;
+}
+
+// O campo do turno só aparece para o coordenador
+function actualizarGrupoTurno() {
+    grupoTurno.hidden = formulario.perfil.value !== "COORDENADOR";
 }
 
 // Validação no navegador: poupa um pedido ao servidor.
@@ -69,15 +77,36 @@ function validarFormulario() {
         erros.perfil = "Escolha o perfil do utilizador.";
     }
 
+    if (formulario.perfil.value === "COORDENADOR" && !campoTurno.value) {
+        erros.turno_id = "Escolha o turno do coordenador. " +
+            "Se não houver turnos, registe-os primeiro em Gestão de Turnos.";
+    }
+
     return erros;
 }
 
+// TURNOS PARA O CAMPO DE ESCOLHA
+async function carregarTurnos() {
+    try {
+        const turnos = await consultar(ENDPOINT_TURNOS);
+
+        campoTurno.replaceChildren(new Option("Escolha um turno", ""));
+        turnos.forEach((turno) => campoTurno.append(new Option(turno.nome, turno.id)));
+
+    } catch (erro) {
+        tratarErroGeral(erro);
+    }
+}
+
 // FORMULÁRIO
-function mostrarFormulario() {
+async function mostrarFormulario() {
     limparMensagem();
     limparErros();
     formulario.reset();
+    actualizarGrupoTurno();
     areaFormulario.hidden = false;
+
+    await carregarTurnos();
     document.getElementById("nome").focus();
 }
 
@@ -85,6 +114,7 @@ function esconderFormulario() {
     areaFormulario.hidden = true;
     limparErros();
     formulario.reset();
+    actualizarGrupoTurno();
 }
 
 // LISTAR UTILIZADORES
@@ -92,11 +122,12 @@ async function listarUtilizadores() {
     try {
         const utilizadores = await consultar(ENDPOINT_UTILIZADORES);
 
-        // A tabela do D recebe texto: perfil e estado são convertidos aqui
+        // A tabela do D recebe texto: perfil, turno e estado são convertidos aqui
         const linhas = utilizadores.map((u) => ({
             nome: u.nome,
             username: u.username,
             perfil: ROTULO_PERFIL[u.perfil] || u.perfil,
+            turno: u.turno || "—",
             estado: u.activo ? "Activo" : "Desactivado"
         }));
 
@@ -107,10 +138,11 @@ async function listarUtilizadores() {
                 { chave: "nome", rotulo: "Nome" },
                 { chave: "username", rotulo: "Nome de utilizador" },
                 { chave: "perfil", rotulo: "Perfil" },
+                { chave: "turno", rotulo: "Turno" },
                 { chave: "estado", rotulo: "Estado" }
             ],
             linhas: linhas,
-            filtros: ["perfil", "estado"]
+            filtros: ["perfil", "turno", "estado"]
         });
 
     } catch (erro) {
@@ -151,6 +183,9 @@ formulario.addEventListener("submit", async (evento) => {
     dados.append("username", formulario.username.value.trim());
     dados.append("senha", formulario.senha.value);
     dados.append("perfil", formulario.perfil.value);
+    if (formulario.perfil.value === "COORDENADOR") {
+        dados.append("turno_id", campoTurno.value);
+    }
 
     try {
         await cadastrar(ENDPOINT_UTILIZADORES, dados);
@@ -171,8 +206,9 @@ formulario.addEventListener("submit", async (evento) => {
     }
 });
 
-// BOTÕES
+// BOTÕES E CAMPOS
 botaoNovo.addEventListener("click", mostrarFormulario);
+formulario.perfil.addEventListener("change", actualizarGrupoTurno);
 document.getElementById("cancelar").addEventListener("click", () => {
     esconderFormulario();
     botaoNovo.focus();

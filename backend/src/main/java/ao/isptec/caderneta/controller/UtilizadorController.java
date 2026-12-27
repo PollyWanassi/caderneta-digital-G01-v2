@@ -88,7 +88,8 @@ public class UtilizadorController {
                 campos.get("nome"),
                 campos.get("username"),
                 campos.get("senha"),
-                campos.get("perfil"));
+                campos.get("perfil"),
+                campos.get("turno_id"));
 
         Http.json(troca, 201, json(novo));
     }
@@ -99,6 +100,8 @@ public class UtilizadorController {
                 + ",\"nome\":" + Http.aspas(u.getNome())
                 + ",\"username\":" + Http.aspas(u.getUsername())
                 + ",\"perfil\":" + Http.aspas(u.getPerfil().name())
+                + ",\"turnoId\":" + (u.getTurnoId() == null ? "null" : u.getTurnoId())
+                + ",\"turno\":" + (u.getTurnoNome() == null ? "null" : Http.aspas(u.getTurnoNome()))
                 + ",\"activo\":" + u.isActivo()
                 + "}";
     }

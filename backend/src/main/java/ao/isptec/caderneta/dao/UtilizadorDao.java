@@ -12,7 +12,9 @@ public interface UtilizadorDao {
 
     Optional<Utilizador> buscarPorUsername(String username);
 
-    Utilizador guardar(String nome, String username, String hashPalavraPasse, Perfil perfil);
+    /** turnoId é nulo para o director. */
+    Utilizador guardar(String nome, String username, String hashPalavraPasse,
+                       Perfil perfil, Long turnoId);
 
     long contar();
 }

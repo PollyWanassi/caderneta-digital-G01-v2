@@ -4,7 +4,7 @@
 
 Este documento apresenta a versão final do Modelo Entidade-Relacionamento (ER) da Caderneta Digital do Coordenador.
 
-O modelo representa a estrutura da base de dados do projecto, incluindo as entidades do produto mínimo, os seus atributos, as chaves primárias (PK), as chaves estrangeiras (FK), as relações entre as entidades e as principais restrições de integridade.
+O modelo representa a estrutura da base de dados do projecto, incluindo as entidades, os seus atributos, as chaves primárias (PK), as chaves estrangeiras (FK), as relações entre as entidades e as principais restrições de integridade.
 
 O diagrama foi actualizado para corresponder à estrutura definida no ficheiro `schema.sql`, garantindo a consistência entre o modelo de dados e a implementação da base de dados SQLite.
 
@@ -20,12 +20,12 @@ erDiagram
         string hash_palavra_passe
         string perfil
         int activo
-        int turno_id FK
     }
 
     TURNO {
         int id PK
         string nome UK
+        int coordenador_id FK, UK
     }
 
     CURSO {
@@ -92,9 +92,11 @@ erDiagram
     }
 
     TURNO ||--o{ TURMA : possui
-    TURNO o|--o{ UTILIZADOR : associa
+    UTILIZADOR o|--o| TURNO : coordena
+
     CURSO ||--o{ TURMA : organiza
     CLASSE ||--o{ TURMA : classifica
+
     TURMA ||--o{ ALUNO : contem
 
     UTILIZADOR ||--o{ OCORRENCIA : regista
@@ -109,13 +111,13 @@ erDiagram
 ## 3. Descrição das relações
 
 - **Turno e Turma:** Um turno pode possuir várias turmas, mas cada turma pertence a um único turno.
-- **Turno e Utilizador:** Um turno pode estar associado a vários utilizadores, mas cada utilizador pode estar associado a, no máximo, um turno. Esta associação é opcional para o utilizador.
+- **Utilizador e Turno:** Um utilizador com perfil de COORDENADOR pode estar associado a, no máximo, um turno. Cada turno pode ter, no máximo, um coordenador. A associação é opcional.
 - **Curso e Turma:** Um curso pode estar associado a várias turmas, mas cada turma pertence a um único curso.
 - **Classe e Turma:** Uma classe pode estar associada a várias turmas, mas cada turma pertence a uma única classe.
 - **Turma e Aluno:** Uma turma pode conter vários alunos, mas cada aluno está associado a uma única turma.
 - **Utilizador e Ocorrência:** Um utilizador pode registar várias ocorrências, mas cada ocorrência é registada por um único utilizador.
-- **Ocorrência e Aluno:** Uma ocorrência pode envolver vários alunos e um aluno pode participar em várias ocorrências. Esta relação N-N é representada pela tabela `ocorrencia_aluno`.
-- **Ocorrência e Interveniente:** Uma ocorrência pode possuir vários intervenientes, mas cada interveniente está associado a uma única ocorrência.
+- **Ocorrência e Aluno:** Uma ocorrência pode envolver vários alunos e um aluno pode participar em várias ocorrências. Esta relação N:N é representada pela tabela `ocorrencia_aluno`.
+- **Ocorrência e Interveniente:** Uma ocorrência pode possuir vários intervenientes, mas cada registo de interveniente está associado a uma única ocorrência.
 - **Ocorrência-Aluno e Medida:** Uma associação entre uma ocorrência e um aluno pode originar várias medidas. Cada medida está associada a uma única associação entre ocorrência e aluno, através de uma chave estrangeira composta por `ocorrencia_id` e `aluno_id`.
 
 ## 4. Chaves primárias e estrangeiras
@@ -129,7 +131,11 @@ No modelo, destacam-se as seguintes situações:
 - Cada entidade possui uma chave primária identificada pelo respectivo campo `id`, excepto a tabela `ocorrencia_aluno`.
 - Na tabela `ocorrencia_aluno`, a chave primária é composta por `ocorrencia_id` e `aluno_id`, garantindo que a associação entre uma ocorrência e um aluno seja única.
 - Na tabela `medida`, os campos `ocorrencia_id` e `aluno_id` formam conjuntamente uma chave estrangeira que referencia a chave primária composta da tabela `ocorrencia_aluno`.
-- A tabela `utilizador` possui o campo `turno_id` como chave estrangeira opcional, que referencia a tabela `turno`.
+- A tabela `turno` possui o campo `coordenador_id` como chave estrangeira opcional, que referencia a tabela `utilizador`. Este campo também possui a restrição `UNIQUE`, impedindo que o mesmo utilizador seja associado a mais de um turno.
+- A tabela `turma` possui as chaves estrangeiras `turno_id`, `curso_id` e `classe_id`.
+- A tabela `aluno` possui `turma_id` como chave estrangeira.
+- A tabela `ocorrencia` possui `registada_por` como chave estrangeira para identificar o utilizador responsável pelo registo.
+- A tabela `interveniente` possui `ocorrencia_id` como chave estrangeira.
 
 ## 5. Restrições de integridade
 
@@ -140,6 +146,9 @@ A base de dados implementa restrições para garantir a consistência e a integr
 - O número de processo do aluno é obrigatório e único.
 - O perfil do utilizador só pode assumir os valores `DIRECTOR` ou `COORDENADOR`.
 - O campo `activo` aceita apenas os valores `0` ou `1`.
+- O campo `coordenador_id` da tabela `turno` é opcional e único, permitindo que um turno tenha, no máximo, um coordenador e impedindo que o mesmo utilizador seja associado a vários turnos.
+- Os triggers validam que apenas utilizadores com perfil `COORDENADOR` sejam associados aos turnos.
+- Um trigger impede a alteração do perfil de um coordenador associado a um turno para `DIRECTOR`.
 - A combinação de nome, ano lectivo, turno, curso e classe identifica uma turma de forma única.
 - As chaves estrangeiras utilizam a restrição `ON DELETE RESTRICT`, impedindo a eliminação de registos que estejam referenciados por outros registos.
 - Os campos obrigatórios são definidos com a restrição `NOT NULL`.
@@ -148,8 +157,9 @@ A base de dados implementa restrições para garantir a consistência e a integr
 
 O modelo foi elaborado considerando as funcionalidades previstas para o produto mínimo:
 
-- **Gestão de utilizadores:** permite armazenar os dados de acesso, os perfis e a associação opcional dos utilizadores aos turnos.
-- **Gestão de turnos, cursos e classes:** permite organizar a estrutura escolar.
+- **Gestão de utilizadores:** permite armazenar os dados de acesso e os perfis dos utilizadores, distinguindo directores e coordenadores.
+- **Gestão de turnos:** permite registar e organizar os turnos, associando opcionalmente um coordenador a cada turno.
+- **Gestão de cursos e classes:** permite organizar a estrutura escolar.
 - **Gestão de turmas e alunos:** permite associar os alunos às respectivas turmas e organizar a estrutura académica.
 - **Registo de ocorrências:** permite guardar os acontecimentos e identificar o utilizador responsável pelo registo.
 - **Associação de vários alunos:** permite associar vários alunos à mesma ocorrência e indicar o papel de cada um.
@@ -173,6 +183,8 @@ A versão final contempla as dez tabelas existentes no esquema:
 9. `interveniente`
 10. `medida`
 
-Foram alinhados os nomes dos atributos, as chaves primárias, as chaves estrangeiras e as relações entre as entidades, incluindo a associação opcional entre utilizadores e turnos e a chave estrangeira composta da tabela `medida`.
+Foram alinhados os nomes dos atributos, as chaves primárias, as chaves estrangeiras e as relações entre as entidades, incluindo a associação opcional entre utilizadores e turnos através de `coordenador_id`, a restrição `UNIQUE` desse campo e a chave estrangeira composta da tabela `medida`.
+
+O esquema inclui ainda três triggers para validar a associação dos coordenadores aos turnos e proteger o perfil dos coordenadores já associados.
 
 Desta forma, o modelo ER representa a estrutura definida no `schema.sql` e constitui a versão final do modelo de dados da Caderneta Digital do Coordenador.

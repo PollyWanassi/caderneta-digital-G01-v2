@@ -24,28 +24,52 @@ public class UtilizadorService {
         return dao.listarTodos();
     }
 
-    public Utilizador registar(String nome, String username, String senha, String perfilTexto) {
+        public Utilizador registar(String nome, String username, String senha,
+                               String perfilTexto, String turnoTexto) {
         // A ordem segue a do formulário: o primeiro erro é o do primeiro campo
         String nomeLimpo = Pessoa.validarNome(nome);
         String usernameLimpo = validarUsername(username);
         validarSenha(senha);
         Perfil perfil = lerPerfil(perfilTexto);
+        Long turnoId = lerTurno(perfil, turnoTexto);
 
-        return dao.guardar(nomeLimpo, usernameLimpo, HashSenha.gerar(senha), perfil);
+        return dao.guardar(nomeLimpo, usernameLimpo, HashSenha.gerar(senha), perfil, turnoId);
     }
 
     /**
      * Se a tabela estiver vazia, cria um director e um coordenador de teste.
-     * Dados fictícios (Lei n.º 22/11), só para desenvolvimento e demonstração.
-     * O hash BCrypt tem de ser gerado em Java, por isso não pode ir no schema.sql.
+     * Dados fictícios (Lei n.º 22/11). Ainda não há turnos nesta altura, por isso
+     * este coordenador fica sem turno: para testar, o director regista os turnos
+     * e os coordenadores de cada turno.
      */
     public void criarContasDeTeste() {
         if (dao.contar() > 0) {
             return;
         }
-        dao.guardar("Director Teste", "director", HashSenha.gerar("Director#2026"), Perfil.DIRECTOR);
-        dao.guardar("Coordenador Teste", "coordenador", HashSenha.gerar("Coord#2026"), Perfil.COORDENADOR);
+        dao.guardar("Director Teste", "director", HashSenha.gerar("Director#2026"),
+                Perfil.DIRECTOR, null);
+        dao.guardar("Coordenador Teste", "coordenador", HashSenha.gerar("Coord#2026"),
+                Perfil.COORDENADOR, null);
         System.out.println("Contas de teste criadas (dados fictícios).");
+    }
+
+    /** O coordenador tem de ter um turno; o director não tem (ignora-se o que vier). */
+    private static Long lerTurno(Perfil perfil, String texto) {
+        if (perfil != Perfil.COORDENADOR) {
+            return null;
+        }
+        if (texto == null || texto.isBlank()) {
+            throw new ValidacaoException("turno_id", "Escolha o turno do coordenador.");
+        }
+        try {
+            long id = Long.parseLong(texto.trim());
+            if (id <= 0) {
+                throw new NumberFormatException();
+            }
+            return id;
+        } catch (NumberFormatException e) {
+            throw new ValidacaoException("turno_id", "Escolha um turno válido.");
+        }
     }
 
     private static String validarUsername(String username) {

@@ -1,5 +1,7 @@
 package ao.isptec.caderneta.security;
 
+import ao.isptec.caderneta.exception.AcessoNegadoException;
+import ao.isptec.caderneta.model.Perfil;
 import ao.isptec.caderneta.util.Http;
 import com.sun.net.httpserver.HttpExchange;
 
@@ -28,5 +30,21 @@ public class Autenticacao {
             Http.erro(troca, 401, "Sessão inválida ou expirada. Inicie sessão.");
         }
         return sessao;
+    }
+
+    /**
+     * Para filtrar turmas e alunos por turno.
+     * Devolve o turno a que a sessão está limitada, ou vazio se não há limite (director).
+     * Um coordenador sem turno não pode ver nada: lança acesso negado.
+     */
+    public static Optional<Long> turnoPermitido(Sessao sessao) {
+        if (sessao.perfil() == Perfil.DIRECTOR) {
+            return Optional.empty();
+        }
+        if (sessao.turnoId() == null) {
+            throw new AcessoNegadoException(
+                    "O seu utilizador ainda não tem turno. Peça ao Director para o associar.");
+        }
+        return Optional.of(sessao.turnoId());
     }
 }

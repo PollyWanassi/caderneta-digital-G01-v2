@@ -1,4 +1,3 @@
-
 const ENDPOINT_ALUNOS = "/alunos";
 const ENDPOINT_TURMAS = "/turmas";
 
@@ -169,11 +168,16 @@ async function editarAluno(id) {
             aluno.numeroProcesso;
 
         document.getElementById("nome").value = aluno.nome;
+
         document.getElementById("dataNascimento").value =
             aluno.dataNascimento;
 
-        document.getElementById("sexo").value = aluno.sexo;
-        document.getElementById("contacto").value = aluno.contacto;
+        document.getElementById("sexo").value =
+            aluno.sexo;
+
+        document.getElementById("contacto").value =
+            aluno.contacto;
+
         campoTurma.value = aluno.turmaId;
 
         tituloFormulario.textContent = "Actualizar Aluno";
@@ -181,7 +185,9 @@ async function editarAluno(id) {
         mostrarFormulario();
 
     } catch (erro) {
-        mostrarMensagem(erro.message || "Não foi possível consultar o aluno.");
+        mostrarMensagem(
+            erro.message || "Não foi possível consultar o aluno."
+        );
     }
 }
 
@@ -217,18 +223,36 @@ async function guardarAluno(evento) {
         document.getElementById("contacto").value.trim()
     );
 
-    dados.append("turmaId", campoTurma.value);
+    dados.append(
+        "turmaId",
+        campoTurma.value
+    );
 
     try {
+
         if (alunoEmEdicao === null) {
-            await cadastrar(ENDPOINT_ALUNOS, dados);
-            mostrarMensagem("Aluno registado com sucesso!", "success");
+
+            await cadastrar(
+                ENDPOINT_ALUNOS,
+                dados
+            );
+
+            mostrarMensagem(
+                "Aluno registado com sucesso!",
+                "success"
+            );
+
         } else {
+
             await actualizar(
                 `${ENDPOINT_ALUNOS}/${alunoEmEdicao}`,
                 dados
             );
-            mostrarMensagem("Aluno actualizado com sucesso!", "success");
+
+            mostrarMensagem(
+                "Aluno actualizado com sucesso!",
+                "success"
+            );
         }
 
         esconderFormulario();
@@ -236,65 +260,92 @@ async function guardarAluno(evento) {
         await listarAlunos();
 
     } catch (erro) {
+
         mostrarMensagem(
             erro.message || "Não foi possível guardar o aluno."
         );
     }
 }
 
-// Desactiva um aluno
+// Desactiva um aluno após confirmação
 async function desactivarAluno(id) {
-    const confirmar = window.confirm(
-        "Tens a certeza de que pretendes desactivar este aluno?"
+
+    mostrarConfirmacao(
+        "Ao desactivar este aluno, ele deixará de aparecer como activo. Deseja continuar?",
+        async function () {
+
+            try {
+
+                await eliminar(
+                    `${ENDPOINT_ALUNOS}/${id}`
+                );
+
+                mostrarMensagem(
+                    "Aluno desactivado com sucesso!",
+                    "success"
+                );
+
+                await listarAlunos();
+
+            } catch (erro) {
+
+                mostrarMensagem(
+                    erro.message ||
+                    "Não foi possível desactivar o aluno."
+                );
+            }
+        }
     );
-
-    if (!confirmar) return;
-
-    try {
-        await eliminar(`${ENDPOINT_ALUNOS}/${id}`);
-
-        mostrarMensagem("Aluno desactivado com sucesso!", "success");
-
-        await listarAlunos();
-
-    } catch (erro) {
-        mostrarMensagem(
-            erro.message || "Não foi possível desactivar o aluno."
-        );
-    }
 }
 
 // Eventos dos botões
-botaoNovoAluno.addEventListener("click", novoAluno);
+botaoNovoAluno.addEventListener(
+    "click",
+    novoAluno
+);
 
-botaoCancelar.addEventListener("click", () => {
-    esconderFormulario();
-    limparMensagem();
-});
+botaoCancelar.addEventListener(
+    "click",
+    () => {
+        esconderFormulario();
+        limparMensagem();
+    }
+);
 
-formulario.addEventListener("submit", guardarAluno);
+formulario.addEventListener(
+    "submit",
+    guardarAluno
+);
 
 // Eventos dos botões da tabela
-listaAlunos.addEventListener("click", evento => {
-    const botao = evento.target.closest("button[data-acao]");
+listaAlunos.addEventListener(
+    "click",
+    evento => {
 
-    if (!botao) return;
+        const botao =
+            evento.target.closest("button[data-acao]");
 
-    const id = Number(botao.dataset.id);
+        if (!botao) return;
 
-    if (botao.dataset.acao === "editar") {
-        editarAluno(id);
+        const id =
+            Number(botao.dataset.id);
+
+        if (botao.dataset.acao === "editar") {
+            editarAluno(id);
+        }
+
+        if (botao.dataset.acao === "eliminar") {
+            desactivarAluno(id);
+        }
     }
-
-    if (botao.dataset.acao === "eliminar") {
-        desactivarAluno(id);
-    }
-});
+);
 
 // Inicialização da página
 async function iniciarPagina() {
+
     await carregarTurmas();
     await listarAlunos();
+
 }
 
 iniciarPagina();

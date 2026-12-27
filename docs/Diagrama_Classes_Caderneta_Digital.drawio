@@ -1,0 +1,94 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="caderneta" name="Diagrama de Classes">
+    <mxGraphModel dx="1292" dy="1707" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1100" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="pessoa" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;align=left;verticalAlign=top;spacing=8;fontSize=13;" value="&lt;b&gt;PESSOA&lt;/b&gt;&lt;hr&gt;id : int&lt;br&gt;nome : String&lt;br&gt;dataNascimento : Date&lt;br&gt;sexo : String&lt;br&gt;contacto : String" vertex="1">
+          <mxGeometry height="175" width="250" x="40" y="-400" as="geometry" />
+        </mxCell>
+        <mxCell id="aluno" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;align=left;verticalAlign=top;spacing=8;fontSize=13;" value="&lt;b&gt;ALUNO&lt;/b&gt;&lt;hr&gt;numeroProcesso : String&lt;br&gt;turmaId : int&lt;br&gt;activo : boolean&lt;hr&gt;+ consultarHistorico()&lt;br&gt;+ actualizarDados()" vertex="1">
+          <mxGeometry height="155" width="250" x="10" y="132.5" as="geometry" />
+        </mxCell>
+        <mxCell id="encarregado" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;align=left;verticalAlign=top;spacing=8;fontSize=13;" value="&lt;b&gt;ENCARREGADO&lt;/b&gt;&lt;hr&gt;+ actualizarDados()" vertex="1">
+          <mxGeometry height="105" width="250" x="630" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="utilizador" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;align=left;verticalAlign=top;spacing=8;fontSize=13;" value="&lt;b&gt;UTILIZADOR&lt;/b&gt;&lt;hr&gt;id : int&lt;br&gt;username : String&lt;br&gt;hashPalavraPasse : String&lt;br&gt;perfil : String&lt;br&gt;activo : boolean&lt;hr&gt;+ autenticar()&lt;br&gt;+ alterarPalavraPasse()" vertex="1">
+          <mxGeometry height="190" width="250" x="310" y="-400" as="geometry" />
+        </mxCell>
+        <mxCell id="turno" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;align=left;verticalAlign=top;spacing=8;fontSize=13;" value="&lt;b&gt;TURNO&lt;/b&gt;&lt;hr&gt;id : int&lt;br&gt;nome : String&lt;br&gt;utilizadorId : int&lt;hr&gt;+ actualizar()" vertex="1">
+          <mxGeometry height="145" width="220" x="600" y="-210" as="geometry" />
+        </mxCell>
+        <mxCell id="curso" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;align=left;verticalAlign=top;spacing=8;fontSize=13;" value="&lt;b&gt;CURSO&lt;/b&gt;&lt;hr&gt;id : int&lt;br&gt;nome : String&lt;hr&gt;+ actualizar()" vertex="1">
+          <mxGeometry height="125" width="190" x="920" y="-40" as="geometry" />
+        </mxCell>
+        <mxCell id="classe" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;align=left;verticalAlign=top;spacing=8;fontSize=13;" value="&lt;b&gt;CLASSE&lt;/b&gt;&lt;hr&gt;id : int&lt;br&gt;nome : String&lt;hr&gt;+ actualizar()" vertex="1">
+          <mxGeometry height="125" width="190" x="860" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="turma" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;align=left;verticalAlign=top;spacing=8;fontSize=13;" value="&lt;b&gt;TURMA&lt;/b&gt;&lt;hr&gt;id : int&lt;br&gt;nome : String&lt;br&gt;anoLectivo : String&lt;br&gt;turnoId : int&lt;br&gt;cursoId : int&lt;br&gt;classeId : int&lt;hr&gt;+ adicionarAluno()&lt;br&gt;+ removerAluno()&lt;br&gt;+ listarAlunos()" vertex="1">
+          <mxGeometry height="220" width="260" x="1270" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="ocorrencia" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;align=left;verticalAlign=top;spacing=8;fontSize=13;" value="&lt;b&gt;OCORRENCIA&lt;/b&gt;&lt;hr&gt;id : int&lt;br&gt;dataHora : DateTime&lt;br&gt;local : String&lt;br&gt;tipo : String&lt;br&gt;gravidade : String&lt;br&gt;descricao : String&lt;br&gt;registadaPor : int&lt;hr&gt;+ registar()&lt;br&gt;+ associarAluno()&lt;br&gt;+ adicionarInterveniente()&lt;br&gt;+ adicionarMedida()&lt;br&gt;+ consultar()" vertex="1">
+          <mxGeometry height="250" width="280" x="90" y="890" as="geometry" />
+        </mxCell>
+        <mxCell id="ocorrenciaAluno" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;align=left;verticalAlign=top;spacing=8;fontSize=13;" value="&lt;b&gt;OCORRENCIA_ALUNO&lt;/b&gt;&lt;hr&gt;ocorrenciaId : int&lt;br&gt;alunoId : int&lt;br&gt;papel : String&lt;hr&gt;+ definirPapel()" vertex="1">
+          <mxGeometry height="155" width="240" x="370" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="medida" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;align=left;verticalAlign=top;spacing=8;fontSize=13;" value="&lt;b&gt;MEDIDA&lt;/b&gt;&lt;hr&gt;id : int&lt;br&gt;ocorrenciaId : int&lt;br&gt;alunoId : int&lt;br&gt;descricao : String&lt;br&gt;dataDecisao : Date&lt;br&gt;prazo : Date&lt;br&gt;estado : String&lt;br&gt;dataCumprimento : Date&lt;hr&gt;+ actualizarEstado()&lt;br&gt;+ marcarCumprida()" vertex="1">
+          <mxGeometry height="245" width="270" x="650" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="interveniente" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;align=left;verticalAlign=top;spacing=8;fontSize=13;" value="&lt;b&gt;INTERVENIENTE&lt;/b&gt;&lt;hr&gt;id : int&lt;br&gt;nome : String&lt;br&gt;tipo : String&lt;hr&gt;+ actualizar()" vertex="1">
+          <mxGeometry height="145" width="230" x="970" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="ocorrenciaInterveniente" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;align=left;verticalAlign=top;spacing=8;fontSize=13;" value="&lt;b&gt;OCORRENCIA_INTERVENIENTE&lt;/b&gt;&lt;hr&gt;ocorrenciaId : int&lt;br&gt;intervenienteId : int&lt;br&gt;observacao : String&lt;hr&gt;+ associar()&lt;br&gt;+ remover()" vertex="1">
+          <mxGeometry height="180" width="270" x="1240" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="h1" edge="1" parent="1" source="aluno" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;startArrow=none;strokeColor=#000000;" target="pessoa">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="h2" edge="1" parent="1" source="encarregado" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;startArrow=none;strokeColor=#000000;" target="pessoa">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="utilizador" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;endArrow=none;startArrow=none;" target="turno" value="1:1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="turno" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;endArrow=none;startArrow=none;" target="turma" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="curso" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;endArrow=none;startArrow=none;" target="turma" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="classe" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;endArrow=none;startArrow=none;" target="turma" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="turma" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;endArrow=none;startArrow=none;" target="aluno" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="utilizador" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;endArrow=none;startArrow=none;" target="ocorrencia" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="aluno" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;endArrow=none;startArrow=none;" target="ocorrencia" value="N:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="ocorrencia" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;endArrow=none;startArrow=none;" target="ocorrenciaAluno" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="aluno" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;endArrow=none;startArrow=none;" target="ocorrenciaAluno" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="ocorrenciaAluno" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;endArrow=none;startArrow=none;" target="medida" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="ocorrencia" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;endArrow=none;startArrow=none;" target="interveniente" value="N:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="ocorrencia" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;endArrow=none;startArrow=none;" target="ocorrenciaInterveniente" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="interveniente" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontColor=#000000;endArrow=none;startArrow=none;" target="ocorrenciaInterveniente" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

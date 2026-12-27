@@ -139,6 +139,13 @@ public class AlunoService {
             );
         }
 
+        if (!aluno.getDataNascimento().isBefore(java.time.LocalDate.now())) {
+            throw new ValidacaoException(
+                    "dataNascimento",
+                    "A data de nascimento tem de ser anterior a hoje."
+            );
+        }
+
         if (aluno.getSexo() == null
                 || aluno.getSexo().isBlank()) {
 
@@ -154,6 +161,13 @@ public class AlunoService {
             throw new ValidacaoException(
                     "contacto",
                     "Introduza o contacto do aluno."
+            );
+        }
+
+        if (!aluno.getContacto().matches("9\\d{8}")) {
+            throw new ValidacaoException(
+                    "contacto",
+                    "Escreva 9 algarismos, começando por 9."
             );
         }
 

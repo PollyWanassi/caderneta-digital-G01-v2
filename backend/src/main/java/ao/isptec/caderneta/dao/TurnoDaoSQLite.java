@@ -134,7 +134,9 @@ public class TurnoDaoSQLite implements TurnoDao {
         }
     }
 
-    private RuntimeException converterErro(SQLException e) {
+   private RuntimeException converterErro(SQLException e) {
+        e.printStackTrace();
+
         String mensagem = e.getMessage() == null
                 ? ""
                 : e.getMessage().toLowerCase();

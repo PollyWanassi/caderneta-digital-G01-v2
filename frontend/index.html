@@ -37,23 +37,35 @@
             <div class="collapse navbar-collapse" id="menuPrincipal">
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item">
-                        <a class="nav-link active"
-                           href="/"
-                           aria-current="page">
+                        <a class="nav-link active" href="/" aria-current="page">
                             Início
                         </a>
                     </li>
+
                     <li class="nav-item">
                         <a class="nav-link" href="/pages/turnos.html">
                             Gestão de Turnos
                         </a>
                     </li>
+
                     <li class="nav-item">
                         <a class="nav-link" href="/pages/alunos.html">
                             Gestão de Alunos
                         </a>
                     </li>
-                </ul>
+
+                    <li class="nav-item" id="menuCursos" hidden>
+                        <a class="nav-link" href="/pages/cursos.html">
+                            Gestão de Cursos
+                        </a>
+                    </li>
+
+                    <li class="nav-item" id="menuClasses" hidden>
+                        <a class="nav-link" href="/pages/classes.html">
+                            Gestão de Classes
+                        </a>
+                    </li>
+              </ul>
             </div>
 
         </div>
@@ -102,10 +114,11 @@
                     ' (' + utilizador.perfil + ').';
 
                 if (utilizador.perfil === 'DIRECTOR') {
-                    document.getElementById('menuUtilizadores').hidden = false;
+                    document.getElementById('menuCursos').hidden = false;
+                    document.getElementById('menuClasses').hidden = false;
                 }
 
-            } catch (erro) {
+                } catch (erro) {
                 if (erro.status === 401) {
                     window.location.href = '/login.html';
                     return;

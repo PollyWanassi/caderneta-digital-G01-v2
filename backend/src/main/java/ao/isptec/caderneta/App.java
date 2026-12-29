@@ -27,6 +27,13 @@ import ao.isptec.caderneta.dao.AlunoDaoSQLite;
 import ao.isptec.caderneta.service.AlunoService;
 import ao.isptec.caderneta.controller.AlunoController;
 
+import ao.isptec.caderneta.controller.CursoController;
+import ao.isptec.caderneta.controller.ClasseController;
+import ao.isptec.caderneta.dao.CursoDaoSQLite;
+import ao.isptec.caderneta.dao.ClasseDaoSQLite;
+import ao.isptec.caderneta.service.CursoService;
+import ao.isptec.caderneta.service.ClasseService;
+
 /** Ponto de entrada: arranca o servidor HTTP do JDK e serve a pasta frontend/. */
 public class App {
 
@@ -97,6 +104,14 @@ public class App {
         // 4. Gestão de turnos
         TurnoService turnoService = new TurnoService(new TurnoDaoSQLite());
         new TurnoController(turnoService, sessoes).registar(servidor);
+
+        // 5. Gestão de cursos
+        CursoService cursoService = new CursoService(new CursoDaoSQLite());
+        new CursoController(cursoService, sessoes).registar(servidor);
+
+        // 6. Gestão de classes
+        ClasseService classeService = new ClasseService(new ClasseDaoSQLite());
+        new ClasseController(classeService, sessoes).registar(servidor);
 
 	// Gestão de alunos
 	AlunoService alunoService = new AlunoService(

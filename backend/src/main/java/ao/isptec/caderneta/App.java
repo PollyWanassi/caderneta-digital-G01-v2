@@ -21,6 +21,10 @@ import ao.isptec.caderneta.service.TurnoService;
 import ao.isptec.caderneta.database.ConexaoBD;
 import java.sql.SQLException;
 
+import ao.isptec.caderneta.controller.OcorrenciaController;
+import ao.isptec.caderneta.dao.OcorrenciaDaoSQLite;
+import ao.isptec.caderneta.service.OcorrenciaService;
+
 import ao.isptec.caderneta.dao.AlunoDaoSQLite;
 import ao.isptec.caderneta.service.AlunoService;
 import ao.isptec.caderneta.controller.AlunoController;
@@ -83,8 +87,13 @@ public class App {
        GestorSessoes sessoes = new GestorSessoes();
 
         // Autenticação
+        // Copia os utilizadores de teste para a tabela, para a ocorrência
+        // poder guardar quem a registou (chave estrangeira)
+        UtilizadorDaoMemoria utilizadores = UtilizadorDaoMemoria.comDadosDeTeste();
+        utilizadores.copiarParaBaseDeDados();
+
         new AuthController(
-                UtilizadorDaoMemoria.comDadosDeTeste(),
+                utilizadores,
                 sessoes
         ).registar(servidor);
 
@@ -101,6 +110,12 @@ public class App {
 	);
 
 	new AlunoController(alunoService, sessoes).registar(servidor);
+
+        // Registo de ocorrências
+        new OcorrenciaController(
+                new OcorrenciaService(new OcorrenciaDaoSQLite()),
+                sessoes
+        ).registar(servidor);
 
         // Tudo o resto: ficheiros do frontend ou 404
         servidor.createContext("/", Http.seguro(troca -> servirFicheiro(troca, raiz)));

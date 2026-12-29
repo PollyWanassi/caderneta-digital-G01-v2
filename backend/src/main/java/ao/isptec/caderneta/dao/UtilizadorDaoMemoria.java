@@ -1,9 +1,13 @@
 package ao.isptec.caderneta.dao;
 
+import ao.isptec.caderneta.database.ConexaoBD;
 import ao.isptec.caderneta.model.Perfil;
 import ao.isptec.caderneta.model.Utilizador;
 import ao.isptec.caderneta.security.HashSenha;
 
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
@@ -20,6 +24,24 @@ public class UtilizadorDaoMemoria implements UtilizadorDao {
         dao.guardar(new Utilizador(2, "Coordenador Teste", "coordenador",
                 HashSenha.gerar("Coord#2026"), Perfil.COORDENADOR));
         return dao;
+    }
+
+    /** Temporário: até o login usar a tabela utilizador. */
+    public void copiarParaBaseDeDados() throws SQLException {
+        String sql = "INSERT OR IGNORE INTO utilizador "
+                + "(id, nome, username, hash_palavra_passe, perfil) VALUES (?, ?, ?, ?, ?)";
+
+        try (Connection conexao = ConexaoBD.obterConexao();
+             PreparedStatement comando = conexao.prepareStatement(sql)) {
+            for (Utilizador u : porUsername.values()) {
+                comando.setLong(1, u.getId());
+                comando.setString(2, u.getNome());
+                comando.setString(3, u.getUsername());
+                comando.setString(4, u.getHashPalavraPasse());
+                comando.setString(5, u.getPerfil().name());
+                comando.executeUpdate();
+            }
+        }
     }
 
     public void guardar(Utilizador utilizador) {

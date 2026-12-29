@@ -109,8 +109,10 @@ CREATE TABLE IF NOT EXISTS ocorrencia (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     data_hora TEXT NOT NULL,
     local TEXT NOT NULL,
-    tipo TEXT NOT NULL,
-    gravidade TEXT NOT NULL,
+    tipo TEXT NOT NULL
+        CHECK (tipo IN ('INDISCIPLINA', 'AGRESSAO', 'ATRASO', 'FALTA', 'DANO_MATERIAL', 'OUTRO')),
+    gravidade TEXT NOT NULL
+        CHECK (gravidade IN ('LEVE', 'MODERADA', 'GRAVE')),
     descricao TEXT NOT NULL,
     registada_por INTEGER NOT NULL,
 

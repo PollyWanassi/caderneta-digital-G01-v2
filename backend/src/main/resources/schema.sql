@@ -22,6 +22,13 @@ CREATE TABLE IF NOT EXISTS utilizador (
         CHECK (activo IN (0, 1)),
     deve_alterar_senha INTEGER NOT NULL DEFAULT 0
         CHECK (deve_alterar_senha IN (0, 1))
+    activo INTEGER NOT NULL DEFAULT 1
+        CHECK (activo IN (0, 1)),
+    turno_id INTEGER,
+
+    FOREIGN KEY (turno_id)
+        REFERENCES turno(id)
+        ON DELETE RESTRICT
 );
 
 -- =====================================================
@@ -111,8 +118,10 @@ CREATE TABLE IF NOT EXISTS ocorrencia (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     data_hora TEXT NOT NULL,
     local TEXT NOT NULL,
-    tipo TEXT NOT NULL,
-    gravidade TEXT NOT NULL,
+    tipo TEXT NOT NULL
+        CHECK (tipo IN ('INDISCIPLINA', 'AGRESSAO', 'ATRASO', 'FALTA', 'DANO_MATERIAL', 'OUTRO')),
+    gravidade TEXT NOT NULL
+        CHECK (gravidade IN ('LEVE', 'MODERADA', 'GRAVE')),
     descricao TEXT NOT NULL,
     registada_por INTEGER NOT NULL,
 
@@ -128,7 +137,8 @@ CREATE TABLE IF NOT EXISTS ocorrencia (
 CREATE TABLE IF NOT EXISTS ocorrencia_aluno (
     ocorrencia_id INTEGER NOT NULL,
     aluno_id INTEGER NOT NULL,
-    papel TEXT NOT NULL,
+    papel TEXT NOT NULL
+        CHECK (papel IN ('AUTOR', 'VITIMA', 'OUTRO')),
 
     PRIMARY KEY (ocorrencia_id, aluno_id),
 
@@ -166,8 +176,9 @@ CREATE TABLE IF NOT EXISTS medida (
     ocorrencia_id INTEGER NOT NULL,
     aluno_id INTEGER NOT NULL,
     descricao TEXT NOT NULL,
+    decisao TEXT NOT NULL,
     data_decisao TEXT NOT NULL,
-    prazo TEXT,
+    prazo TEXT NOT NULL,
     estado TEXT NOT NULL,
     data_cumprimento TEXT,
 
@@ -175,6 +186,7 @@ CREATE TABLE IF NOT EXISTS medida (
         REFERENCES ocorrencia_aluno(ocorrencia_id, aluno_id)
         ON DELETE RESTRICT
 );
+
 
 -- =====================================================
 -- 11. TRIGGERS: VALIDAR COORDENADOR DO TURNO
@@ -253,3 +265,6 @@ ON interveniente(ocorrencia_id);
 
 CREATE INDEX IF NOT EXISTS idx_medida_aluno
 ON medida(aluno_id);
+
+CREATE INDEX IF NOT EXISTS idx_medida_ocorrencia
+ON medida(ocorrencia_id);

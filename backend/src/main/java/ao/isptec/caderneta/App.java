@@ -24,9 +24,17 @@ import java.nio.file.Path;
 import java.sql.SQLException;
 import java.util.Map;
 
+import ao.isptec.caderneta.controller.OcorrenciaController;
+import ao.isptec.caderneta.dao.OcorrenciaDaoSQLite;
+import ao.isptec.caderneta.service.OcorrenciaService;
+
 import ao.isptec.caderneta.dao.AlunoDaoSQLite;
 import ao.isptec.caderneta.service.AlunoService;
 import ao.isptec.caderneta.controller.AlunoController;
+
+import ao.isptec.caderneta.dao.MedidaDaoSQLite;
+import ao.isptec.caderneta.service.MedidaService;
+import ao.isptec.caderneta.controller.MedidaController;
 
 import ao.isptec.caderneta.controller.CursoController;
 import ao.isptec.caderneta.controller.ClasseController;
@@ -122,9 +130,9 @@ public class App {
         new ClasseController(classeService, sessoes).registar(servidor);
 
         // Gestão de alunos
-        AlunoService alunoService = new AlunoService(
-                new AlunoDaoSQLite()
-        );
+        AlunoService alunoService = new AlunoService(new AlunoDaoSQLite());
+        new AlunoController(alunoService, sessoes).registar(servidor);
+
         // Gestão de turmas do coordenador
         TurmaService turmaService = new TurmaService(
                 new TurmaDaoSQLite(),
@@ -132,10 +140,17 @@ public class App {
                 new CursoDaoSQLite(),
                 new ClasseDaoSQLite()
         );
+        new TurmaController(turmaService, sessoes).registar(servidor);
 
-new TurmaController(turmaService, sessoes).registar(servidor);
+        // Registo de ocorrências
+        new OcorrenciaController(
+                new OcorrenciaService(new OcorrenciaDaoSQLite(), new AlunoDaoSQLite()),
+                sessoes
+        ).registar(servidor);
 
-	new AlunoController(alunoService, sessoes).registar(servidor);
+        // Gestão de medidas
+        MedidaService medidaService = new MedidaService(new MedidaDaoSQLite());
+        new MedidaController(medidaService, sessoes).registar(servidor);
 
         // Tudo o resto: ficheiros do frontend ou 404
         servidor.createContext("/", Http.seguro(troca -> servirFicheiro(troca, raiz)));

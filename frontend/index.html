@@ -54,6 +54,12 @@
                         </a>
                     </li>
 
+                    <li class="nav-item" id="menuOcorrencias" hidden>
+                        <a class="nav-link" href="/pages/ocorrencias.html">
+                            Ocorrências
+                        </a>
+                    </li>
+
                     <li class="nav-item" id="menuCursos" hidden>
                         <a class="nav-link" href="/pages/cursos.html">
                             Gestão de Cursos
@@ -78,6 +84,7 @@
                         </a>
                     </li>
               </ul>
+                </ul>
             </div>
 
         </div>
@@ -140,6 +147,7 @@
 
                 if (utilizador.perfil === 'COORDENADOR') {
                     document.getElementById('menuTurmas').hidden = false;
+                    document.getElementById('menuOcorrencias').hidden = false;
                 }
 
                 } catch (erro) {

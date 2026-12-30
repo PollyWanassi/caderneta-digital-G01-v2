@@ -60,6 +60,12 @@
                         </a>
                     </li>
 
+                    <li class="nav-item" id="menuTurmas" hidden>
+                        <a class="nav-link" href="/pages/turmas.html">
+                            Gestão de Turmas
+                        </a>
+                    </li>
+
                     <li class="nav-item" id="menuClasses" hidden>
                         <a class="nav-link" href="/pages/classes.html">
                             Gestão de Classes
@@ -116,6 +122,10 @@
                 if (utilizador.perfil === 'DIRECTOR') {
                     document.getElementById('menuCursos').hidden = false;
                     document.getElementById('menuClasses').hidden = false;
+                }
+
+                if (utilizador.perfil === 'COORDENADOR') {
+                    document.getElementById('menuTurmas').hidden = false;
                 }
 
                 } catch (erro) {

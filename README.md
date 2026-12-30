@@ -31,3 +31,25 @@ Para visualizar o diagrama de classes:
 4. O diagrama será apresentado na ferramenta, podendo também ser editado.
 
 **Nota:** Não é necessário instalar qualquer programa, uma vez que o Draw.io pode ser utilizado directamente no navegador.
+
+## Manual do Utilizador
+
+### 1. Aceder à aplicação (Login)
+
+Para utilizar a Caderneta Digital do Coordenador, o utilizador deve iniciar sessão com as suas credenciais de acesso.
+
+**Passos para iniciar sessão:**
+
+1. Abrir o navegador de Internet.
+2. Aceder ao endereço `http://localhost:7070/login.html`.
+3. Na página inicial, localizar o campo **Nome de utilizador**.
+4. Introduzir o nome de utilizador fornecido.
+5. No campo **Palavra-passe**, introduzir a palavra-passe correspondente.
+6. Clicar no botão **Iniciar sessão**.
+7. Após a autenticação, o sistema apresenta a página principal da aplicação, de acordo com o perfil do utilizador.
+
+**Nota:** Os dados de acesso são fornecidos pelo responsável pela gestão dos utilizadores.
+
+**Figura 1 – Página de início de sessão**
+
+*[Inserir aqui a captura de ecrã da página de Login]*

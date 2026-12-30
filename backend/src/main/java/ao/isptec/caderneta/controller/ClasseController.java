@@ -45,9 +45,10 @@ public class ClasseController {
             return;
         }
 
-        if (sessao.get().perfil() != Perfil.DIRECTOR) {
+        if (sessao.get().perfil() != Perfil.DIRECTOR
+                && sessao.get().perfil() != Perfil.COORDENADOR) {
             throw new AcessoNegadoException(
-                    "Apenas o Director pode gerir classes."
+                    "Não tem permissão para consultar classes."
             );
         }
 
@@ -55,14 +56,29 @@ public class ClasseController {
 
             if (metodo.equals("GET")) {
                 listar(troca);
+
             } else if (metodo.equals("POST")) {
+
+                if (sessao.get().perfil() != Perfil.DIRECTOR) {
+                    throw new AcessoNegadoException(
+                            "Apenas o Director pode criar classes."
+                    );
+                }
+
                 criar(troca);
+
             } else {
                 troca.getResponseHeaders().set("Allow", "GET, POST");
                 Http.erro(troca, 405, "Método não permitido.");
             }
 
             return;
+        }
+
+        if (sessao.get().perfil() != Perfil.DIRECTOR) {
+            throw new AcessoNegadoException(
+                    "Apenas o Director pode alterar ou remover classes."
+            );
         }
 
         if (!caminho.startsWith(BASE + "/")) {

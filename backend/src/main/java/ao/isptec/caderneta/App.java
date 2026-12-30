@@ -1,5 +1,6 @@
 package ao.isptec.caderneta;
 
+import ao.isptec.caderneta.controller.CoordenadorController;
 import ao.isptec.caderneta.controller.AuthController;
 import ao.isptec.caderneta.controller.TurnoController;
 import ao.isptec.caderneta.controller.UtilizadorController;
@@ -100,7 +101,10 @@ public class App {
         utilizadorService.criarContasDeTeste();
 
         // Autenticação (login, logout, sessão)
-        new AuthController(utilizadores, sessoes).registar(servidor);
+        new AuthController(utilizadores, utilizadorService, sessoes).registar(servidor);
+
+         // Gestão de coordenadores (só o director)
+        new CoordenadorController(utilizadorService, sessoes).registar(servidor);
 
         // Gestão de utilizadores (só o director)
         new UtilizadorController(utilizadorService, sessoes).registar(servidor);

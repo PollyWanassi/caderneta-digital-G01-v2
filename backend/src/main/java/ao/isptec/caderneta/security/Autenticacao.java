@@ -23,8 +23,22 @@ public class Autenticacao {
         return sessoes.obter(Http.lerCookie(troca, COOKIE));
     }
 
-    /** Como actual(), mas responde 401 se não houver sessão válida. */
+    /**
+     * Exige sessão válida (401 se não houver). Quem ainda tem de trocar a palavra-passe
+     * temporária fica bloqueado (403) até a trocar.
+     */
     public Optional<Sessao> exigir(HttpExchange troca) throws IOException {
+        Optional<Sessao> sessao = exigirMesmoComTroca(troca);
+        if (sessao.isPresent() && sessao.get().deveAlterarSenha()) {
+            Http.erro(troca, 403,
+                    "Tem de alterar a palavra-passe temporária antes de continuar.");
+            return Optional.empty();
+        }
+        return sessao;
+    }
+
+    /** Só para /api/eu e /api/alterar-senha: deixa passar quem ainda tem de trocar a palavra-passe. */
+    public Optional<Sessao> exigirMesmoComTroca(HttpExchange troca) throws IOException {
         Optional<Sessao> sessao = actual(troca);
         if (sessao.isEmpty()) {
             Http.erro(troca, 401, "Sessão inválida ou expirada. Inicie sessão.");

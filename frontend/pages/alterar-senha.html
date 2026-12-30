@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Alterar palavra-passe</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header>
+    <nav class="navbar navbar-dark navbar-principal">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                Caderneta Digital do Coordenador
+            </a>
+            <a href="/" class="btn btn-outline-light btn-sm" id="voltar">
+                Voltar ao início
+            </a>
+        </div>
+    </nav>
+</header>
+
+<main class="container py-5" style="max-width: 560px;">
+
+    <h1 class="h3 mb-2">Alterar palavra-passe</h1>
+    <p class="text-secondary" id="introducao">
+        Escolha uma palavra-passe nova. Depois de a guardar, volte a iniciar sessão.
+    </p>
+
+    <div id="mensagem" role="alert" aria-live="polite" class="mb-3"></div>
+
+    <section class="card">
+        <div class="card-body">
+            <form id="formSenha" novalidate>
+
+                <div class="mb-3">
+                    <label for="senha_actual" class="form-label">Palavra-passe actual</label>
+                    <input type="password" class="form-control" id="senha_actual"
+                           name="senha_actual" autocomplete="current-password"
+                           aria-describedby="erro-senha_actual" required>
+                    <div class="invalid-feedback" id="erro-senha_actual"></div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="nova_senha" class="form-label">Nova palavra-passe</label>
+                    <input type="password" class="form-control" id="nova_senha"
+                           name="nova_senha" maxlength="72" autocomplete="new-password"
+                           aria-describedby="ajuda-nova erro-nova_senha" required>
+                    <div class="form-text" id="ajuda-nova">Pelo menos 8 caracteres.</div>
+                    <div class="invalid-feedback" id="erro-nova_senha"></div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="confirmacao" class="form-label">Repita a nova palavra-passe</label>
+                    <input type="password" class="form-control" id="confirmacao"
+                           name="confirmacao" maxlength="72" autocomplete="new-password"
+                           aria-describedby="erro-confirmacao" required>
+                    <div class="invalid-feedback" id="erro-confirmacao"></div>
+                </div>
+
+                <button type="submit" class="btn btn-success" id="guardar">
+                    Guardar palavra-passe
+                </button>
+
+            </form>
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer-principal text-center py-3">
+    <p class="mb-0">
+        Caderneta Digital do Coordenador &copy; 2026
+    </p>
+</footer>
+
+<script src="../js/api.js"></script>
+<script src="../js/alterar-senha.js"></script>
+
+</body>
+</html>

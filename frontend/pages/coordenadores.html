@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Gestão de Coordenadores</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header>
+    <nav class="navbar navbar-dark navbar-principal">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                Caderneta Digital do Coordenador
+            </a>
+            <a href="/" class="btn btn-outline-light btn-sm">
+                Voltar ao início
+            </a>
+        </div>
+    </nav>
+</header>
+
+<main class="container py-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <h1 class="h3">Gestão de Coordenadores</h1>
+
+        <button type="button" class="btn btn-primary" id="novoCoordenador">
+            + Novo Coordenador
+        </button>
+    </div>
+
+    <div id="mensagem" role="alert" aria-live="polite" class="mb-3"></div>
+
+    <!-- Registar coordenador -->
+    <section class="card mb-4" id="areaFormulario" hidden>
+        <div class="card-body">
+
+            <h2 class="h5 mb-3">Registar Coordenador</h2>
+
+            <form id="formCoordenador" novalidate>
+
+                <div class="mb-3">
+                    <label for="nome" class="form-label">Nome completo</label>
+                    <input type="text" class="form-control" id="nome" name="nome"
+                           maxlength="100" autocomplete="off"
+                           aria-describedby="erro-nome" required>
+                    <div class="invalid-feedback" id="erro-nome"></div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="username" class="form-label">Nome de utilizador</label>
+                    <input type="text" class="form-control" id="username" name="username"
+                           maxlength="30" autocomplete="off"
+                           aria-describedby="erro-username" required>
+                    <div class="invalid-feedback" id="erro-username"></div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="senha" class="form-label">Palavra-passe temporária</label>
+                    <div class="input-group">
+                        <input type="text" class="form-control" id="senha" name="senha"
+                               maxlength="72" autocomplete="off"
+                               aria-describedby="ajuda-senha erro-senha" required>
+                        <button type="button" class="btn btn-outline-secondary" id="gerarSenha">
+                            Gerar
+                        </button>
+                    </div>
+                    <div class="form-text" id="ajuda-senha">
+                        Pelo menos 8 caracteres. O coordenador tem de a trocar no primeiro acesso.
+                    </div>
+                    <div class="invalid-feedback d-block" id="erro-senha"></div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="turno_id" class="form-label">Turno</label>
+                    <select class="form-select" id="turno_id" name="turno_id"
+                            aria-describedby="erro-turno_id">
+                        <option value="">Sem turno por agora</option>
+                    </select>
+                    <div class="invalid-feedback" id="erro-turno_id"></div>
+                </div>
+
+                <button type="submit" class="btn btn-success" id="guardar">
+                    Guardar
+                </button>
+
+                <button type="button" class="btn btn-secondary" id="cancelar">
+                    Cancelar
+                </button>
+
+            </form>
+        </div>
+    </section>
+
+    <!-- Atribuir turno -->
+    <section class="card mb-4">
+        <div class="card-body">
+
+            <h2 class="h5 mb-3">Atribuir turno</h2>
+
+            <form id="formAtribuir" class="row g-3 align-items-start" novalidate>
+
+                <div class="col-12 col-md-5">
+                    <label for="coordenadorAtribuir" class="form-label">Coordenador</label>
+                    <select class="form-select" id="coordenadorAtribuir"
+                            aria-describedby="erro-coordenadorAtribuir">
+                        <option value="">Escolha um coordenador</option>
+                    </select>
+                    <div class="invalid-feedback" id="erro-coordenadorAtribuir"></div>
+                </div>
+
+                <div class="col-12 col-md-5">
+                    <label for="turnoAtribuir" class="form-label">Turno</label>
+                    <select class="form-select" id="turnoAtribuir"
+                            aria-describedby="erro-turnoAtribuir">
+                        <option value="">Sem turno</option>
+                    </select>
+                    <div class="invalid-feedback" id="erro-turnoAtribuir"></div>
+                </div>
+
+                <div class="col-12 col-md-2 d-flex align-items-end">
+                    <button type="submit" class="btn btn-success w-100">Atribuir</button>
+                </div>
+
+            </form>
+        </div>
+    </section>
+
+    <!-- Lista de coordenadores (tabela reutilizável) -->
+    <section class="card">
+        <div class="card-body">
+            <div id="tabelaCoordenadores">A carregar coordenadores...</div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer-principal text-center py-3">
+    <p class="mb-0">
+        Caderneta Digital do Coordenador &copy; 2026
+    </p>
+</footer>
+
+<script src="../js/api.js"></script>
+<script src="../js/tabela.js"></script>
+<script src="../js/coordenadores.js"></script>
+
+</body>
+</html>

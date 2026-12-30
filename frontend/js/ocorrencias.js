@@ -70,7 +70,7 @@ formulario.addEventListener("submit", async (evento) => {
 
     } catch (erro) {
         if (erro.status === 401) {
-            window.location.href = "/Login.html";
+            window.location.href = "/login.html";
         } else if (erro.campo && formulario.elements[erro.campo]) {
             marcarErro(erro.campo, erro.message);
             formulario.elements[erro.campo].focus();
@@ -97,7 +97,7 @@ formulario.addEventListener("submit", async (evento) => {
         }
     } catch (erro) {
         if (erro.status === 401) {
-            window.location.href = "/Login.html";
+            window.location.href = "/login.html";
         } else {
             mostrarMensagem(erro.message, "danger");
         }

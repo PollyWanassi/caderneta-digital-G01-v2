@@ -1,10 +1,17 @@
 package ao.isptec.caderneta;
 
 import ao.isptec.caderneta.controller.AuthController;
-import ao.isptec.caderneta.dao.UtilizadorDaoMemoria;
+import ao.isptec.caderneta.controller.TurnoController;
+import ao.isptec.caderneta.controller.UtilizadorController;
+import ao.isptec.caderneta.dao.TurnoDaoSQLite;
+import ao.isptec.caderneta.dao.UtilizadorDao;
+import ao.isptec.caderneta.dao.UtilizadorDaoSQLite;
+import ao.isptec.caderneta.database.ConexaoBD;
 import ao.isptec.caderneta.security.GestorSessoes;
-
+import ao.isptec.caderneta.service.TurnoService;
+import ao.isptec.caderneta.service.UtilizadorService;
 import ao.isptec.caderneta.util.Http;
+
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 
@@ -13,13 +20,8 @@ import java.net.InetSocketAddress;
 import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
-import java.util.Map;
-
-import ao.isptec.caderneta.controller.TurnoController;
-import ao.isptec.caderneta.dao.TurnoDaoSQLite;
-import ao.isptec.caderneta.service.TurnoService;
-import ao.isptec.caderneta.database.ConexaoBD;
 import java.sql.SQLException;
+import java.util.Map;
 
 import ao.isptec.caderneta.controller.OcorrenciaController;
 import ao.isptec.caderneta.dao.OcorrenciaDaoSQLite;
@@ -28,6 +30,21 @@ import ao.isptec.caderneta.service.OcorrenciaService;
 import ao.isptec.caderneta.dao.AlunoDaoSQLite;
 import ao.isptec.caderneta.service.AlunoService;
 import ao.isptec.caderneta.controller.AlunoController;
+
+import ao.isptec.caderneta.dao.MedidaDaoSQLite;
+import ao.isptec.caderneta.service.MedidaService;
+import ao.isptec.caderneta.controller.MedidaController;
+
+import ao.isptec.caderneta.controller.CursoController;
+import ao.isptec.caderneta.controller.ClasseController;
+import ao.isptec.caderneta.dao.CursoDaoSQLite;
+import ao.isptec.caderneta.dao.ClasseDaoSQLite;
+import ao.isptec.caderneta.service.CursoService;
+import ao.isptec.caderneta.service.ClasseService;
+
+import ao.isptec.caderneta.controller.TurmaController;
+import ao.isptec.caderneta.dao.TurmaDaoSQLite;
+import ao.isptec.caderneta.service.TurmaService;
 
 /** Ponto de entrada: arranca o servidor HTTP do JDK e serve a pasta frontend/. */
 public class App {
@@ -62,9 +79,8 @@ public class App {
 
     public static void main(String[] args) throws IOException, SQLException {
 
-       // Inicializar a base de dados
+        // 1. Inicializar a base de dados (cria as tabelas se não existirem)
         ConexaoBD.inicializarBanco();
-
         System.out.println("Base de dados inicializada com sucesso.");
 
         // Funciona quer se arranque na raiz do projecto, quer dentro de backend/
@@ -83,39 +99,54 @@ public class App {
             Http.json(troca, 200, "{\"estado\":\"ok\"}");
         }));
 
-                // Login, logout e sessão (utilizadores em memória até haver a tabela)
-       GestorSessoes sessoes = new GestorSessoes();
+        // 2. Sessões
+        GestorSessoes sessoes = new GestorSessoes();
 
-        // Autenticação
-        // Copia os utilizadores de teste para a tabela, para a ocorrência
-        // poder guardar quem a registou (chave estrangeira)
-        UtilizadorDaoMemoria utilizadores = UtilizadorDaoMemoria.comDadosDeTeste();
-        utilizadores.copiarParaBaseDeDados();
+        // 3. Utilizadores guardados na base de dados
+        UtilizadorDao utilizadores = new UtilizadorDaoSQLite();
+        UtilizadorService utilizadorService = new UtilizadorService(utilizadores);
+        utilizadorService.criarContasDeTeste();
 
-        new AuthController(
-                utilizadores,
-                sessoes
-        ).registar(servidor);
+        // Autenticação (login, logout, sessão)
+        new AuthController(utilizadores, sessoes).registar(servidor);
 
-        // Gestão de turnos
-        TurnoService turnoService = new TurnoService(
-                new TurnoDaoSQLite()
-        );
+        // Gestão de utilizadores (só o director)
+        new UtilizadorController(utilizadorService, sessoes).registar(servidor);
 
+        // 4. Gestão de turnos
+        TurnoService turnoService = new TurnoService(new TurnoDaoSQLite());
         new TurnoController(turnoService, sessoes).registar(servidor);
 
-	// Gestão de alunos
-	AlunoService alunoService = new AlunoService(
-        	new AlunoDaoSQLite()
-	);
+        // 5. Gestão de cursos
+        CursoService cursoService = new CursoService(new CursoDaoSQLite());
+        new CursoController(cursoService, sessoes).registar(servidor);
 
-	new AlunoController(alunoService, sessoes).registar(servidor);
+        // 6. Gestão de classes
+        ClasseService classeService = new ClasseService(new ClasseDaoSQLite());
+        new ClasseController(classeService, sessoes).registar(servidor);
+
+        // Gestão de alunos
+        AlunoService alunoService = new AlunoService(new AlunoDaoSQLite());
+        new AlunoController(alunoService, sessoes).registar(servidor);
+
+        // Gestão de turmas do coordenador
+        TurmaService turmaService = new TurmaService(
+                new TurmaDaoSQLite(),
+                new TurnoDaoSQLite(),
+                new CursoDaoSQLite(),
+                new ClasseDaoSQLite()
+        );
+        new TurmaController(turmaService, sessoes).registar(servidor);
 
         // Registo de ocorrências
         new OcorrenciaController(
                 new OcorrenciaService(new OcorrenciaDaoSQLite()),
                 sessoes
         ).registar(servidor);
+
+        // Gestão de medidas
+        MedidaService medidaService = new MedidaService(new MedidaDaoSQLite());
+        new MedidaController(medidaService, sessoes).registar(servidor);
 
         // Tudo o resto: ficheiros do frontend ou 404
         servidor.createContext("/", Http.seguro(troca -> servirFicheiro(troca, raiz)));

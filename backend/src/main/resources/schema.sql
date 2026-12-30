@@ -8,34 +8,7 @@
 PRAGMA foreign_keys = ON;
 
 -- =====================================================
--- 1. TABELA: TURNO
--- =====================================================
-
-CREATE TABLE IF NOT EXISTS turno (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    nome TEXT NOT NULL UNIQUE
-);
-
--- =====================================================
--- 2. TABELA: CURSO
--- =====================================================
-
-CREATE TABLE IF NOT EXISTS curso (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    nome TEXT NOT NULL UNIQUE
-);
-
--- =====================================================
--- 3. TABELA: CLASSE
--- =====================================================
-
-CREATE TABLE IF NOT EXISTS classe (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    nome TEXT NOT NULL UNIQUE
-);
-
--- =====================================================
--- 4. TABELA: UTILIZADOR
+-- 1. TABELA: UTILIZADOR
 -- =====================================================
 
 CREATE TABLE IF NOT EXISTS utilizador (
@@ -52,6 +25,38 @@ CREATE TABLE IF NOT EXISTS utilizador (
     FOREIGN KEY (turno_id)
         REFERENCES turno(id)
         ON DELETE RESTRICT
+);
+
+-- =====================================================
+-- 2. TABELA: TURNO
+-- =====================================================
+
+CREATE TABLE IF NOT EXISTS turno (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nome TEXT NOT NULL UNIQUE,
+    coordenador_id INTEGER UNIQUE,
+
+    FOREIGN KEY (coordenador_id)
+        REFERENCES utilizador(id)
+        ON DELETE RESTRICT
+);
+
+-- =====================================================
+-- 3. TABELA: CURSO
+-- =====================================================
+
+CREATE TABLE IF NOT EXISTS curso (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nome TEXT NOT NULL UNIQUE
+);
+
+-- =====================================================
+-- 4. TABELA: CLASSE
+-- =====================================================
+
+CREATE TABLE IF NOT EXISTS classe (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nome TEXT NOT NULL UNIQUE
 );
 
 -- =====================================================
@@ -166,8 +171,9 @@ CREATE TABLE IF NOT EXISTS medida (
     ocorrencia_id INTEGER NOT NULL,
     aluno_id INTEGER NOT NULL,
     descricao TEXT NOT NULL,
+    decisao TEXT NOT NULL,
     data_decisao TEXT NOT NULL,
-    prazo TEXT,
+    prazo TEXT NOT NULL,
     estado TEXT NOT NULL,
     data_cumprimento TEXT,
 
@@ -175,6 +181,54 @@ CREATE TABLE IF NOT EXISTS medida (
         REFERENCES ocorrencia_aluno(ocorrencia_id, aluno_id)
         ON DELETE RESTRICT
 );
+
+
+-- =====================================================
+-- 11. TRIGGERS: VALIDAR COORDENADOR DO TURNO
+-- =====================================================
+
+-- Impede associar um utilizador que não seja COORDENADOR.
+
+CREATE TRIGGER IF NOT EXISTS validar_coordenador_turno_insert
+BEFORE INSERT ON turno
+WHEN NEW.coordenador_id IS NOT NULL
+AND NOT EXISTS (
+    SELECT 1
+    FROM utilizador
+    WHERE id = NEW.coordenador_id
+      AND perfil = 'COORDENADOR'
+)
+BEGIN
+    SELECT RAISE(ABORT, 'O utilizador seleccionado não tem perfil de COORDENADOR.');
+END;
+
+CREATE TRIGGER IF NOT EXISTS validar_coordenador_turno_update
+BEFORE UPDATE OF coordenador_id ON turno
+WHEN NEW.coordenador_id IS NOT NULL
+AND NOT EXISTS (
+    SELECT 1
+    FROM utilizador
+    WHERE id = NEW.coordenador_id
+      AND perfil = 'COORDENADOR'
+)
+BEGIN
+    SELECT RAISE(ABORT, 'O utilizador seleccionado não tem perfil de COORDENADOR.');
+END;
+
+-- Impede alterar o perfil de um coordenador que esteja
+-- associado a um turno para DIRECTOR.
+
+CREATE TRIGGER IF NOT EXISTS proteger_perfil_coordenador
+BEFORE UPDATE OF perfil ON utilizador
+WHEN NEW.perfil <> 'COORDENADOR'
+AND EXISTS (
+    SELECT 1
+    FROM turno
+    WHERE coordenador_id = OLD.id
+)
+BEGIN
+    SELECT RAISE(ABORT, 'Este utilizador está associado a um turno como coordenador.');
+END;
 
 -- =====================================================
 -- ÍNDICES PARA MELHORAR AS CONSULTAS
@@ -206,3 +260,6 @@ ON interveniente(ocorrencia_id);
 
 CREATE INDEX IF NOT EXISTS idx_medida_aluno
 ON medida(aluno_id);
+
+CREATE INDEX IF NOT EXISTS idx_medida_ocorrencia
+ON medida(ocorrencia_id);

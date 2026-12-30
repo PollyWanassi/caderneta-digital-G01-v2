@@ -383,3 +383,29 @@ Foram realizados testes manuais às funcionalidades de gestão de turnos, com os
 | Navegação utilizando apenas o teclado | Todas as operações foram realizadas sem utilizar o rato |
 
 **Resultado geral:** Todos os casos de teste executados apresentaram os resultados esperados.
+
+## Testes Manuais — Gestão de Cursos e Classes
+
+**Data:** 27/12/2026
+
+### Gestão de Cursos
+
+| Teste             | Resultado esperado                               | Estado   |
+| ----------------- | ------------------------------------------------ | -------- |
+| Registar um curso | O curso é guardado e aparece na lista.           | Aprovado |
+| Listar cursos     | Os cursos registados são apresentados na tabela. | Aprovado |
+| Editar um curso   | As alterações são guardadas correctamente.       | Aprovado |
+| Remover um curso  | O sistema solicita confirmação antes da remoção. | Aprovado |
+
+### Gestão de Classes
+
+| Teste               | Resultado esperado                                | Estado   |
+| ------------------- | ------------------------------------------------- | -------- |
+| Registar uma classe | A classe é guardada e aparece na lista.           | Aprovado |
+| Listar classes      | As classes registadas são apresentadas na tabela. | Aprovado |
+| Editar uma classe   | As alterações são guardadas correctamente.        | Aprovado |
+| Remover uma classe  | O sistema solicita confirmação antes da remoção.  | Aprovado |
+
+### Conclusão
+
+Os testes funcionais de registo, listagem, edição e remoção de cursos e classes foram realizados com sucesso.

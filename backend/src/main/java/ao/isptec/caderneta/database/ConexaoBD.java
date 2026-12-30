@@ -52,16 +52,41 @@ public class ConexaoBD {
             conexao.setAutoCommit(false);
 
             try (Statement comando = conexao.createStatement()) {
+                
+                StringBuilder instrucao = new StringBuilder();
+                boolean dentroTrigger = false;
 
-                String[] instrucoes = script.split(";");
+                for (String linha : script.split("\\R")) {
 
-                for (String instrucao : instrucoes) {
+                    String texto = linha.trim();
 
-                    String sql = instrucao.trim();
-
-                    if (!sql.isEmpty()) {
-                        comando.execute(sql);
+                    if (texto.isEmpty() || texto.startsWith("--")) {
+                        continue;
                     }
+
+                    if (texto.toUpperCase().startsWith("CREATE TRIGGER")) {
+                        dentroTrigger = true;
+                    }
+
+                    instrucao.append(linha).append("\n");
+
+                    if (dentroTrigger) {
+
+                        if (texto.equalsIgnoreCase("END;")) {
+                            comando.execute(instrucao.toString());
+                            instrucao.setLength(0);
+                            dentroTrigger = false;
+                        }
+
+                    } else if (texto.endsWith(";")) {
+
+                        comando.execute(instrucao.toString());
+                        instrucao.setLength(0);
+                    }
+                }
+
+                if (!instrucao.toString().isBlank()) {
+                    comando.execute(instrucao.toString());
                 }
 
                 conexao.commit();

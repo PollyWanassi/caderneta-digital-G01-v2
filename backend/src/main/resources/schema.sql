@@ -164,8 +164,9 @@ CREATE TABLE IF NOT EXISTS medida (
     ocorrencia_id INTEGER NOT NULL,
     aluno_id INTEGER NOT NULL,
     descricao TEXT NOT NULL,
+    decisao TEXT NOT NULL,
     data_decisao TEXT NOT NULL,
-    prazo TEXT,
+    prazo TEXT NOT NULL,
     estado TEXT NOT NULL,
     data_cumprimento TEXT,
 
@@ -173,6 +174,7 @@ CREATE TABLE IF NOT EXISTS medida (
         REFERENCES ocorrencia_aluno(ocorrencia_id, aluno_id)
         ON DELETE RESTRICT
 );
+
 
 -- =====================================================
 -- 11. TRIGGERS: VALIDAR COORDENADOR DO TURNO
@@ -251,3 +253,6 @@ ON interveniente(ocorrencia_id);
 
 CREATE INDEX IF NOT EXISTS idx_medida_aluno
 ON medida(aluno_id);
+
+CREATE INDEX IF NOT EXISTS idx_medida_ocorrencia
+ON medida(ocorrencia_id);

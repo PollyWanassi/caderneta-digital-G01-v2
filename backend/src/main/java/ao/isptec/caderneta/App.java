@@ -27,6 +27,9 @@ import ao.isptec.caderneta.dao.AlunoDaoSQLite;
 import ao.isptec.caderneta.service.AlunoService;
 import ao.isptec.caderneta.controller.AlunoController;
 
+import ao.isptec.caderneta.dao.MedidaDaoSQLite;
+import ao.isptec.caderneta.service.MedidaService;
+import ao.isptec.caderneta.controller.MedidaController;
 /** Ponto de entrada: arranca o servidor HTTP do JDK e serve a pasta frontend/. */
 public class App {
 
@@ -112,7 +115,21 @@ public class App {
 
         System.out.println("Servidor a correr em http://localhost:" + PORTA);
         System.out.println("A servir ficheiros de: " + raiz);
-    }
+    
+            // Gestão de medidas
+        MedidaService medidaService = new MedidaService(
+            new MedidaDaoSQLite()
+    );
+    new MedidaController(medidaService, sessoes).registar(servidor);
+
+        // Tudo o resto: ficheiros do frontend ou 404
+    servidor.createContext("/", Http.seguro(troca -> servirFicheiro(troca, raiz)));
+
+    servidor.start();
+
+    System.out.println("Servidor a correr em http://localhost:" + PORTA);
+   System.out.println("A servir ficheiros de: " + raiz);
+   }
 
     private static void servirFicheiro(HttpExchange troca, Path raiz) throws IOException {
 

@@ -133,7 +133,8 @@ CREATE TABLE IF NOT EXISTS ocorrencia (
 CREATE TABLE IF NOT EXISTS ocorrencia_aluno (
     ocorrencia_id INTEGER NOT NULL,
     aluno_id INTEGER NOT NULL,
-    papel TEXT NOT NULL,
+    papel TEXT NOT NULL
+        CHECK (papel IN ('AUTOR', 'VITIMA', 'OUTRO')),
 
     PRIMARY KEY (ocorrencia_id, aluno_id),
 

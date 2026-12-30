@@ -18,6 +18,67 @@ function limparErros() {
     });
 }
 
+const listaAlunos = document.getElementById("listaAlunos");
+const estadoAlunos = document.getElementById("estadoAlunos");
+const filtroAlunos = document.getElementById("filtroAlunos");
+
+function criarLinhaAluno(aluno) {
+    const linha = document.createElement("div");
+    linha.className = "row g-2 mb-2 align-items-center";
+
+    const rotulo = document.createElement("label");
+    rotulo.className = "col-sm-8";
+    rotulo.htmlFor = `aluno_${aluno.id}`;
+    rotulo.textContent = `${aluno.nome} (${aluno.numeroProcesso})`;
+
+    const coluna = document.createElement("div");
+    coluna.className = "col-sm-4";
+
+    const papel = document.createElement("select");
+    papel.className = "form-select";
+    papel.id = papel.name = `aluno_${aluno.id}`;
+    for (const [valor, texto] of [["", "Não envolvido"], ["AUTOR", "Autor"],
+                                  ["VITIMA", "Vítima"], ["OUTRO", "Outro"]]) {
+        papel.add(new Option(texto, valor));
+    }
+
+    coluna.append(papel);
+    linha.append(rotulo, coluna);
+    return linha;
+}
+
+async function carregarAlunos(turnoId) {
+    if (!turnoId) {
+        estadoAlunos.textContent =
+            "A sua conta não tem turno. Peça ao Director para o associar.";
+        return;
+    }
+
+    try {
+        const alunos = await consultar(`/alunos?turnoId=${turnoId}`);
+        listaAlunos.replaceChildren(...alunos.map(criarLinhaAluno));
+        estadoAlunos.textContent =
+            alunos.length ? "" : "Não há alunos activos no seu turno.";
+    } catch (erro) {
+        estadoAlunos.textContent = erro.message;
+    }
+}
+
+// Só esconde as linhas: os papéis já escolhidos mantêm-se
+filtroAlunos.addEventListener("input", () => {
+    const procura = filtroAlunos.value.trim().toLowerCase();
+    for (const linha of listaAlunos.children) {
+        linha.hidden = !linha.querySelector("label").textContent.toLowerCase().includes(procura);
+    }
+});
+
+// Enter na pesquisa não deve guardar a ocorrência
+filtroAlunos.addEventListener("keydown", (evento) => {
+    if (evento.key === "Enter") {
+        evento.preventDefault();
+    }
+});
+
 function marcarErro(nome, texto) {
     const campo = formulario.elements[nome];
     campo.classList.add("is-invalid");
@@ -66,6 +127,7 @@ formulario.addEventListener("submit", async (evento) => {
             "/ocorrencias", new URLSearchParams(new FormData(formulario)));
 
         formulario.reset();
+        filtroAlunos.dispatchEvent(new Event("input"));
         mostrarMensagem(resposta.mensagem, "success");
 
     } catch (erro) {
@@ -94,6 +156,9 @@ formulario.addEventListener("submit", async (evento) => {
         if (utilizador.perfil !== "COORDENADOR") {
             botaoGuardar.disabled = true;
             mostrarMensagem("Apenas o Coordenador pode registar ocorrências.", "warning");
+            estadoAlunos.textContent = "";
+        } else {
+            await carregarAlunos(utilizador.turnoId);
         }
     } catch (erro) {
         if (erro.status === 401) {

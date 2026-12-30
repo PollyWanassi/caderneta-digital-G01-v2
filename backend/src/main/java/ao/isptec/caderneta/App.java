@@ -140,7 +140,7 @@ public class App {
 
         // Registo de ocorrências
         new OcorrenciaController(
-                new OcorrenciaService(new OcorrenciaDaoSQLite()),
+                new OcorrenciaService(new OcorrenciaDaoSQLite(), new AlunoDaoSQLite()),
                 sessoes
         ).registar(servidor);
 

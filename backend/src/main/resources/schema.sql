@@ -19,7 +19,12 @@ CREATE TABLE IF NOT EXISTS utilizador (
     perfil TEXT NOT NULL
         CHECK (perfil IN ('DIRECTOR', 'COORDENADOR')),
     activo INTEGER NOT NULL DEFAULT 1
-        CHECK (activo IN (0, 1))
+        CHECK (activo IN (0, 1)),
+    turno_id INTEGER,
+
+    FOREIGN KEY (turno_id)
+        REFERENCES turno(id)
+        ON DELETE RESTRICT
 );
 
 -- =====================================================
@@ -109,8 +114,10 @@ CREATE TABLE IF NOT EXISTS ocorrencia (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     data_hora TEXT NOT NULL,
     local TEXT NOT NULL,
-    tipo TEXT NOT NULL,
-    gravidade TEXT NOT NULL,
+    tipo TEXT NOT NULL
+        CHECK (tipo IN ('INDISCIPLINA', 'AGRESSAO', 'ATRASO', 'FALTA', 'DANO_MATERIAL', 'OUTRO')),
+    gravidade TEXT NOT NULL
+        CHECK (gravidade IN ('LEVE', 'MODERADA', 'GRAVE')),
     descricao TEXT NOT NULL,
     registada_por INTEGER NOT NULL,
 

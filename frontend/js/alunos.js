@@ -4,6 +4,7 @@ const ENDPOINT_TURMAS = "/turmas";
 let alunos = [];
 let turmas = [];
 let alunoEmEdicao = null;
+let podeVerHistorico = false;
 
 // Elementos HTML
 const botaoNovoAluno = document.getElementById("novoAluno");
@@ -155,7 +156,7 @@ function nomeDaTurma(turmaId) {
 
 // Botões de cada linha
 function botoesAluno(aluno) {
-    return [
+    const botoes = [
         ["editar", "Editar", "btn btn-sm btn-warning me-1"],
         ["eliminar", "Desactivar", "btn btn-sm btn-danger"]
     ].map(([acao, texto, classe]) => {
@@ -168,6 +169,17 @@ function botoesAluno(aluno) {
         botao.setAttribute("aria-label", `${texto} ${aluno.nome}`);
         return botao;
     });
+
+    if (podeVerHistorico) {
+        const ligacao = document.createElement("a");
+        ligacao.className = "btn btn-sm btn-outline-primary me-1";
+        ligacao.href = `historico.html?aluno=${aluno.id}`;
+        ligacao.textContent = "Histórico";
+        ligacao.setAttribute("aria-label", `Histórico de ${aluno.nome}`);
+        botoes.unshift(ligacao);
+    }
+
+    return botoes;
 }
 
 // Lista os alunos
@@ -404,6 +416,13 @@ listaAlunos.addEventListener(
 
 // Inicialização da página
 async function iniciarPagina() {
+
+    try {
+        const utilizador = await consultar("/eu");
+        podeVerHistorico = utilizador.perfil === "COORDENADOR";
+    } catch (erro) {
+        console.error("Erro ao verificar a sessão:", erro);
+    }
 
     await carregarTurmas();
     await listarAlunos();

@@ -10,11 +10,12 @@ public class Utilizador extends Pessoa {
     private final boolean activo;
     private final Long turnoId;
     private final String turnoNome;
+    private final boolean deveAlterarSenha;
 
-   public Utilizador(long id, String nome, String username, String hashPalavraPasse,
-                  Perfil perfil, boolean activo, Long turnoId, String turnoNome) {
-                    
-        super(nome, null, null, null);
+    public Utilizador(long id, String nome, String username, String hashPalavraPasse,
+                      Perfil perfil, boolean activo, Long turnoId, String turnoNome,
+                      boolean deveAlterarSenha) {
+        super(nome, null, null, null);   // o utilizador não guarda data de nascimento, sexo nem contacto
 
         this.id = id;
         this.username = username;
@@ -23,6 +24,7 @@ public class Utilizador extends Pessoa {
         this.activo = activo;
         this.turnoId = turnoId;
         this.turnoNome = turnoNome;
+        this.deveAlterarSenha = deveAlterarSenha;
     }
 
     public long getId() {
@@ -51,5 +53,10 @@ public class Utilizador extends Pessoa {
 
     public String getTurnoNome() {
         return turnoNome;
+    }
+
+    /** Verdadeiro enquanto o dono da conta não trocar a palavra-passe temporária. */
+    public boolean isDeveAlterarSenha() {
+        return deveAlterarSenha;
     }
 }

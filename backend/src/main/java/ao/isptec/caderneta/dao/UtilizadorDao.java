@@ -10,11 +10,21 @@ public interface UtilizadorDao {
 
     List<Utilizador> listarTodos();
 
+    List<Utilizador> listarPorPerfil(Perfil perfil);
+
+    Optional<Utilizador> buscarPorId(long id);
+
     Optional<Utilizador> buscarPorUsername(String username);
 
-    /** turnoId é nulo para o director. */
+    /** turnoId é nulo para o director ou para um coordenador ainda sem turno. */
     Utilizador guardar(String nome, String username, String hashPalavraPasse,
-                       Perfil perfil, Long turnoId);
+                       Perfil perfil, Long turnoId, boolean deveAlterarSenha);
+
+    /** Muda o coordenador de turno (turnoId nulo = retira o turno). Tudo ou nada. */
+    void atribuirTurno(long coordenadorId, Long turnoId);
+
+    /** Guarda a palavra-passe nova e deixa de exigir a troca. */
+    void alterarSenha(long utilizadorId, String novoHash);
 
     long contar();
 }

@@ -36,8 +36,8 @@ public class GestorSessoes {
         aleatorio.nextBytes(bytes);
         String token = Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
 
-               Sessao sessao = new Sessao(token, utilizador.getId(), utilizador.getUsername(),
-                utilizador.getPerfil(), utilizador.getTurnoId(),
+                      Sessao sessao = new Sessao(token, utilizador.getId(), utilizador.getUsername(),
+                utilizador.getPerfil(), utilizador.getTurnoId(), utilizador.isDeveAlterarSenha(),
                 Instant.now().plus(inactividadeMaxima));
                 sessoes.put(token, sessao);
                 return sessao;

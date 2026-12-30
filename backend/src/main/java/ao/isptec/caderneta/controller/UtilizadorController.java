@@ -95,7 +95,8 @@ public class UtilizadorController {
     }
 
     /** Nunca devolve o hash nem a palavra-passe. */
-    private static String json(Utilizador u) {
+        /** Nunca devolve o hash nem a palavra-passe. */
+    static String json(Utilizador u) {
         return "{\"id\":" + u.getId()
                 + ",\"nome\":" + Http.aspas(u.getNome())
                 + ",\"username\":" + Http.aspas(u.getUsername())
@@ -103,6 +104,7 @@ public class UtilizadorController {
                 + ",\"turnoId\":" + (u.getTurnoId() == null ? "null" : u.getTurnoId())
                 + ",\"turno\":" + (u.getTurnoNome() == null ? "null" : Http.aspas(u.getTurnoNome()))
                 + ",\"activo\":" + u.isActivo()
+                + ",\"deveAlterarSenha\":" + u.isDeveAlterarSenha()
                 + "}";
     }
 }

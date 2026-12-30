@@ -77,6 +77,13 @@
                             Gestão de Classes
                         </a>
                     </li>
+
+                                        <li class="nav-item" id="menuCoordenadores" hidden>
+                        <a class="nav-link" href="/pages/coordenadores.html">
+                            Gestão de Coordenadores
+                        </a>
+                    </li>
+              </ul>
                 </ul>
             </div>
 
@@ -121,6 +128,14 @@
             try {
                 const utilizador = await consultar('/eu');
 
+                                if (utilizador.deveAlterarSenha) {
+                    window.location.href = '/pages/alterar-senha.html';
+                    return;
+                }
+                if (utilizador.perfil === 'DIRECTOR') {
+                    document.getElementById('menuCoordenadores').hidden = false;
+                }
+                
                 saudacao.textContent =
                     'Sessão iniciada como ' + utilizador.username +
                     ' (' + utilizador.perfil + ').';

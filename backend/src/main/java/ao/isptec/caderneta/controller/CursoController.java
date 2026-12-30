@@ -45,24 +45,40 @@ public class CursoController {
             return;
         }
 
-        if (sessao.get().perfil() != Perfil.DIRECTOR) {
+        if (sessao.get().perfil() != Perfil.DIRECTOR
+                && sessao.get().perfil() != Perfil.COORDENADOR) {
             throw new AcessoNegadoException(
-                    "Apenas o Director pode gerir cursos."
+                    "Não tem permissão para consultar cursos."
             );
         }
 
-        if (caminho.equals(BASE)) {
-
+        if (caminho.equals(BASE)) 
+        {
             if (metodo.equals("GET")) {
                 listar(troca);
+
             } else if (metodo.equals("POST")) {
+
+                if (sessao.get().perfil() != Perfil.DIRECTOR) {
+                    throw new AcessoNegadoException(
+                            "Apenas o Director pode criar cursos."
+                    );
+                }
+
                 criar(troca);
+
             } else {
                 troca.getResponseHeaders().set("Allow", "GET, POST");
                 Http.erro(troca, 405, "Método não permitido.");
             }
 
             return;
+        }
+        
+        if (sessao.get().perfil() != Perfil.DIRECTOR) {
+            throw new AcessoNegadoException(
+                    "Apenas o Director pode alterar ou remover cursos."
+            );
         }
 
         if (!caminho.startsWith(BASE + "/")) {

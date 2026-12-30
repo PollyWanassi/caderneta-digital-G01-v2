@@ -3,7 +3,6 @@ package ao.isptec.caderneta.service;
 import ao.isptec.caderneta.dao.UtilizadorDao;
 import ao.isptec.caderneta.exception.ValidacaoException;
 import ao.isptec.caderneta.model.Perfil;
-import ao.isptec.caderneta.model.Pessoa;
 import ao.isptec.caderneta.model.Utilizador;
 import ao.isptec.caderneta.security.HashSenha;
 
@@ -27,7 +26,15 @@ public class UtilizadorService {
         public Utilizador registar(String nome, String username, String senha,
                                String perfilTexto, String turnoTexto) {
         // A ordem segue a do formulário: o primeiro erro é o do primeiro campo
-        String nomeLimpo = Pessoa.validarNome(nome);
+       if (nome == null || nome.isBlank()) {
+            throw new ValidacaoException("nome", "O nome é obrigatório.");
+        }
+
+        String nomeLimpo = nome.trim();
+
+        if (nomeLimpo.length() > 100) {
+            throw new ValidacaoException("nome", "O nome não pode ter mais de 100 caracteres.");
+        }
         String usernameLimpo = validarUsername(username);
         validarSenha(senha);
         Perfil perfil = lerPerfil(perfilTexto);

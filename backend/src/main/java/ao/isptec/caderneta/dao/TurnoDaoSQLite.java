@@ -116,17 +116,64 @@ public class TurnoDaoSQLite implements TurnoDao {
 
     @Override
     public void eliminar(long id) {
-        String sql = "DELETE FROM turno WHERE id = ?";
+        String sqlVerificar = """
+                SELECT
+                    EXISTS (
+                        SELECT 1 FROM turno
+                        WHERE id = ? AND coordenador_id IS NOT NULL
+                    ) AS tem_coordenador,
+                    EXISTS (
+                        SELECT 1 FROM turma
+                        WHERE turno_id = ?
+                    ) AS tem_turmas
+                """;
 
-        try (Connection conexao = ConexaoBD.obterConexao();
-             PreparedStatement comando = conexao.prepareStatement(sql)) {
+        String sqlEliminar = "DELETE FROM turno WHERE id = ?";
 
-            comando.setLong(1, id);
+        try (Connection conexao = ConexaoBD.obterConexao()) {
 
-            int linhas = comando.executeUpdate();
+            try (PreparedStatement verificar =
+                        conexao.prepareStatement(sqlVerificar)) {
 
-            if (linhas == 0) {
-                throw new NaoEncontradoException("Turno não encontrado.");
+                verificar.setLong(1, id);
+                verificar.setLong(2, id);
+
+                try (ResultSet resultado = verificar.executeQuery()) {
+
+                    if (!resultado.next()) {
+                        throw new NaoEncontradoException(
+                                "Turno não encontrado."
+                        );
+                    }
+
+                    if (resultado.getInt("tem_coordenador") == 1) {
+                        throw new ValidacaoException(
+                                "turno",
+                                "Não é possível eliminar este turno porque tem um coordenador associado."
+                        );
+                    }
+
+                    if (resultado.getInt("tem_turmas") == 1) {
+                        throw new ValidacaoException(
+                                "turno",
+                                "Não é possível eliminar este turno porque existem turmas associadas."
+                        );
+                    }
+                }
+            }
+
+            try (PreparedStatement eliminar =
+                        conexao.prepareStatement(sqlEliminar)) {
+
+                eliminar.setLong(1, id);
+
+                int linhas = eliminar.executeUpdate();
+
+                if (linhas == 0) {
+                    throw new NaoEncontradoException(
+                            "Turno não encontrado."
+                    );
+                }
             }
 
         } catch (SQLException e) {
@@ -134,7 +181,10 @@ public class TurnoDaoSQLite implements TurnoDao {
         }
     }
 
-    private RuntimeException converterErro(SQLException e) {
+
+   private RuntimeException converterErro(SQLException e) {
+        e.printStackTrace();
+
         String mensagem = e.getMessage() == null
                 ? ""
                 : e.getMessage().toLowerCase();

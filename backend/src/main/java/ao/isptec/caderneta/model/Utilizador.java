@@ -11,9 +11,11 @@ public class Utilizador extends Pessoa {
     private final Long turnoId;
     private final String turnoNome;
 
-    public Utilizador(long id, String nome, String username, String hashPalavraPasse,
-                      Perfil perfil, boolean activo, Long turnoId, String turnoNome) {
-        setNome(nome);
+   public Utilizador(long id, String nome, String username, String hashPalavraPasse,
+                  Perfil perfil, boolean activo, Long turnoId, String turnoNome) {
+                    
+        super(nome, null, null, null);
+
         this.id = id;
         this.username = username;
         this.hashPalavraPasse = hashPalavraPasse;

@@ -1,3 +1,4 @@
+
 package ao.isptec.caderneta.dao;
 
 import ao.isptec.caderneta.database.ConexaoBD;
@@ -13,8 +14,13 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -24,14 +30,194 @@ public class OcorrenciaDaoSQLite implements OcorrenciaDao {
             Logger.getLogger(OcorrenciaDaoSQLite.class.getName());
 
     @Override
-    public List<OcorrenciaDoAluno> listarPorAluno(long alunoId) {
+    public List<Ocorrencia> listar(
+            long turnoId,
+            Long alunoId,
+            Long turmaId,
+            LocalDate data) {
+
+        return consultar(turnoId, alunoId, turmaId, data, null);
+    }
+
+    @Override
+    public Optional<Ocorrencia> buscarPorId(long id, long turnoId) {
+
+        List<Ocorrencia> ocorrencias =
+                consultar(turnoId, null, null, null, id);
+
+        return ocorrencias.stream().findFirst();
+    }
+
+    private List<Ocorrencia> consultar(
+            long turnoId,
+            Long alunoId,
+            Long turmaId,
+            LocalDate data,
+            Long ocorrenciaId) {
+
+        StringBuilder sql = new StringBuilder("""
+                SELECT
+                    o.id,
+                    o.data_hora,
+                    o.local,
+                    o.tipo,
+                    o.gravidade,
+                    o.descricao,
+                    o.registada_por,
+                    oa.aluno_id,
+                    oa.papel
+                FROM ocorrencia o
+                INNER JOIN utilizador u
+                    ON u.id = o.registada_por
+                LEFT JOIN ocorrencia_aluno oa
+                    ON oa.ocorrencia_id = o.id
+                WHERE u.turno_id = ?
+                """);
+
+        if (alunoId != null) {
+            sql.append("""
+                    AND EXISTS (
+                        SELECT 1
+                        FROM ocorrencia_aluno oa2
+                        WHERE oa2.ocorrencia_id = o.id
+                        AND oa2.aluno_id = ?
+                    )
+                    """);
+        }
+
+        if (turmaId != null) {
+            sql.append("""
+                    AND EXISTS (
+                        SELECT 1
+                        FROM ocorrencia_aluno oa2
+                        INNER JOIN aluno a2
+                            ON a2.id = oa2.aluno_id
+                        WHERE oa2.ocorrencia_id = o.id
+                        AND a2.turma_id = ?
+                    )
+                    """);
+        }
+
+        if (data != null) {
+            sql.append(" AND date(o.data_hora) = ?");
+        }
+
+        if (ocorrenciaId != null) {
+            sql.append(" AND o.id = ?");
+        }
+
+        sql.append(" ORDER BY o.data_hora DESC, o.id DESC, oa.aluno_id");
+
+        try (Connection conexao = ConexaoBD.obterConexao();
+             PreparedStatement comando =
+                     conexao.prepareStatement(sql.toString())) {
+
+            int parametro = 1;
+
+            comando.setLong(parametro++, turnoId);
+
+            if (alunoId != null) {
+                comando.setLong(parametro++, alunoId);
+            }
+
+            if (turmaId != null) {
+                comando.setLong(parametro++, turmaId);
+            }
+
+            if (data != null) {
+                comando.setString(parametro++, data.toString());
+            }
+
+            if (ocorrenciaId != null) {
+                comando.setLong(parametro, ocorrenciaId);
+            }
+
+            Map<Long, Ocorrencia> ocorrencias = new LinkedHashMap<>();
+            Map<Long, List<AlunoEnvolvido>> alunosPorOcorrencia =
+                    new LinkedHashMap<>();
+
+            try (ResultSet r = comando.executeQuery()) {
+
+                while (r.next()) {
+
+                    long id = r.getLong("id");
+
+                    if (!ocorrencias.containsKey(id)) {
+
+                        Ocorrencia ocorrencia = new Ocorrencia(
+                                id,
+                                LocalDateTime.parse(r.getString("data_hora")),
+                                r.getString("local"),
+                                TipoOcorrencia.valueOf(r.getString("tipo")),
+                                Gravidade.valueOf(r.getString("gravidade")),
+                                r.getString("descricao"),
+                                r.getLong("registada_por"),
+                                new ArrayList<>()
+                        );
+
+                        ocorrencias.put(id, ocorrencia);
+                        alunosPorOcorrencia.put(id, new ArrayList<>());
+                    }
+
+                    long alunoEnvolvidoId = r.getLong("aluno_id");
+
+                    if (!r.wasNull()) {
+                        alunosPorOcorrencia.get(id).add(
+                                new AlunoEnvolvido(
+                                        alunoEnvolvidoId,
+                                        PapelAluno.valueOf(r.getString("papel"))
+                                )
+                        );
+                    }
+                }
+            }
+
+            List<Ocorrencia> resultado = new ArrayList<>();
+
+            for (Ocorrencia ocorrencia : ocorrencias.values()) {
+                resultado.add(new Ocorrencia(
+                        ocorrencia.id(),
+                        ocorrencia.dataHora(),
+                        ocorrencia.local(),
+                        ocorrencia.tipo(),
+                        ocorrencia.gravidade(),
+                        ocorrencia.descricao(),
+                        ocorrencia.registadaPor(),
+                        alunosPorOcorrencia.get(ocorrencia.id())
+                ));
+            }
+
+            return resultado;
+
+        } catch (SQLException e) {
+            LOGGER.log(Level.SEVERE,
+                    "Falha ao consultar ocorrências.", e);
+            throw new ErroHttp(
+                    500, "Erro ao aceder à base de dados.");
+        }
+    }
+
+    @Override
+    public List<OcorrenciaDoAluno> listarPorAluno(
+            long alunoId,
+            long turnoId) {
 
         String sql = """
-                SELECT o.id, o.data_hora, o.local, o.tipo, o.gravidade,
-                       o.descricao, oa.papel
+                SELECT
+                    o.id,
+                    o.data_hora,
+                    o.local,
+                    o.tipo,
+                    o.gravidade,
+                    o.descricao,
+                    oa.papel
                 FROM ocorrencia o
-                INNER JOIN ocorrencia_aluno oa ON oa.ocorrencia_id = o.id
+                INNER JOIN utilizador u
+                    ON u.id = o.registada_por
+                INNER JOIN ocorrencia_aluno oa
+                    ON oa.ocorrencia_id = o.id
                 WHERE oa.aluno_id = ?
+                AND u.turno_id = ?
                 ORDER BY o.data_hora DESC, o.id DESC
                 """;
 
@@ -39,6 +225,8 @@ public class OcorrenciaDaoSQLite implements OcorrenciaDao {
              PreparedStatement comando = conexao.prepareStatement(sql)) {
 
             comando.setLong(1, alunoId);
+            comando.setLong(2, turnoId);
+
             List<OcorrenciaDoAluno> historico = new ArrayList<>();
 
             try (ResultSet r = comando.executeQuery()) {
@@ -50,14 +238,18 @@ public class OcorrenciaDaoSQLite implements OcorrenciaDao {
                             TipoOcorrencia.valueOf(r.getString("tipo")),
                             Gravidade.valueOf(r.getString("gravidade")),
                             r.getString("descricao"),
-                            PapelAluno.valueOf(r.getString("papel"))));
+                            PapelAluno.valueOf(r.getString("papel"))
+                    ));
                 }
             }
+
             return historico;
 
         } catch (SQLException e) {
-            LOGGER.log(Level.SEVERE, "Falha ao ler o histórico.", e);
-            throw new ErroHttp(500, "Erro ao aceder à base de dados.");
+            LOGGER.log(Level.SEVERE,
+                    "Falha ao ler o histórico.", e);
+            throw new ErroHttp(
+                    500, "Erro ao aceder à base de dados.");
         }
     }
 
@@ -71,8 +263,6 @@ public class OcorrenciaDaoSQLite implements OcorrenciaDao {
                 RETURNING id
                 """;
 
-        // Ocorrência e alunos são gravados juntos: ou tudo ou nada.
-        // Se algo falhar antes do commit, o fecho da ligação anula tudo.
         try (Connection conexao = ConexaoBD.obterConexao()) {
 
             conexao.setAutoCommit(false);
@@ -88,15 +278,20 @@ public class OcorrenciaDaoSQLite implements OcorrenciaDao {
 
                 try (ResultSet chaves = comando.executeQuery()) {
                     if (!chaves.next()) {
-                        throw new ErroHttp(500, "Não foi possível registar a ocorrência.");
+                        throw new ErroHttp(
+                                500, "Não foi possível registar a ocorrência.");
                     }
                     id = chaves.getLong(1);
                 }
             }
 
             try (PreparedStatement comando = conexao.prepareStatement(
-                    "INSERT INTO ocorrencia_aluno (ocorrencia_id, aluno_id, papel) "
-                            + "VALUES (?, ?, ?)")) {
+                    """
+                    INSERT INTO ocorrencia_aluno
+                    (ocorrencia_id, aluno_id, papel)
+                    VALUES (?, ?, ?)
+                    """)) {
+
                 for (AlunoEnvolvido aluno : o.alunos()) {
                     comando.setLong(1, id);
                     comando.setLong(2, aluno.alunoId());
@@ -107,12 +302,22 @@ public class OcorrenciaDaoSQLite implements OcorrenciaDao {
 
             conexao.commit();
 
-            return new Ocorrencia(id, o.dataHora(), o.local(), o.tipo(),
-                    o.gravidade(), o.descricao(), o.registadaPor(), o.alunos());
+            return new Ocorrencia(
+                    id,
+                    o.dataHora(),
+                    o.local(),
+                    o.tipo(),
+                    o.gravidade(),
+                    o.descricao(),
+                    o.registadaPor(),
+                    o.alunos()
+            );
 
         } catch (SQLException e) {
-            LOGGER.log(Level.SEVERE, "Falha ao guardar a ocorrência.", e);
-            throw new ErroHttp(500, "Erro ao aceder à base de dados.");
+            LOGGER.log(Level.SEVERE,
+                    "Falha ao guardar a ocorrência.", e);
+            throw new ErroHttp(
+                    500, "Erro ao aceder à base de dados.");
         }
     }
 }

@@ -4,12 +4,12 @@ import java.time.LocalDate;
 
 public class Aluno extends Pessoa {
 
-    private long id;
+    private Long id;
     private String numeroProcesso;
-    private long turmaId;
+    private Long turmaId;
     private boolean activo;
 
-    public Aluno(long id, String numeroProcesso, String nome,
+    public Aluno(Long id, String numeroProcesso, String nome,
                  LocalDate dataNascimento, String sexo,
                  String contacto, long turmaId, boolean activo) {
 
@@ -37,7 +37,7 @@ public class Aluno extends Pessoa {
         this.numeroProcesso = numeroProcesso;
     }
 
-    public long getTurmaId() {
+    public Long getTurmaId() {
         return turmaId;
     }
 

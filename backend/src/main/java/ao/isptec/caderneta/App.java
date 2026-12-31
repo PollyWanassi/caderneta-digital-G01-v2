@@ -138,7 +138,8 @@ public class App {
                 new TurmaDaoSQLite(),
                 new TurnoDaoSQLite(),
                 new CursoDaoSQLite(),
-                new ClasseDaoSQLite()
+                new ClasseDaoSQLite(),
+                new AlunoDaoSQLite()
         );
         new TurmaController(turmaService, sessoes).registar(servidor);
 

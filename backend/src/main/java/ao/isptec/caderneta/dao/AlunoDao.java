@@ -19,4 +19,8 @@ public interface AlunoDao {
     Aluno actualizar(long id, Aluno aluno);
 
     void desactivar(long id);
+
+    List<Aluno> listarPorTurma(long turmaId);
+
+    void actualizarTurma(long alunoId, Long turmaId);
 }

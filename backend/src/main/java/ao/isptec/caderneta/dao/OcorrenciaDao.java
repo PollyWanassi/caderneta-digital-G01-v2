@@ -13,6 +13,9 @@ public interface OcorrenciaDao {
     /** Guarda a ocorrência e devolve-a com o ID atribuído. */
     Ocorrencia guardar(Ocorrencia ocorrencia);
 
+    /** Actualiza uma ocorrência pertencente ao turno indicado. */
+    boolean actualizar(Ocorrencia ocorrencia, long turnoId);
+    
     /** Lista ocorrências do turno, com filtros opcionais. */
     List<Ocorrencia> listar(
             long turnoId,

@@ -77,19 +77,63 @@ public class OcorrenciaController {
         }
 
         // GET /api/ocorrencias/{id}
+        // PUT /api/ocorrencias/{id}
         if (caminho.matches(BASE + "/\\d{1,18}")) {
 
-            if (Http.metodoPermitido(troca, "GET")) {
+            long id = Long.parseLong(
+                    caminho.substring(caminho.lastIndexOf('/') + 1));
 
-                long id = Long.parseLong(
-                        caminho.substring(caminho.lastIndexOf('/') + 1));
+            if ("GET".equals(metodo)) {
+
+                if (!Http.metodoPermitido(troca, "GET")) {
+                    return;
+                }
 
                 Ocorrencia ocorrencia = servico.consultar(
                         id, sessao.get().turnoId());
 
                 Http.json(troca, 200, json(ocorrencia));
+                return;
             }
 
+            if ("PUT".equals(metodo)) {
+
+                if (!Http.metodoPermitido(troca, "PUT")) {
+                    return;
+                }
+
+                Map<String, String> campos;
+
+                try {
+                    campos = Http.lerFormulario(troca);
+                } catch (IllegalArgumentException e) {
+                    Http.erro(troca, 400, "Formulário inválido.");
+                    return;
+                }
+
+                Map<String, String> papeis = extrairPapeis(campos);
+
+                Ocorrencia ocorrencia = servico.actualizar(
+                        id,
+                        campos.get("data"),
+                        campos.get("hora"),
+                        campos.get("local"),
+                        campos.get("tipo"),
+                        campos.get("gravidade"),
+                        campos.get("descricao"),
+                        sessao.get().turnoId(),
+                        papeis
+                );
+
+                Http.json(troca, 200,
+                        "{\"id\":" + ocorrencia.id()
+                        + ",\"mensagem\":"
+                        + Http.aspas("Ocorrência actualizada") + "}");
+
+                return;
+            }
+
+            Http.erro(troca, 405, "Método não permitido.");
             return;
         }
 
@@ -125,6 +169,11 @@ public class OcorrenciaController {
             return;
         }
 
+        if (!"POST".equals(metodo)) {
+            Http.erro(troca, 405, "Método não permitido.");
+            return;
+        }
+
         if (!Http.metodoPermitido(troca, "POST")) {
             return;
         }
@@ -138,13 +187,7 @@ public class OcorrenciaController {
             return;
         }
 
-        Map<String, String> papeis = new LinkedHashMap<>();
-
-        campos.forEach((nome, valor) -> {
-            if (nome.startsWith("aluno_") && !valor.isBlank()) {
-                papeis.put(nome.substring("aluno_".length()), valor);
-            }
-        });
+        Map<String, String> papeis = extrairPapeis(campos);
 
         // O utilizador e o turno vêm sempre da sessão.
         Ocorrencia ocorrencia = servico.registar(
@@ -163,6 +206,21 @@ public class OcorrenciaController {
                 "{\"id\":" + ocorrencia.id()
                 + ",\"mensagem\":"
                 + Http.aspas("Ocorrência registada") + "}");
+    }
+
+    /** Extrai os alunos e respectivos papéis do formulário. */
+    private static Map<String, String> extrairPapeis(
+            Map<String, String> campos) {
+
+        Map<String, String> papeis = new LinkedHashMap<>();
+
+        campos.forEach((nome, valor) -> {
+            if (nome.startsWith("aluno_") && !valor.isBlank()) {
+                papeis.put(nome.substring("aluno_".length()), valor);
+            }
+        });
+
+        return papeis;
     }
 
     private static Map<String, String> parametros(String query) {

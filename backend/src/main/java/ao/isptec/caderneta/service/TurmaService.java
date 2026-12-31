@@ -1,5 +1,6 @@
 
 package ao.isptec.caderneta.service;
+import ao.isptec.caderneta.dao.AlunoDao;
 
 import ao.isptec.caderneta.dao.TurmaDao;
 import ao.isptec.caderneta.dao.TurnoDao;
@@ -7,6 +8,7 @@ import ao.isptec.caderneta.dao.CursoDao;
 import ao.isptec.caderneta.dao.ClasseDao;
 import ao.isptec.caderneta.exception.NaoEncontradoException;
 import ao.isptec.caderneta.exception.ValidacaoException;
+import ao.isptec.caderneta.model.Aluno;
 import ao.isptec.caderneta.model.Turma;
 
 import java.util.List;
@@ -17,17 +19,20 @@ public class TurmaService {
     private final TurnoDao turnos;
     private final CursoDao cursos;
     private final ClasseDao classes;
+    private final AlunoDao alunos;
 
     public TurmaService(
             TurmaDao turmas,
             TurnoDao turnos,
             CursoDao cursos,
-            ClasseDao classes) {
+            ClasseDao classes,
+            AlunoDao alunos) {
 
         this.turmas = turmas;
         this.turnos = turnos;
         this.cursos = cursos;
         this.classes = classes;
+         this.alunos = alunos;
     }
 
     public List<Turma> listarPorTurno(long turnoId) {
@@ -171,4 +176,111 @@ public class TurmaService {
             );
         }
     }
+
+    public List<Aluno> listarAlunos(long turmaId, long turnoId) {
+
+    buscarPorId(turmaId, turnoId);
+
+    return alunos.listarPorTurma(turmaId);
+    }
+
+    public void associarAluno(
+        long turmaId,
+        long alunoId,
+        long turnoId) {
+
+    Turma turma = buscarPorId(turmaId, turnoId);
+
+    Aluno aluno = alunos.buscarPorId(alunoId)
+            .orElseThrow(() ->
+                    new NaoEncontradoException(
+                            "Aluno não encontrado."
+                    ));
+
+    if (!aluno.isActivo()) {
+        throw new ValidacaoException(
+                "aluno",
+                "Não é possível associar um aluno desactivado."
+        );
+    }
+
+    if (aluno.getTurmaId() != null) {
+
+        if (aluno.getTurmaId().longValue() == turma.id()) {
+            throw new ValidacaoException(
+                    "aluno",
+                    "O aluno já pertence a esta turma."
+            );
+        }
+
+        throw new ValidacaoException(
+                "aluno",
+                "O aluno já pertence a outra turma."
+        );
+    }
+
+    alunos.actualizarTurma(alunoId, turma.id());
+}
+
+    public void transferirAluno(
+        long turmaId,
+        long alunoId,
+        long turnoId) {
+
+    Turma turma = buscarPorId(turmaId, turnoId);
+
+    Aluno aluno = alunos.buscarPorId(alunoId)
+            .orElseThrow(() ->
+                    new NaoEncontradoException(
+                            "Aluno não encontrado."
+                    ));
+
+    if (!aluno.isActivo()) {
+        throw new ValidacaoException(
+                "aluno",
+                "Não é possível transferir um aluno desactivado."
+        );
+    }
+
+    if (aluno.getTurmaId() == null) {
+        throw new ValidacaoException(
+                "aluno",
+                "O aluno não está associado a nenhuma turma."
+        );
+    }
+
+    if (aluno.getTurmaId().longValue() == turma.id()) {
+        throw new ValidacaoException(
+                "aluno",
+                "O aluno já pertence a esta turma."
+        );
+    }
+
+    alunos.actualizarTurma(alunoId, turma.id());
+}
+
+public void removerAluno(
+        long turmaId,
+        long alunoId,
+        long turnoId) {
+
+    buscarPorId(turmaId, turnoId);
+
+    Aluno aluno = alunos.buscarPorId(alunoId)
+            .orElseThrow(() ->
+                    new NaoEncontradoException(
+                            "Aluno não encontrado."
+                    ));
+
+    if (aluno.getTurmaId() == null
+            || aluno.getTurmaId().longValue() != turmaId) {
+
+        throw new ValidacaoException(
+                "aluno",
+                "O aluno não pertence a esta turma."
+        );
+    }
+
+    alunos.actualizarTurma(alunoId, null);
+}
 }

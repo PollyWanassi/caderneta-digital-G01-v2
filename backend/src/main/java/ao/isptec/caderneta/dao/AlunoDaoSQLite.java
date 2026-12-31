@@ -237,6 +237,60 @@ public class AlunoDaoSQLite implements AlunoDao {
         }
     }
 
+    @Override
+public List<Aluno> listarPorTurma(long turmaId) {
+
+    String sql = CAMPOS +
+            "WHERE a.turma_id = ? AND a.activo = 1 " +
+            "ORDER BY a.nome";
+
+    List<Aluno> alunos = new ArrayList<>();
+
+    try (Connection conexao = ConexaoBD.obterConexao();
+         PreparedStatement comando = conexao.prepareStatement(sql)) {
+
+        comando.setLong(1, turmaId);
+
+        try (ResultSet resultado = comando.executeQuery()) {
+
+            while (resultado.next()) {
+                alunos.add(mapearAluno(resultado));
+            }
+        }
+
+        return alunos;
+
+    } catch (SQLException e) {
+        throw converterErro(e);
+    }
+}
+
+@Override
+public void actualizarTurma(long alunoId, Long turmaId) {
+
+    String sql =
+            "UPDATE aluno SET turma_id = ? " +
+            "WHERE id = ? AND activo = 1";
+
+    try (Connection conexao = ConexaoBD.obterConexao();
+         PreparedStatement comando = conexao.prepareStatement(sql)) {
+
+        comando.setObject(1, turmaId);
+        comando.setLong(2, alunoId);
+
+        int linhas = comando.executeUpdate();
+
+        if (linhas == 0) {
+            throw new NaoEncontradoException(
+                    "Aluno não encontrado ou desactivado."
+            );
+        }
+
+    } catch (SQLException e) {
+        throw converterErro(e);
+    }
+}
+
     private void preencherParametros(
             PreparedStatement comando, Aluno aluno) throws SQLException {
 
@@ -245,8 +299,7 @@ public class AlunoDaoSQLite implements AlunoDao {
         comando.setString(3, aluno.getDataNascimento().toString());
         comando.setString(4, aluno.getSexo());
         comando.setString(5, aluno.getContacto());
-        comando.setLong(6, aluno.getTurmaId());
-    }
+        comando.setObject(6, aluno.getTurmaId());    }
 
     private Aluno mapearAluno(ResultSet resultado) throws SQLException {
 
@@ -257,7 +310,7 @@ public class AlunoDaoSQLite implements AlunoDao {
                 LocalDate.parse(resultado.getString("data_nascimento")),
                 resultado.getString("sexo"),
                 resultado.getString("contacto"),
-                resultado.getLong("turma_id"),
+                resultado.getObject("turma_id", Long.class),
                 resultado.getInt("activo") == 1
         );
     }

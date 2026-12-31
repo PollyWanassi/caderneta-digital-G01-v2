@@ -245,19 +245,19 @@ public class AlunoController {
             );
         }
 
-        long turmaId;
+        Long turmaId;
 
-        try {
-            turmaId = Long.parseLong(textoTurma);
-        } catch (NumberFormatException e) {
-            throw new ValidacaoException(
-                    "turmaId",
-                    "Seleccione uma turma válida."
-            );
-        }
+    try {
+        turmaId = Long.parseLong(textoTurma);
+    } catch (NumberFormatException e) {
+        throw new ValidacaoException(
+                "turmaId",
+                "Seleccione uma turma válida."
+        );
+    }
 
         return new Aluno(
-                0,
+                0L,
                 numeroProcesso,
                 nome,
                 dataNascimento,

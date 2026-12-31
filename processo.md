@@ -409,3 +409,24 @@ Foram realizados testes manuais às funcionalidades de gestão de turnos, com os
 ### Conclusão
 
 Os testes funcionais de registo, listagem, edição e remoção de cursos e classes foram realizados com sucesso.
+
+## Testes manuais — Editar uma ocorrência
+
+**Funcionalidade:** Editar uma ocorrência  
+**Responsável:** Trevor
+
+| Nº | Caso de teste | Resultado esperado | Estado |
+|---|---|---|---|
+| 1 | Editar uma ocorrência com dados válidos. | Os dados são actualizados e o sistema apresenta uma mensagem de sucesso. | Por executar |
+| 2 | Tentar guardar com a data vazia. | O sistema apresenta uma mensagem de validação. | Por executar |
+| 3 | Tentar guardar com a hora vazia ou inválida. | O sistema apresenta uma mensagem de validação. | Por executar |
+| 4 | Tentar guardar sem preencher o local. | O sistema solicita o preenchimento do campo. | Por executar |
+| 5 | Tentar guardar sem seleccionar o tipo ou a gravidade. | O sistema apresenta a respectiva mensagem de validação. | Por executar |
+| 6 | Introduzir uma descrição fora dos limites permitidos. | O sistema rejeita os dados e explica a correcção necessária. | Por executar |
+| 7 | Adicionar, alterar ou remover alunos envolvidos. | As associações e os papéis são actualizados correctamente. | Por executar |
+| 8 | Cancelar a edição. | O utilizador regressa à consulta sem guardar as alterações. | Por executar |
+| 9 | Tentar editar uma ocorrência de outro turno. | O sistema impede o acesso e a alteração. | Por executar |
+| 10 | Utilizar o formulário apenas com o teclado. | Todos os campos e botões podem ser utilizados sem rato. | Por executar |
+
+**Observação:** A implementação da funcionalidade e das respectivas validações foi concluída. A execução dos testes manuais fica pendente de validação no ambiente de execução.
+

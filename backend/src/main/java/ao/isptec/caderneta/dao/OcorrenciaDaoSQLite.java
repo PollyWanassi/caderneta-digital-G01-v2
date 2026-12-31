@@ -254,6 +254,93 @@ public class OcorrenciaDaoSQLite implements OcorrenciaDao {
     }
 
     @Override
+    public boolean actualizar(Ocorrencia o, long turnoId) {
+
+        String sql = """
+                UPDATE ocorrencia
+                SET data_hora = ?,
+                    local = ?,
+                    tipo = ?,
+                    gravidade = ?,
+                    descricao = ?
+                WHERE id = ?
+                AND EXISTS (
+                    SELECT 1
+                    FROM utilizador u
+                    WHERE u.id = ocorrencia.registada_por
+                    AND u.turno_id = ?
+                )
+                """;
+
+        try (Connection conexao = ConexaoBD.obterConexao()) {
+
+            conexao.setAutoCommit(false);
+
+            try {
+                int linhas;
+
+                try (PreparedStatement comando =
+                        conexao.prepareStatement(sql)) {
+
+                    comando.setString(1, o.dataHora().toString());
+                    comando.setString(2, o.local());
+                    comando.setString(3, o.tipo().name());
+                    comando.setString(4, o.gravidade().name());
+                    comando.setString(5, o.descricao());
+                    comando.setLong(6, o.id());
+                    comando.setLong(7, turnoId);
+
+                    linhas = comando.executeUpdate();
+                }
+
+                if (linhas == 0) {
+                    conexao.rollback();
+                    return false;
+                }
+
+                try (PreparedStatement comando =
+                        conexao.prepareStatement("""
+                            DELETE FROM ocorrencia_aluno
+                            WHERE ocorrencia_id = ?
+                            """)) {
+
+                    comando.setLong(1, o.id());
+                    comando.executeUpdate();
+                }
+
+                try (PreparedStatement comando =
+                        conexao.prepareStatement("""
+                            INSERT INTO ocorrencia_aluno
+                            (ocorrencia_id, aluno_id, papel)
+                            VALUES (?, ?, ?)
+                            """)) {
+
+                    for (AlunoEnvolvido aluno : o.alunos()) {
+                        comando.setLong(1, o.id());
+                        comando.setLong(2, aluno.alunoId());
+                        comando.setString(3, aluno.papel().name());
+                        comando.executeUpdate();
+                    }
+                }
+
+                conexao.commit();
+                return true;
+
+            } catch (SQLException e) {
+                conexao.rollback();
+                throw e;
+            }
+
+        } catch (SQLException e) {
+            LOGGER.log(Level.SEVERE,
+                    "Falha ao actualizar a ocorrência.", e);
+
+            throw new ErroHttp(
+                    500, "Erro ao actualizar a ocorrência.");
+        }
+    }
+
+    @Override
     public Ocorrencia guardar(Ocorrencia o) {
 
         String sql = """

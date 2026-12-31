@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Consultar ocorrências</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header>
+    <nav class="navbar navbar-dark navbar-principal">
+        <div class="container">
+            <a class="navbar-brand" href="/">Caderneta Digital do Coordenador</a>
+            <a href="ocorrencias.html" class="btn btn-outline-light btn-sm">
+                Voltar ao registo
+            </a>
+        </div>
+    </nav>
+</header>
+
+<main class="conteudo-principal container">
+    <h1 class="h3 mb-4">Consultar ocorrências</h1>
+
+    <section aria-labelledby="tituloFiltros" class="mb-4">
+        <h2 id="tituloFiltros" class="h5">Filtros de pesquisa</h2>
+
+        <form id="formFiltros" class="row g-3">
+            <div class="col-12 col-md-4">
+                <label for="filtroAluno" class="form-label">Aluno</label>
+                <select id="filtroAluno" class="form-select">
+                    <option value="">Todos os alunos</option>
+                </select>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <label for="filtroTurma" class="form-label">Turma</label>
+                <select id="filtroTurma" class="form-select">
+                    <option value="">Todas as turmas</option>
+                </select>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <label for="filtroData" class="form-label">Data</label>
+                <input type="date" id="filtroData" class="form-control">
+            </div>
+
+            <div class="col-12">
+                <button type="submit" class="btn btn-primary">
+                    Aplicar filtros
+                </button>
+
+                <button type="button" id="limparFiltros"
+                        class="btn btn-outline-secondary">
+                    Limpar filtros
+                </button>
+            </div>
+        </form>
+    </section>
+
+    <p id="estado" role="status" aria-live="polite">
+        A carregar ocorrências...
+    </p>
+
+    <section id="listaOcorrencias" aria-label="Lista de ocorrências"></section>
+
+    <section id="detalhes" class="card mt-4" hidden
+             aria-labelledby="tituloDetalhes">
+        <div class="card-body">
+            <h2 id="tituloDetalhes" class="h5 mb-3">
+                Detalhes da ocorrência
+            </h2>
+
+            <dl class="row">
+                <dt class="col-sm-3">Data</dt>
+                <dd class="col-sm-9" id="detalheData"></dd>
+
+                <dt class="col-sm-3">Hora</dt>
+                <dd class="col-sm-9" id="detalheHora"></dd>
+
+                <dt class="col-sm-3">Local</dt>
+                <dd class="col-sm-9" id="detalheLocal"></dd>
+
+                <dt class="col-sm-3">Tipo</dt>
+                <dd class="col-sm-9" id="detalheTipo"></dd>
+
+                <dt class="col-sm-3">Gravidade</dt>
+                <dd class="col-sm-9" id="detalheGravidade"></dd>
+
+                <dt class="col-sm-3">Descrição</dt>
+                <dd class="col-sm-9" id="detalheDescricao"></dd>
+            </dl>
+
+            <button type="button" id="fecharDetalhes"
+                    class="btn btn-outline-secondary">
+                Fechar detalhes
+            </button>
+        </div>
+    </section>
+</main>
+
+<footer class="footer-principal">
+    <p class="mb-0">Caderneta Digital do Coordenador &copy; 2026</p>
+</footer>
+
+<script src="../js/api.js"></script>
+<script src="../js/tabela.js"></script>
+<script src="../js/consultar-ocorrencias.js"></script>
+
+</body>
+</html>

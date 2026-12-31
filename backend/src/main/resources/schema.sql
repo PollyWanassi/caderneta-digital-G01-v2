@@ -18,7 +18,7 @@ CREATE TABLE IF NOT EXISTS utilizador (
     hash_palavra_passe TEXT NOT NULL,
     perfil TEXT NOT NULL
         CHECK (perfil IN ('DIRECTOR', 'COORDENADOR')),
-     activo INTEGER NOT NULL DEFAULT 1
+    activo INTEGER NOT NULL DEFAULT 1
         CHECK (activo IN (0, 1)),
     deve_alterar_senha INTEGER NOT NULL DEFAULT 0
         CHECK (deve_alterar_senha IN (0, 1)),
@@ -29,6 +29,8 @@ CREATE TABLE IF NOT EXISTS utilizador (
     FOREIGN KEY (turno_id)
         REFERENCES turno(id)
         ON DELETE RESTRICT
+
+        CHECK (deve_alterar_senha IN (0, 1))
 );
 
 -- =====================================================
@@ -233,6 +235,15 @@ AND EXISTS (
 )
 BEGIN
     SELECT RAISE(ABORT, 'Este utilizador está associado a um turno como coordenador.');
+END;
+
+-- Impede eliminar um turno que tem coordenador.
+
+CREATE TRIGGER IF NOT EXISTS proteger_turno_com_coordenador
+BEFORE DELETE ON turno
+WHEN OLD.coordenador_id IS NOT NULL
+BEGIN
+    SELECT RAISE(ABORT, 'Este turno tem um coordenador associado.');
 END;
 
 -- =====================================================

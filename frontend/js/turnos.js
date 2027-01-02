@@ -46,6 +46,11 @@ function mostrarFormulario(turno = null) {
 
 // Esconder formulário
 function esconderFormulario() {
+    // Se o foco estava no formulário, volta ao botão que o abre
+    if (document.activeElement?.closest("form")) {
+        setTimeout(() => document.getElementById("novoTurno").focus());
+    }
+
     areaFormulario.hidden = true;
     formulario.reset();
     turnoEmEdicao = null;

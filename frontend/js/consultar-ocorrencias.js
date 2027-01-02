@@ -125,7 +125,8 @@ function criarLinhaOcorrencia(ocorrencia) {
 
     contentor.append(botaoConsultar, botaoEditar);
 
-    return contentor;
+    // a tabela espera uma lista de elementos
+    return [contentor];
 }
 
 

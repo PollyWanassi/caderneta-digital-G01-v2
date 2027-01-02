@@ -16,6 +16,7 @@ function mostrarConfirmacao(mensagem, aoConfirmar) {
 
     // Adiciona o novo evento
     botaoConfirmar.onclick = function () {
+        accaoConfirmada = true;
         aoConfirmar();
 
         const modal = bootstrap.Modal.getInstance(modalElement);
@@ -27,3 +28,26 @@ function mostrarConfirmacao(mensagem, aoConfirmar) {
     const modal = new bootstrap.Modal(modalElement);
     modal.show();
 }
+
+// Ao fechar um modal, o foco volta ao botão que o abriu.
+// Depois de confirmar, a linha pode desaparecer: o foco vai para o título.
+let origemDoModal = null;
+let accaoConfirmada = false;
+
+document.addEventListener("show.bs.modal", () => {
+    origemDoModal = document.activeElement;
+    accaoConfirmada = false;
+});
+
+document.addEventListener("hidden.bs.modal", () => {
+    if (!accaoConfirmada && origemDoModal?.isConnected) {
+        origemDoModal.focus();
+        return;
+    }
+
+    const titulo = document.querySelector("main h1");
+    if (titulo) {
+        titulo.tabIndex = -1;
+        titulo.focus();
+    }
+});

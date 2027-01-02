@@ -69,9 +69,11 @@ public class OcorrenciaDaoSQLite implements OcorrenciaDao {
                 FROM ocorrencia o
                 INNER JOIN utilizador u
                     ON u.id = o.registada_por
+                INNER JOIN turno tu
+                    ON tu.coordenador_id = u.id
                 LEFT JOIN ocorrencia_aluno oa
                     ON oa.ocorrencia_id = o.id
-                WHERE u.turno_id = ?
+                WHERE tu.id = ?
                 """);
 
         if (alunoId != null) {
@@ -214,10 +216,12 @@ public class OcorrenciaDaoSQLite implements OcorrenciaDao {
                 FROM ocorrencia o
                 INNER JOIN utilizador u
                     ON u.id = o.registada_por
+                INNER JOIN turno tu
+                    ON tu.coordenador_id = u.id
                 INNER JOIN ocorrencia_aluno oa
                     ON oa.ocorrencia_id = o.id
                 WHERE oa.aluno_id = ?
-                AND u.turno_id = ?
+                AND tu.id = ?
                 ORDER BY o.data_hora DESC, o.id DESC
                 """;
 
@@ -266,9 +270,9 @@ public class OcorrenciaDaoSQLite implements OcorrenciaDao {
                 WHERE id = ?
                 AND EXISTS (
                     SELECT 1
-                    FROM utilizador u
-                    WHERE u.id = ocorrencia.registada_por
-                    AND u.turno_id = ?
+                    FROM turno tu
+                    WHERE tu.coordenador_id = ocorrencia.registada_por
+                    AND tu.id = ?
                 )
                 """;
 

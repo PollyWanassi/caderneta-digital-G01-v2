@@ -33,48 +33,7 @@ async function carregarMedidas() {
 
         const medidas = await resposta.json();
 
-        listaMedidas.innerHTML = "";
-
-        medidas.forEach(medida => {
-
-            const linha =
-                document.createElement("tr");
-
-            linha.innerHTML = `
-                <td>${medida.id}</td>
-                <td>${medida.alunoId}</td>
-                <td>${medida.ocorrenciaId}</td>
-                <td>${medida.descricao}</td>
-                <td>${medida.decisao}</td>
-                <td>${medida.dataDecisao}</td>
-                <td>${medida.prazo}</td>
-                <td>${medida.estado}</td>
-
-                <td>
-
-                    <button
-                        class="btn btn-sm btn-primary me-1"
-                        onclick="editarMedida(${medida.id})">
-                        Editar
-                    </button>
-
-                    <button
-                        class="btn btn-sm btn-success me-1"
-                        onclick="cumprirMedida(${medida.id})">
-                        Cumprir
-                    </button>
-
-                    <button
-                        class="btn btn-sm btn-danger"
-                        onclick="removerMedida(${medida.id})">
-                        Remover
-                    </button>
-
-                </td>
-            `;
-
-            listaMedidas.appendChild(linha);
-        });
+        listaMedidas.replaceChildren(...medidas.map(criarLinhaMedida));
 
     } catch (erro) {
 
@@ -163,7 +122,7 @@ formulario.addEventListener(
 
             if (!resposta.ok) {
                 throw new Error(
-                    resultado.mensagem
+                    resultado.erro
                     || "Não foi possível guardar a medida."
                 );
             }
@@ -197,7 +156,7 @@ async function editarMedida(id) {
 
         if (!resposta.ok) {
             throw new Error(
-                medida.mensagem
+                medida.erro
                 || "Não foi possível consultar a medida."
             );
         }
@@ -213,7 +172,10 @@ async function editarMedida(id) {
         prazo.value = medida.prazo;
         estado.value = medida.estado;
 
+        actualizarOcorrencias();
+        ocorrenciaId.value = medida.ocorrenciaId;
         btnCancelar.hidden = false;
+        alunoId.focus();
 
     } catch (erro) {
 
@@ -239,7 +201,7 @@ async function cumprirMedida(id) {
 
         if (!resposta.ok) {
             throw new Error(
-                resultado.mensagem
+                resultado.erro
                 || "Não foi possível marcar a medida como cumprida."
             );
         }
@@ -277,7 +239,7 @@ function removerMedida(id) {
 
                 if (!resposta.ok) {
                     throw new Error(
-                        resultado.mensagem
+                        resultado.erro
                         || "Não foi possível remover a medida."
                     );
                 }
@@ -297,6 +259,12 @@ function removerMedida(id) {
 }
 
 
+document.getElementById("btnNovaMedida").addEventListener("click", () => {
+    limparFormulario();
+    alunoId.focus();
+});
+
+
 btnCancelar.addEventListener(
     "click",
     limparFormulario
@@ -312,7 +280,103 @@ function limparFormulario() {
     medidaEmEdicao = null;
 
     btnCancelar.hidden = true;
+
+    actualizarOcorrencias();
 }
 
 
-carregarMedidas();
+// Nomes e datas para as listas e para a tabela
+let alunos = [];
+let ocorrencias = [];
+
+function nomeDoAluno(id) {
+    return alunos.find(a => a.id === id)?.nome ?? `Aluno ${id}`;
+}
+
+function textoDaOcorrencia(id) {
+    const o = ocorrencias.find(o => o.id === id);
+    if (!o) return `Ocorrência ${id}`;
+    return `${String(o.dataHora).slice(0, 10)} · ${o.local} · ${o.tipo}`;
+}
+
+// Só mostra as ocorrências em que o aluno escolhido participou
+function actualizarOcorrencias() {
+    const aluno = Number(alunoId.value);
+    const anterior = ocorrenciaId.value;
+
+    ocorrenciaId.replaceChildren(
+        new Option("Seleccione a ocorrência", ""),
+        ...ocorrencias
+            .filter(o => !aluno || o.alunos.some(a => a.alunoId === aluno))
+            .map(o => new Option(textoDaOcorrencia(o.id), o.id))
+    );
+
+    ocorrenciaId.value = anterior;
+    if (ocorrenciaId.selectedIndex < 0) ocorrenciaId.value = "";
+}
+
+function criarLinhaMedida(medida) {
+    const linha = document.createElement("tr");
+    const nome = nomeDoAluno(medida.alunoId);
+
+    [nome, textoDaOcorrencia(medida.ocorrenciaId), medida.descricao,
+        medida.decisao, medida.dataDecisao, medida.prazo, medida.estado]
+        .forEach(texto => {
+            const celula = document.createElement("td");
+            celula.textContent = texto;
+            linha.append(celula);
+        });
+
+    const accoes = document.createElement("td");
+
+    [["Editar", "btn-primary", editarMedida],
+        ["Cumprir", "btn-success", cumprirMedida],
+        ["Remover", "btn-danger", removerMedida]]
+        .forEach(([texto, classe, accao]) => {
+            const botao = document.createElement("button");
+            botao.type = "button";
+            botao.className = `btn btn-sm ${classe} me-1`;
+            botao.textContent = texto;
+            botao.setAttribute("aria-label", `${texto} medida de ${nome}`);
+            botao.addEventListener("click", () => accao(medida.id));
+            accoes.append(botao);
+        });
+
+    linha.append(accoes);
+    return linha;
+}
+
+async function lerJson(url) {
+    const resposta = await fetch(url);
+    const dados = await resposta.json();
+    if (!resposta.ok) {
+        throw new Error(dados.erro || "Não foi possível carregar os dados.");
+    }
+    return dados;
+}
+
+async function iniciarPagina() {
+    try {
+        const utilizador = await lerJson("/api/eu");
+        const filtro = utilizador.turnoId
+            ? `?turnoId=${utilizador.turnoId}` : "";
+
+        [alunos, ocorrencias] = await Promise.all([
+            lerJson(`/api/alunos${filtro}`),
+            lerJson("/api/ocorrencias")
+        ]);
+
+        alunoId.append(...alunos.map(a =>
+            new Option(`${a.nome} (${a.numeroProcesso})`, a.id)));
+        actualizarOcorrencias();
+
+    } catch (erro) {
+        mensagem.textContent = erro.message;
+    }
+
+    await carregarMedidas();
+}
+
+alunoId.addEventListener("change", actualizarOcorrencias);
+
+iniciarPagina();

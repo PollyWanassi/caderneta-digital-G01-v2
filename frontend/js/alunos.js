@@ -336,33 +336,19 @@ async function guardarAluno(evento) {
 }
 
 // Desactiva um aluno após confirmação
-async function desactivarAluno(id) {
+function desactivarAluno(id) {
     const nome = alunos.find(a => Number(a.id) === id)?.nome ?? "este aluno";
-    const confirmar = window.confirm(
-        `Desactivar ${nome}?\n\nO aluno deixa de aparecer na lista, ` +
-        "mas os registos dele mantêm-se."
-    );
 
     mostrarConfirmacao(
-        "Ao desactivar este aluno, ele deixará de aparecer como activo. Deseja continuar?",
+        `Desactivar ${nome}? O aluno deixa de aparecer na lista, ` +
+        "mas os registos dele mantêm-se.",
         async function () {
-
             try {
-
-                await eliminar(
-                    `${ENDPOINT_ALUNOS}/${id}`
-                );
-
-        await listarAlunos();
-        botaoNovoAluno.focus();
-
+                await eliminar(`${ENDPOINT_ALUNOS}/${id}`);
                 await listarAlunos();
-
             } catch (erro) {
-
                 mostrarMensagem(
-                    erro.message ||
-                    "Não foi possível desactivar o aluno."
+                    erro.message || "Não foi possível desactivar o aluno."
                 );
             }
         }

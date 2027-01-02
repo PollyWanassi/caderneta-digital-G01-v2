@@ -111,6 +111,11 @@ function mostrarFormulario(turma = null) {
 }
 
 function esconderFormulario() {
+    // Se o foco estava no formulário, volta ao botão que o abre
+    if (document.activeElement?.closest("form")) {
+        setTimeout(() => document.getElementById("novaTurma").focus());
+    }
+
     areaFormulario.hidden = true;
     formulario.reset();
     turmaEmEdicao = null;

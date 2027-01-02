@@ -21,15 +21,6 @@ CREATE TABLE IF NOT EXISTS utilizador (
     activo INTEGER NOT NULL DEFAULT 1
         CHECK (activo IN (0, 1)),
     deve_alterar_senha INTEGER NOT NULL DEFAULT 0
-        CHECK (deve_alterar_senha IN (0, 1)),
-    activo INTEGER NOT NULL DEFAULT 1
-        CHECK (activo IN (0, 1)),
-    turno_id INTEGER,
-
-    FOREIGN KEY (turno_id)
-        REFERENCES turno(id)
-        ON DELETE RESTRICT
-
         CHECK (deve_alterar_senha IN (0, 1))
 );
 

@@ -117,3 +117,34 @@ body {
         white-space: normal;
     }
 }
+
+/* Acessibilidade: foco bem visível (também nos controlos do Bootstrap) */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible,
+textarea:focus-visible, [tabindex]:focus-visible, .btn:focus-visible,
+.form-control:focus, .form-select:focus, .form-check-input:focus, .nav-link:focus-visible {
+    outline: 3px solid #0a58ca !important;
+    outline-offset: 2px;
+}
+
+/* Sobre o azul escuro, o foco é amarelo */
+header a:focus-visible, header button:focus-visible, header .btn:focus-visible,
+header .nav-link:focus-visible {
+    outline-color: #ffbf47 !important;
+}
+
+/* Contraste mínimo de 4,5:1 sobre o fundo cinzento */
+main a:not(.btn), aside a { color: #0a58ca; }
+.btn-outline-secondary { --bs-btn-color: #565e64; --bs-btn-border-color: #565e64; }
+.btn-outline-primary { --bs-btn-color: #0a58ca; --bs-btn-border-color: #0a58ca; }
+.text-muted, .text-secondary { color: #565e64 !important; }
+
+/* Campos de data e hora: o foco fica numa parte interna do campo */
+input[type="date"]:focus-within, input[type="time"]:focus-within {
+    outline: 3px solid #0a58ca !important;
+    outline-offset: 2px;
+}
+
+/* Contorno dos campos visível (contraste acima de 4,5:1) */
+.form-control, .form-select, .form-check-input {
+    border-color: #565e64;
+}

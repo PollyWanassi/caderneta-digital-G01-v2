@@ -40,6 +40,11 @@ function mostrarFormulario(curso = null) {
 }
 
 function esconderFormulario() {
+    // Se o foco estava no formulário, volta ao botão que o abre
+    if (document.activeElement?.closest("form")) {
+        setTimeout(() => document.getElementById("novoCurso").focus());
+    }
+
     areaFormulario.hidden = true;
     formulario.reset();
     cursoEmEdicao = null;

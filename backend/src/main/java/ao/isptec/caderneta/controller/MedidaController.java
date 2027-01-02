@@ -485,11 +485,9 @@ public class MedidaController {
                 + ",\"estado\":"
                 + Http.aspas(medida.getEstado())
                 + ",\"dataCumprimento\":"
-                + Http.aspas(
-                        medida.getDataCumprimento() == null
-                                ? null
-                                : medida.getDataCumprimento().toString()
-                )
+                + (medida.getDataCumprimento() == null
+                        ? "null"
+                        : Http.aspas(medida.getDataCumprimento().toString()))
                 + "}";
     }
 }
